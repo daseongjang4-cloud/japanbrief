@@ -102,6 +102,8 @@
     .album-card {
       background: #FFFFFF;
       border: 1px solid #D1D5DB;
+      overflow: hidden;
+      min-width: 0;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .album-card:hover {
@@ -111,6 +113,16 @@
     }
     .album-card:hover .thumb-frame img {
       transform: scale(1.03);
+    }
+
+    /* Prevent long Japanese/English strings from overflowing cards */
+    .article-card,
+    .lead-block,
+    .album-card,
+    #readerModalTitle,
+    #readerModalSummary {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     /* Concise 2-line preview clamp for album cards */
@@ -914,20 +926,20 @@
       const badgeBg = article.region === 'hokkaido' ? 'bg-crimson' : 'bg-navy';
 
       return `
-        <article class="album-card flex flex-col cursor-pointer" data-article-id="${escapeHtml(article.id)}">
+        <article class="album-card flex flex-col cursor-pointer min-w-0 overflow-hidden" data-article-id="${escapeHtml(article.id)}">
           <div class="thumb-frame border-0 border-b border-hairline">
             <img src="${escapeHtml(article.thumbnail)}" alt="${escapeHtml(article.title)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackSrc}';" />
             <span class="absolute top-2.5 left-2.5 ${badgeBg} text-white text-[10px] font-bold tracking-[0.06em] px-2 py-0.5">${escapeHtml(rLabel)}</span>
           </div>
-          <div class="p-4 flex flex-col flex-1 justify-between gap-3">
-            <div>
+          <div class="p-4 flex flex-col flex-1 justify-between gap-3 min-w-0">
+            <div class="min-w-0">
               <p class="text-[11px] font-medium text-slate mb-1.5">
                 <span class="font-bold text-navy">${escapeHtml(article.category)}</span>
                 <span class="mx-1 text-hairline">·</span>
                 <span>${escapeHtml(article.date)}</span>
               </p>
-              <h3 class="font-serif text-[16.5px] font-bold text-ink leading-[1.4] tracking-tight mb-2">${escapeHtml(article.title)}</h3>
-              <p class="text-xs text-slate leading-[1.6] line-clamp-2">${escapeHtml(article.summary)}</p>
+              <h3 class="font-serif text-[16.5px] font-bold text-ink leading-[1.4] tracking-tight mb-2 break-words [overflow-wrap:anywhere]">${escapeHtml(article.title)}</h3>
+              <p class="text-xs text-slate leading-[1.6] line-clamp-2 break-words [overflow-wrap:anywhere]">${escapeHtml(article.summary)}</p>
             </div>
             <div class="pt-3 border-t border-hairline flex items-center justify-between gap-2">
               <button type="button" class="open-reader-btn text-[11px] font-bold text-navy hover:text-crimson underline underline-offset-4 transition" data-article-id="${escapeHtml(article.id)}">요약 펼치기</button>
