@@ -162,7 +162,7 @@ def fetch_rss_items(query: str, lang: str = "ko", max_items: int = 12) -> list[d
             if title and link:
                 items.append({
                     "title": title,
-                    "url": resolve_article_url(link),
+                    "url": resolve_real_url(link, title, lang),
                     "source": source,
                     "date": pub_date,
                     "desc": desc,
@@ -271,9 +271,9 @@ def summarize_with_gemini(articles: list[dict], api_key: str) -> list[dict]:
     for a in articles:
         if a.get("lang") == "ja" or has_japanese(a.get("title", "")):
             if has_japanese(a.get("title", "")):
-                a["title"] = translate_ja_to_ko(a["title"])
+                a["title"] = translate_ja_to_ko_fallback(a["title"])
             if has_japanese(a.get("summary", "")):
-                a["summary"] = translate_ja_to_ko(a["summary"])
+                a["summary"] = translate_ja_to_ko_fallback(a["summary"])
     return articles
 
 
