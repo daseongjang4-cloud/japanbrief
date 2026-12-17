@@ -1,88 +1,88 @@
 {
-"defaultDate": "2026-12-17",
-"issues": {
-"2026-12-17": {
-"issueLabel": "2026년 12월 17일 목요일",
-"articles": [
-{
-"id": "tokyo-01",
-"region": "tokyo",
-"category": "관광·이벤트",
-"lead": true,
-"title": "올해 방일 한국인 첫 1천만명 돌파…지방 발길 급증 효과",
-"summary": "올해 일본을 찾은 한국인 방문객이 사상 처음으로 1,000만 명을 돌파했습니다. 원화 대비 엔화 가치가 19년 만에 최저 수준을 기록하며 여행 수요를 견인했고, 방일 한국인의 80% 이상이 재방문객으로 나타나면서 도쿄·오사카 등 대도시를 넘어 지방 소도시로 발길이 넓어지고 있습니다. 다만 중·일 갈등 여파로 중국인 방일객이 급감해 일본 정부의 2030년 6,000만 명 목표에는 변수가 생긴 상황입니다.",
-"point": "재방문객 비중 80% 돌파는 도쿄 근교(하코네·요코하마·닛코) 및 지방 연계 상품 수요 확대로 직결됩니다.",
-"source": "연합뉴스",
-"date": "2026-12-16",
-"url": "https://www.yna.co.kr/view/AKR20261216127551009",
-"thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
-},
-{
-"id": "tokyo-02",
-"region": "tokyo",
-"category": "관광·이벤트",
-"lead": false,
-"title": "日 요코하마, 겨울 일루미네이션 '요루노요 2026' 개최…역대 최대 규모",
-"summary": "일본 요코하마 도심 해안 일대를 빛과 음악으로 물들이는 대규모 겨울 일루미네이션 '요루노요 2026'이 12월 4일부터 30일까지 열립니다. 미나토미라이 등 항만 지역과 주요 건축물이 연계 연출되는 이번 행사는 역대 최대 규모로 진행되며 연말 야간 관광 수요를 끌어올리고 있습니다. 도쿄 중심부와 전철로 가까워 동계 자유·패키지 일정에 결합하기 좋은 시즌 콘텐츠로 주목받습니다.",
-"point": "12월 말까지 이어지는 도쿄 근교 야간 핵심 코스로, 요코하마 반일·석식 연계 일정의 셀링 포인트로 활용하기 적합합니다.",
-"source": "JK데일리",
-"date": "2026-12-01",
-"url": "https://www.jk-daily.co.kr/news/articleView.html?idxno=42264",
-"thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80"
-},
-{
-"id": "tokyo-03",
-"region": "tokyo",
-"category": "경제·시사",
-"lead": false,
-"title": "고유가에 日 11월 무역수지 10조원 적자…7개월 연속 적자",
-"summary": "국제유가 상승과 엔화 약세가 겹치면서 일본의 11월 무역수지가 약 10조 원 규모의 적자를 기록해 7개월 연속 적자 행진을 이어갔습니다. 원유 수입량은 1.0% 증가에 그쳤으나 엔화 기준 원유 수입 단가가 전년 동월 대비 82.1% 급등하며 사상 최고치를 경신했습니다. 에너지 수입 의존도가 높은 일본 경제 특성상 중동 정세와 환율 변동이 향후 내수 물가와 여행 원가의 핵심 변수로 꼽힙니다.",
-"point": "고유가·엔저 장기화는 현지 지상비(교통·난방·유류할증료) 변동과 인바운드 소비 여력에 동시에 영향을 미칩니다.",
-"source": "NBN미디어",
-"date": "2026-12-17",
-"url": "https://www.nbnbiz.co.kr/news/articleView.html?idxno=48045",
-"thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=800&q=80"
-},
-{
-"id": "hokkaido-01",
-"region": "hokkaido",
-"category": "정치·안보",
-"lead": false,
-"title": "홋카이도 미사일 배치 北 반발에…日정부 "북핵·미사일 더 위험"",
-"summary": "일본의 홋카이도 장사정 미사일 배치 강행을 둘러싸고 북한과 러시아의 반발이 이어지는 가운데, 일본 정부가 자국 안보 환경상 북핵·미사일 위협이 더 심각하다는 공식 입장을 밝혔습니다. 동북아 안보 긴장이 북방 지역까지 확산되는 양상이나, 현재까지 홋카이도 민간 항공 노선이나 일반 관광 운영에는 별도 제한이 없는 상태입니다. 향후 주변국 외교 갈등과 역내 정세 추이를 꾸준히 점검할 필요가 있습니다.",
-"point": "당장의 여행 제한 이슈는 없으나 지정학적 헤드라인이 고객 심리에 미칠 수 있어 정확한 현황 파악이 필요합니다.",
-"source": "연합뉴스",
-"date": "2026-12-15",
-"url": "https://www.yna.co.kr/view/AKR20261215097400073",
-"thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80"
-},
-{
-"id": "hokkaido-02",
-"region": "hokkaido",
-"category": "관광·이벤트",
-"lead": false,
-"title": "삿포로 겨울여행의 인기, 동남아 예약 비중은 하락…설경과 온천의 경쟁력",
-"summary": "최근 국내 여행 수요가 동남아 휴양지보다 계절 특색이 뚜렷한 일본 북해도 쪽으로 쏠리는 흐름이 두드러지고 있습니다. 모두투어가 앞서 발표한 자료 기준 11월 출발 일본 상품 예약이 전년 대비 38.1% 늘어난 가운데 삿포로가 72.6% 증가하며 가장 가파른 성장세를 보였습니다. 눈과 온천, 지역 미식을 한 번에 즐길 수 있는 겨울 테마 경쟁력이 재방문 고객층의 선택을 이끌고 있다는 분석입니다.",
-"point": "설경·온천·미식 중심의 프리미엄 겨울 패키지 수요가 탄탄함을 보여주는 객관적 지표로, 동계 성수기 좌석 방어 전략에 유의미합니다.",
-"source": "더트래블뉴스",
-"date": "2026-12-16",
-"url": "https://thetravelnews.co.kr/2026/12/sapporo-hokkaido-winter-travel-demand-snow-onsen/",
-"thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=800&q=80"
-},
-{
-"id": "hokkaido-03",
-"region": "hokkaido",
-"category": "관광·이벤트",
-"lead": false,
-"title": "【2026년 12월 최신】 홋카이도 겨울 축제 & 이벤트 추천 10선",
-"summary": "본격적인 겨울 시즌을 맞아 삿포로시 일대에서 열리는 '뮌헨 크리스마스 마켓 in Sapporo'와 '삿포로 화이트 일루미네이션' 등 북해도 전역의 12월 대표 축제가 정리됐습니다. 독일 정통 미식과 겨울 소품, 도심 야간 빛 조형물이 어우러져 연말연시 가족·커플 여행객의 체류 만족도를 높이고 있습니다. 내년 2월 삿포로 눈축제 이전까지 동계 초입 수요를 흡수할 수 있는 핵심 지역 행사들입니다.",
-"point": "눈축제 이전 12월~1월 출발 상품에 결합할 수 있는 현장 이벤트 정보를 상담·기획전 문구에 바로 반영하기 좋습니다.",
-"source": "Domingo",
-"date": "2026-12-06",
-"url": "https://domingo.ne.jp/ko/article/63603",
-"thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=800&q=80"
-}
-]
-}
-}
+  "defaultDate": "2026-12-17",
+  "issues": {
+    "2026-12-17": {
+      "issueLabel": "2026년 12월 17일 목요일",
+      "articles": [
+        {
+          "id": "tokyo-20261217-01",
+          "region": "tokyo",
+          "category": "경제·시사",
+          "lead": true,
+          "title": "한중일 기업, 탄소중립·순환경제 해법 찾는다…요코하마서 원탁회의",
+          "summary": "한중일 기업, 탄소중립·순환경제 해법 찾는다…요코하마서 원탁회의. 뉴시스 보도 기준 주요 동경·관동 지역 이슈입니다. 원문 기사에서 상세 내용을 확인하실 수 있습니다.",
+          "point": "환율·유가·물가 변동은 현지 지상비와 고객의 소비 여력에 직접 영향을 미치는 핵심 변수입니다.",
+          "source": "뉴시스",
+          "date": "2026-12-17",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE85N2NUb3lLUWd0WGhqS3hwOTQ3a3lubHFKX3VDZThMSFJpclRqTzZnaE02T1pkWDJCWWs4ckhSckJ0WkpkdXMtOExvd29WTEFFbVEzTGFDTDRKMVpsOXFrQdIBeEFVX3lxTE1zeGdMOEpHWnpseDY3eW9LdndJWXIyMzF1akVKT3FCLVE0b0FsSWMtVDR4UGNvUWZPUXI3RzZkSjFKN2RmeU8wY1pmaGRjU1JucTBZZk90OGhwNGNZR1k1VDVpaW0tekdUa2laTHNueUJwUXBDdUtQZQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261217-02",
+          "region": "tokyo",
+          "category": "경제·시사",
+          "lead": false,
+          "title": "오세훈, 도쿄서 서울 야간경제 구상…빛축제와 골목상권 잇는다",
+          "summary": "오세훈, 도쿄서 서울 야간경제 구상…빛축제와 골목상권 잇는다. 연합뉴스 보도 기준 주요 동경·관동 지역 이슈입니다. 원문 기사에서 상세 내용을 확인하실 수 있습니다.",
+          "point": "환율·유가·물가 변동은 현지 지상비와 고객의 소비 여력에 직접 영향을 미치는 핵심 변수입니다.",
+          "source": "연합뉴스",
+          "date": "2026-12-14",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5pbVJHbDhFVnpoNVFLSldmZVByOHd0TmdoZTJiQXl0Z3RjTGtxZ0pqTnc0YXVaVEFsQXRkZlhxTFVMWDBoY0VuRkc1MFpXVDZuVFJsaGhZdTNqcknSAWBBVV95cUxQZEotam14eVM0N1dsUTY0RVJPUlFNRU9SeWpMOTBKcG1pVzRlcFlBRURXaUtzQ0hLUHItUjdtcFk3Y0Zob1lZYVJ1SDlHNjNQN3hJZExlUzRuTGFNQzRoc2g?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "tokyo-20261217-03",
+          "region": "tokyo",
+          "category": "경제·시사",
+          "lead": false,
+          "title": "오세훈, 日도쿄서 야간경제 해법 모색…겨울축제가 골목상권까지",
+          "summary": "오세훈, 日도쿄서 야간경제 해법 모색…겨울축제가 골목상권까지 cpbc News",
+          "point": "환율·유가·물가 변동은 현지 지상비와 고객의 소비 여력에 직접 영향을 미치는 핵심 변수입니다.",
+          "source": "cpbc News",
+          "date": "2026-12-15",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9HUFpzaDJEeW9YQTNjaG9KamFpc0ZVTXNRQmlNSDcxb3RjOHl5c0I3Tk9FTm9GOUdsdVZIWEpjbGxGckFqVUNSSTVEUFVlOHhQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "hokkaido-20261217-01",
+          "region": "hokkaido",
+          "category": "관광·이벤트",
+          "lead": false,
+          "title": "설원을 가르는 완벽한 하루, 홋카이도 삿포로 스키 데스티네이션 5",
+          "summary": "설원을 가르는 완벽한 하루, 홋카이도 삿포로 스키 데스티네이션 5 노블레스닷컴",
+          "point": "동계·계절별 북해도 수요 흐름과 현장 이벤트 정보를 상품 구성 및 고객 안내에 반영해 볼 수 있습니다.",
+          "source": "노블레스닷컴",
+          "date": "2026-12-17",
+          "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxNVERCcUZBTV9GR194bWd6eEEzbFNLRURZaGpWVmpwcHdQRlRzNW1LQjVQdkFoQTNjWVlvN3pyc3BIVVBkNEpXVXo1OHRLUGVURGhVcENHTUxFWlR3ZEF3V3NYVmszYURlb2V4SkxmZzJTWXRmMGtWMHBzSDBfN1ZLbDdPS3FqZkIwSHNfNldkOEFwdUZjdFJVZF9kYlpGakhPTTZ0M1ZWbGM0dDhyYlZxNVRFbXdNMVlmUW54a0h5R2JTR210VlduM1VnQlpFZU1uV2czSTJQMEgyblFLa19jcUlBVTdvRHZYY3Rza3hMbzV5S0JLb3pMaUhjYU92RkF3c3JZdXRTbktpdktwTldlSm16ZFJyVnVod0ppVGtoZEZQRE1ILXZlRXRDSlZLSk9YMkloVl81QTZOOTF4N3Q0?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "hokkaido-20261217-02",
+          "region": "hokkaido",
+          "category": "관광·이벤트",
+          "lead": false,
+          "title": "삿포로 겨울여행의 인기, 동남아 예약 비중은 하락…설경과 온천의 경쟁력",
+          "summary": "삿포로 겨울여행의 인기, 동남아 예약 비중은 하락…설경과 온천의 경쟁력 여행레저신문",
+          "point": "동계·계절별 북해도 수요 흐름과 현장 이벤트 정보를 상품 구성 및 고객 안내에 반영해 볼 수 있습니다.",
+          "source": "여행레저신문",
+          "date": "2026-12-16",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQS25sLVc4aFdCdzhZOG5JczdoQ0NLTm9qY3Z6MUtCREswVWVzS0dpYU5PSE8zZDI2aF9RSmhTekN0bnJJMTRfMzFkN05QdGRITVhIOU5MWjJTTjBmWlQ5OTR2cXA4VWR2cExMMjhrT1RtNjhWVnRhUHdFdUJ3WE0zcGU3Vk84UWRtT3ZWOFlR?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "hokkaido-20261217-03",
+          "region": "hokkaido",
+          "category": "관광·이벤트",
+          "lead": false,
+          "title": "北 ‘중요 표적’ 된 관광 천국 홋카이도",
+          "summary": "北 ‘중요 표적’ 된 관광 천국 홋카이도. 채널A 보도 기준 주요 북해도(총괄) 지역 이슈입니다. 원문 기사에서 상세 내용을 확인하실 수 있습니다.",
+          "point": "동계·계절별 북해도 수요 흐름과 현장 이벤트 정보를 상품 구성 및 고객 안내에 반영해 볼 수 있습니다.",
+          "source": "채널A",
+          "date": "2026-12-13",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DVlZzQTl2X1k1RWdibXpjZWJrNXhPRm1YVXRsNndOQmt2R1NFQmtDNVM2RmFIdnJIOHE4ZzNzalFpOGNRNXVuRUw1UGJ1MmU3VGx1NzVPcVI3MmtmU0HSAWNBVV95cUxPdEp1eW42NDFPNjlFaG94OG01WWVjWmx6aHhxMXYzdHBZVFN0aTk0SmlkcHoxVmNScm1aYWx3dG12Mm1DNVVRRjNoaWIwZVFISlkybWotLVVja3ZTTF9nWjlmTmM?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    }
+  }
 }
