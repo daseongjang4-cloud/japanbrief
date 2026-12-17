@@ -61,29 +61,28 @@ def strip_html(text: str) -> str:
 
 
 def has_japanese(text: str) -> bool:
-    """히라가나·가타카나 등 일본어 문자가 남아 있는지 확인합니다."""
+    """문자열에 일본어(히라가나·가타카나)가 포함되어 있는지 확인합니다."""
     return bool(re.search(r"[\u3040-\u30ff]", text or ""))
 
 
 def translate_ja_to_ko_fallback(text: str) -> str:
-    """Gemini 실패 시 무료 Google 번역 API로 일본어를 한국어로 번역합니다."""
+    """Gemini 실패 시 무료 Google 번역 API로 일본어를 한국어로 자동 번역합니다."""
     if not text:
         return text
     try:
         q = urllib.parse.quote(text[:450])
         url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=ko&dt=t&q={q}"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         translated = "".join(part[0] for part in data[0] if part and part[0]).strip()
         return translated or text
-    except Exception as exc:
-        print(f"[WARN] 백업 번역 실패: {exc}")
+    except Exception:
         return text
 
 
-def resolve_real_url(link: str, original_title: str = "", lang: str = "ko") -> str:
-    """Google News 경유 주소를 실제 언론사 URL로 풀고, 실패 시 네이버/야후 뉴스 검색으로 연결합니다."""
+def resolve_real_url(link: str, title: str = "", lang: str = "ko") -> str:
+    """구글 요약/차단 페이지를 피하고 실제 언론사 주소 또는 뉴스 검색 결과로 연결합니다."""
     if not link or "news.google.com" not in link:
         return link
     try:
@@ -94,13 +93,14 @@ def resolve_real_url(link: str, original_title: str = "", lang: str = "ko") -> s
                 return final_url
     except Exception:
         pass
-
-    # 경유 주소 해석 실패 시 구글 차단/요약 페이지 대신 실제 뉴스 검색 결과로 연결
-    if original_title:
-        q = urllib.parse.quote(original_title)
-        if lang == "ja":
-            return f"https://news.yahoo.co.jp/search?p={q}"
-        return f"https://search.naver.com/search.naver?where=news&query={q}"
+    # 실제 주소를 못 풀면 구글 차단 대신 네이버 뉴스 / 야후 재팬 뉴스 검색으로 바로 연결
+    if title:
+        q = urllib.parse.quote(title)
+        return (
+            f"https://news.yahoo.co.jp/search?p={q}"
+            if lang == "ja"
+            else f"https://search.naver.com/search.naver?where=news&query={q}"
+        )
     return link
 
 
@@ -366,16 +366,13 @@ def main() -> None:
     if gemini_key:
         new_articles = summarize_with_gemini(new_articles, gemini_key)
 
-    # 최종 이중 안전장치: Gemini가 실패했거나 일본어가 남아 있으면 무료 번역기로 강제 번역
+    # 최종 이중 안전장치: Gemini가 실패해서 일본어가 남아 있으면 무료 번역기로 강제 한국어 번역
     for art in new_articles:
-        if art.get("lang") == "ja" or has_japanese(art["title"]) or has_japanese(art["summary"]):
-            if has_japanese(art["title"]) or (art.get("lang") == "ja" and not re.search(r"[가-힣]", art["title"])):
+        if art.get("lang") == "ja" or has_japanese(art["title"]):
+            if has_japanese(art["title"]):
                 art["title"] = translate_ja_to_ko_fallback(art["title"])
             if has_japanese(art["summary"]):
                 art["summary"] = translate_ja_to_ko_fallback(art["summary"])
-
-    # 임시 필드 제거 후 저장
-    for art in new_articles:
         art.pop("desc", None)
         art.pop("lang", None)
 
