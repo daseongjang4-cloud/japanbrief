@@ -1,4 +1,4 @@
- name: Daily Japan Team 3 Brief
+name: Daily Japan Team 3 Brief
 
 on:
   schedule:
@@ -28,11 +28,11 @@ jobs:
       - name: Commit and push updated data.json
         run: |
           if git diff --quiet data.json; then
-            echo "변경된 내용이 없습니다."
+            echo "no changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git commit -m "chore: update daily brief ($(date -u +%Y-%m-%d))"
+          git commit -m "chore: update daily brief"
           git push
