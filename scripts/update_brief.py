@@ -14,26 +14,75 @@ from pathlib import Path
 DATA_PATH = Path("data.json")
 MAX_ARCHIVE_DAYS = 30
 
-TOKYO_THUMBS = [
-    "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80",
-    "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=800&q=80",
-]
-HOKKAIDO_THUMBS = [
-    "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=800&q=80",
-]
+# 테마별 고화질 기본 사진 풀 (총 38장 — 하루 내 중복 없이 자동 배정)
+THUMB_POOLS = {
+    # 1. 도쿄·관동 (도심·관광지·근교)
+    "tokyo": [
+        "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1504109586057-7a2ae83d1338?auto=format&fit=crop&w=900&q=80",
+    ],
+    # 2. 북해도·홋카이도 (설경·오타루·온천)
+    "hokkaido": [
+        "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=900&q=80",
+    ],
+    # 3. 연예·공연·페스티벌 (K팝 전반, 해외 가수 월드투어, 연말 콘서트·시상식)
+    "ent": [
+        "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1464375117522-1311d6a5b81f?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80",
+    ],
+    # 4. 스포츠·경기장 (J리그, B리그, 야구, 마라톤, 경마, 국제대회)
+    "sports": [
+        "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1638569775042-ad07849118a0?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=900&q=80",
+    ],
+    # 5. 경제·시사·항공·환율
+    "biz": [
+        "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80",
+    ],
+    # 6. 정치·안보·외교
+    "pol": [
+        "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80",
+    ],
+}
 
+# 범용 키워드: 여행·경제·정치 + K팝·해외가수·연말 페스티벌 + 스포츠
 RSS_QUERIES = {
     "tokyo": {
-        "ko": "(도쿄 OR 동경 OR 요코하마 OR 하코네 OR 닛코) (여행 OR 관광 OR 경제 OR 정치 OR 축제 OR 엔화 OR 공연 OR 콘서트 OR 문화) when:7d",
-        "ent_ko": "(도쿄 OR 도쿄돔 OR 일본) (BTS OR 방탄 OR 방탄소년단 OR 빅뱅 OR K팝 OR 콘서트 OR 공연 OR 내한 OR 연예) when:7d",
+        "ko": "(도쿄 OR 동경 OR 요코하마 OR 하코네 OR 닛코) (여행 OR 관광 OR 경제 OR 정치 OR 축제 OR 엔화 OR 일루미네이션 OR 연말) when:7d",
+        "ent_ko": "(도쿄 OR 도쿄돔 OR 요코하마 OR 일본) (콘서트 OR 월드투어 OR K팝 OR 케이팝 OR 아이돌 OR 내한 OR 방일 OR 팝스타 OR 페스티벌 OR 뮤직뱅크 OR 홍백가합전 OR 카운트다운 OR 공연) when:7d",
+        "sports_ko": "(도쿄 OR 일본 OR 요코하마 OR 사이타마 OR 치바) (스포츠 OR 야구 OR 축구 OR 농구 OR J리그 OR B리그 OR 마라톤 OR 경마 OR 스타디움 OR 개막 OR 결승 OR 올림픽 OR 월드컵) when:7d",
     },
     "hokkaido": {
-        "ko": "(북해도 OR 홋카이도 OR 삿포로 OR 오타루) (여행 OR 관광 OR 폭설 OR 항공 OR 경제 OR 안보 OR 축제 OR 콘서트 OR 공연) when:7d",
+        "ko": "(북해도 OR 홋카이도 OR 삿포로 OR 오타루) (여행 OR 관광 OR 폭설 OR 항공 OR 경제 OR 안보 OR 축제 OR 콘서트 OR 공연 OR 스키 OR 스포츠 OR J리그 OR 농구) when:7d",
     },
 }
 
@@ -184,7 +233,15 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 12) -> list[
             except Exception:
                 pub_date = now_kst().strftime("%Y-%m-%d")
             if title and link:
-                items.append({"title": title, "url": link, "source": source, "date": pub_date, "desc": desc, "rss_image": "", "lang": lang})
+                items.append({
+                    "title": title,
+                    "url": link,
+                    "source": source,
+                    "date": pub_date,
+                    "desc": desc,
+                    "rss_image": "",
+                    "lang": lang,
+                })
     except Exception as exc:
         print(f"[WARN] Google RSS 수집 실패 ({lang}): {type(exc).__name__}")
     items.sort(key=lambda x: x["date"], reverse=True)
@@ -208,17 +265,54 @@ def fetch_yahoo_jp_rss(rss_url: str, max_items: int = 12) -> list[dict]:
             except Exception:
                 pub_date = now_kst().strftime("%Y-%m-%d")
             if title and link:
-                items.append({"title": title, "url": link, "source": "[일본 현지] Yahoo!ニュース", "date": pub_date, "desc": desc, "rss_image": "", "lang": "ja"})
+                items.append({
+                    "title": title,
+                    "url": link,
+                    "source": "[일본 현지] Yahoo!ニュース",
+                    "date": pub_date,
+                    "desc": desc,
+                    "rss_image": "",
+                    "lang": "ja",
+                })
     except Exception as exc:
         print(f"[WARN] Yahoo JP RSS 수집 실패: {type(exc).__name__}")
     return items
 
 
-def pick_unique_thumbnail(region: str, seed_text: str, used_thumbs: set[str], extracted_url: str) -> str:
+def pick_unique_thumbnail(region: str, seed_text: str, used_thumbs: set[str], extracted_url: str, category: str = "") -> str:
+    # 1순위: 실제 기사 og:image 추출 성공 시 최우선 사용
     if extracted_url and extracted_url not in used_thumbs and is_usable_image_url(extracted_url):
         used_thumbs.add(extracted_url)
         return extracted_url
-    pool = (TOKYO_THUMBS + HOKKAIDO_THUMBS) if region == "tokyo" else (HOKKAIDO_THUMBS + TOKYO_THUMBS)
+
+    text = seed_text.lower()
+
+    sports_kw = [
+        "스포츠", "야구", "축구", "농구", "배구", "테니스", "골프", "마라톤", "경마", "복싱", "격투기",
+        "j리그", "j-league", "b리그", "b.league", "npb", "mlb", "월드컵", "올림픽", "챔피언", "결승", "개막", "우승",
+        "스타디움", "경기장", "에스콘", "콘사도레", "아리마", "스키", "スキー", "サッカー", "野球", "バスケ", "競馬",
+        "スポーツ", "試合", "大会", "マラソン", "スタジアム", "リーグ", "五輪",
+    ]
+    ent_kw = [
+        "콘서트", "공연", "투어", "월드투어", "페스티벌", "라이브", "팬미팅", "시상식", "가요제", "홍백",
+        "카운트다운", "뮤직뱅크", "아레나", "도쿄돔", "내한", "방일", "해외가수", "팝스타", "밴드", "싱어",
+        "k팝", "케이팝", "k-pop", "j팝", "아이돌", "연예", "가수", "무대", "매진", "티켓", "연말 공연",
+        "ライブ", "コンサート", "ツアー", "フェス", "ドーム", "アリーナ", "来日", "紅白", "音楽", "エンタメ", "公演",
+    ]
+
+    # 2순위: 키워드·카테고리별 전용 사진 풀 선택 (돔/스타디움 중복 대비 스포츠 우선)
+    if any(k in text for k in sports_kw):
+        pool = THUMB_POOLS["sports"] + THUMB_POOLS[region]
+    elif any(k in text for k in ent_kw):
+        pool = THUMB_POOLS["ent"] + THUMB_POOLS[region]
+    elif category == "경제·시사" or any(k in text for k in ["항공", "운휴", "환율", "엔화", "공항", "물가"]):
+        pool = THUMB_POOLS["biz"] + THUMB_POOLS[region]
+    elif category == "정치·안보":
+        pool = THUMB_POOLS["pol"] + THUMB_POOLS[region]
+    else:
+        pool = THUMB_POOLS["tokyo"] + THUMB_POOLS["hokkaido"] if region == "tokyo" else THUMB_POOLS["hokkaido"] + THUMB_POOLS["tokyo"]
+
+    # 하루 내 중복 없이 배정
     start_idx = int(hashlib.md5(seed_text.encode("utf-8")).hexdigest(), 16) % len(pool)
     for offset in range(len(pool)):
         candidate = pool[(start_idx + offset) % len(pool)]
@@ -242,8 +336,8 @@ def default_point(region: str, category: str) -> str:
     if category == "경제·시사":
         return "환율·물가·항공 변동은 현지 지상비와 고객 소비 여력에 직접 영향을 미치는 핵심 변수입니다."
     if region == "tokyo":
-        return "도쿄 도심·공연·문화 이슈와 요코하마·하코네·닛코 등 근교 연계 일정 기획·상담에 참고하기 좋은 소식입니다."
-    return "계절별 북해도 수요 흐름과 현지 공연·이벤트 정보를 상품 구성 및 고객 안내에 반영해 볼 수 있습니다."
+        return "도쿄 도심·공연·스포츠 이슈와 요코하마·하코네·닛코 등 근교 연계 일정 기획·상담에 참고하기 좋은 소식입니다."
+    return "계절별 북해도 수요 흐름과 현지 공연·스포츠·이벤트 정보를 상품 구성 및 고객 안내에 반영해 볼 수 있습니다."
 
 
 def dedupe_and_pick(items: list[dict], existing_titles: set[str], limit: int = 2) -> list[dict]:
@@ -330,13 +424,14 @@ def main() -> None:
             if norm:
                 existing_titles.add(norm)
 
-    # 동경: Google RSS 한국어 2건 + 연예·공연 1건 + Yahoo 재팬 1건 (총 4건)
+    # 동경: 여행·경제 2건 + 공연·연예 1건 + 스포츠 1건 + Yahoo 재팬 현지 1건 (총 5건)
     tokyo_picked = (
         dedupe_and_pick(fetch_google_rss(RSS_QUERIES["tokyo"]["ko"], "ko", 12), existing_titles, limit=2)
-        + dedupe_and_pick(fetch_google_rss(RSS_QUERIES["tokyo"]["ent_ko"], "ko", 10), existing_titles, limit=1)
+        + dedupe_and_pick(fetch_google_rss(RSS_QUERIES["tokyo"]["ent_ko"], "ko", 12), existing_titles, limit=1)
+        + dedupe_and_pick(fetch_google_rss(RSS_QUERIES["tokyo"]["sports_ko"], "ko", 10), existing_titles, limit=1)
         + dedupe_and_pick(fetch_yahoo_jp_rss("https://news.yahoo.co.jp/rss/topics/domestic.xml", 12), existing_titles, limit=1)
     )
-    # 북해도: Google RSS 한국어 2건 + Yahoo 재팬 1건 (총 3건)
+    # 북해도: 한국어 2건 + Yahoo 재팬 현지 1건 (총 3건)
     hokkaido_picked = (
         dedupe_and_pick(fetch_google_rss(RSS_QUERIES["hokkaido"]["ko"], "ko", 12), existing_titles, limit=2)
         + dedupe_and_pick(fetch_yahoo_jp_rss("https://news.yahoo.co.jp/rss/topics/local.xml", 12), existing_titles, limit=1)
@@ -353,7 +448,7 @@ def main() -> None:
         for idx, item in enumerate(picked, start=1):
             cat = classify_category(f"{item['title']} {item['desc']}")
             extracted_img = item.get("rss_image") or extract_og_image(item["url"])
-            thumb = pick_unique_thumbnail(region, f"{today_str}-{region}-{item['title']}", used_thumbs, extracted_img)
+            thumb = pick_unique_thumbnail(region, f"{today_str}-{region}-{item['title']}", used_thumbs, extracted_img, cat)
             region_name = "동경·관동" if region == "tokyo" else "북해도(총괄)"
             summary = item["desc"] if len(item["desc"]) >= 35 else f"{item['title']}. {item['source']} 보도 기준 주요 {region_name} 지역 이슈입니다."
             new_articles.append({
