@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install URL decoder
+        run: pip install googlenewsdecoder
+
       - name: Fetch daily Tokyo & Hokkaido news
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -28,11 +31,11 @@ jobs:
       - name: Commit and push updated data.json
         run: |
           if git diff --quiet data.json; then
-            echo "no changes"
+            echo "변경된 내용이 없습니다."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git commit -m "chore: update daily brief"
+          git commit -m "chore: update daily brief ($(date -u +%Y-%m-%d))"
           git push
