@@ -27,6 +27,16 @@ HOKKAIDO_THUMBS = [
     "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=800&q=80",
 ]
 
+RSS_QUERIES = {
+    "tokyo": {
+        "ko": "(도쿄 OR 동경 OR 요코하마 OR 하코네 OR 닛코) (여행 OR 관광 OR 경제 OR 정치 OR 축제 OR 엔화 OR 공연 OR 콘서트 OR 문화) when:7d",
+        "ent_ko": "(도쿄 OR 도쿄돔 OR 일본) (BTS OR 방탄 OR 방탄소년단 OR 빅뱅 OR K팝 OR 콘서트 OR 공연 OR 내한 OR 연예) when:7d",
+    },
+    "hokkaido": {
+        "ko": "(북해도 OR 홋카이도 OR 삿포로 OR 오타루) (여행 OR 관광 OR 폭설 OR 항공 OR 경제 OR 안보 OR 축제 OR 콘서트 OR 공연) when:7d",
+    },
+}
+
 DAYS_KR = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -95,13 +105,13 @@ def translate_ja_to_ko_fallback(text: str) -> str:
         translated = ""
         try:
             translated = translate_with_google(chunk)
-        except Exception as exc:
-            print(f"[WARN] Google 번역 실패: {type(exc).__name__}")
+        except Exception:
+            pass
         if not translated or translated == chunk:
             try:
                 translated = translate_with_mymemory(chunk)
-            except Exception as exc:
-                print(f"[WARN] MyMemory 번역 실패: {type(exc).__name__}")
+            except Exception:
+                pass
         results.append(translated or chunk)
     return " ".join(results).strip()
 
@@ -115,7 +125,6 @@ def is_usable_image_url(url: str) -> bool:
 
 
 def extract_og_image(article_url: str) -> str:
-    """실제 언론사 페이지에서 og:image / twitter:image를 직접 추출합니다."""
     if not article_url or not article_url.startswith("http") or "news.google.com" in article_url:
         return ""
     try:
@@ -135,70 +144,54 @@ def extract_og_image(article_url: str) -> str:
                 candidate = urllib.parse.urljoin(article_url, html.unescape(m.group(1).strip()))
                 if is_usable_image_url(candidate):
                     return candidate
-    except Exception as exc:
-        print(f"[WARN] og:image 추출 실패 ({article_url[:50]}): {type(exc).__name__}")
+    except Exception:
+        pass
     return ""
 
 
-def fetch_naver_news_html(query: str, max_items: int = 10) -> list[dict]:
-    """네이버 뉴스 검색 페이지에서 실제 언론사 URL, 제목, 썸네일, 요약을 직접 추출합니다."""
+def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 12) -> list[dict]:
     encoded = urllib.parse.quote(query)
-    url = f"https://search.naver.com/search.naver?where=news&query={encoded}&sort=1"
+    if lang == "ja":
+        url = f"https://news.google.com/rss/search?q={encoded}&hl=ja&gl=JP&ceid=JP:ja"
+    else:
+        url = f"https://news.google.com/rss/search?q={encoded}&hl=ko&gl=KR&ceid=KR:ko"
     req = urllib.request.Request(url, headers=HEADERS)
     items = []
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            page = resp.read().decode("utf-8", errors="ignore")
-
-        # 기사 제목 링크 + 언론사 URL 추출
-        blocks = re.findall(r'<div class="news_wrap api_ani_send".*?</div>\s*</div>\s*</div>', page, re.DOTALL)
-        if not blocks:
-            blocks = re.findall(r'<a[^>]+class="news_tit"[^>]+href="(https?://[^"]+)"[^>]*title="([^"]+)"', page)
-            for href, title in blocks[:max_items]:
-                items.append({
-                    "title": strip_html(title),
-                    "url": html.unescape(href),
-                    "source": "주요 언론",
-                    "date": now_kst().strftime("%Y-%m-%d"),
-                    "desc": "",
-                    "rss_image": "",
-                    "lang": "ko",
-                })
-            return items
-
-        for blk in blocks[:max_items]:
-            tit_m = re.search(r'<a[^>]+class="news_tit"[^>]+href="(https?://[^"]+)"[^>]*title="([^"]+)"', blk)
-            if not tit_m:
-                continue
-            href = html.unescape(tit_m.group(1))
-            title = strip_html(tit_m.group(2))
-
-            press_m = re.search(r'<a[^>]+class="info press"[^>]*>(.*?)</a>', blk, re.DOTALL)
-            source = strip_html(press_m.group(1)).replace("언론사 선정", "").strip() if press_m else "주요 언론"
-
-            dsc_m = re.search(r'<a[^>]+class="api_txt_lines dsc_txt_wrap"[^>]*>(.*?)</a>', blk, re.DOTALL)
-            desc = strip_html(dsc_m.group(1)) if dsc_m else ""
-
-            img_m = re.search(r'<img[^>]+class="thumb"[^>]+(?:data-lazysrc|src)="(https?://[^"]+)"', blk)
-            thumb = html.unescape(img_m.group(1)) if img_m and is_usable_image_url(img_m.group(1)) else ""
-
-            if title and href:
-                items.append({
-                    "title": title,
-                    "url": href,
-                    "source": source,
-                    "date": now_kst().strftime("%Y-%m-%d"),
-                    "desc": desc,
-                    "rss_image": thumb,
-                    "lang": "ko",
-                })
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            raw = resp.read()
+        root = ET.fromstring(raw)
+        for node in root.findall("./channel/item")[:max_items]:
+            raw_title = strip_html(node.findtext("title") or "")
+            link = (node.findtext("link") or "").strip()
+            pub_raw = (node.findtext("pubDate") or "").strip()
+            desc = strip_html(node.findtext("description") or "")
+            source_el = node.find("source")
+            source_clean = strip_html(source_el.text) if source_el is not None and source_el.text else ""
+            source = source_clean or ("일본 언론" if lang == "ja" else "주요 언론")
+            if lang == "ja" and "[일본 현지]" not in source:
+                source = f"[일본 현지] {source}"
+            if source_clean and raw_title.endswith(f" - {source_clean}"):
+                title = raw_title[: -(len(source_clean) + 3)].strip()
+            elif " - " in raw_title:
+                title = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip()
+            else:
+                title = raw_title
+            if desc and source_clean and desc.endswith(source_clean):
+                desc = desc[: -len(source_clean)].strip()
+            try:
+                pub_date = parsedate_to_datetime(pub_raw).strftime("%Y-%m-%d")
+            except Exception:
+                pub_date = now_kst().strftime("%Y-%m-%d")
+            if title and link:
+                items.append({"title": title, "url": link, "source": source, "date": pub_date, "desc": desc, "rss_image": "", "lang": lang})
     except Exception as exc:
-        print(f"[WARN] 네이버 뉴스 수집 실패 ({query}): {type(exc).__name__}")
+        print(f"[WARN] Google RSS 수집 실패 ({lang}): {type(exc).__name__}")
+    items.sort(key=lambda x: x["date"], reverse=True)
     return items
 
 
 def fetch_yahoo_jp_rss(rss_url: str, max_items: int = 12) -> list[dict]:
-    """Yahoo! ニュース 공식 RSS에서 실제 기사 URL(news.yahoo.co.jp)을 수집합니다."""
     req = urllib.request.Request(rss_url, headers=HEADERS)
     items = []
     try:
@@ -215,15 +208,7 @@ def fetch_yahoo_jp_rss(rss_url: str, max_items: int = 12) -> list[dict]:
             except Exception:
                 pub_date = now_kst().strftime("%Y-%m-%d")
             if title and link:
-                items.append({
-                    "title": title,
-                    "url": link,
-                    "source": "[일본 현지] Yahoo!ニュース",
-                    "date": pub_date,
-                    "desc": desc,
-                    "rss_image": "",
-                    "lang": "ja",
-                })
+                items.append({"title": title, "url": link, "source": "[일본 현지] Yahoo!ニュース", "date": pub_date, "desc": desc, "rss_image": "", "lang": "ja"})
     except Exception as exc:
         print(f"[WARN] Yahoo JP RSS 수집 실패: {type(exc).__name__}")
     return items
@@ -233,7 +218,6 @@ def pick_unique_thumbnail(region: str, seed_text: str, used_thumbs: set[str], ex
     if extracted_url and extracted_url not in used_thumbs and is_usable_image_url(extracted_url):
         used_thumbs.add(extracted_url)
         return extracted_url
-
     pool = (TOKYO_THUMBS + HOKKAIDO_THUMBS) if region == "tokyo" else (HOKKAIDO_THUMBS + TOKYO_THUMBS)
     start_idx = int(hashlib.md5(seed_text.encode("utf-8")).hexdigest(), 16) % len(pool)
     for offset in range(len(pool)):
@@ -278,7 +262,6 @@ def dedupe_and_pick(items: list[dict], existing_titles: set[str], limit: int = 2
 def summarize_with_gemini(articles: list[dict], api_key: str) -> list[dict]:
     if not api_key or not articles:
         return articles
-
     prompt_items = [
         {"id": a["id"], "region": a["region"], "lang": a.get("lang", "ko"), "title": a["title"], "source": a["source"], "desc": a.get("desc", "")}
         for a in articles
@@ -315,9 +298,6 @@ def summarize_with_gemini(articles: list[dict], api_key: str) -> list[dict]:
             if e.get("point"):
                 a["point"] = e["point"].strip()
         print("[INFO] Gemini 번역 및 요약 완료")
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="ignore")[:200]
-        print(f"[WARN] Gemini HTTP 오류 {exc.code}(백업 번역 사용): {body}")
     except Exception as exc:
         print(f"[WARN] Gemini 호출 실패(백업 번역 사용): {type(exc).__name__}")
     return articles
@@ -350,15 +330,15 @@ def main() -> None:
             if norm:
                 existing_titles.add(norm)
 
-    # 동경: 네이버 한국어 2건 + 네이버 BTS/도쿄돔/연예 1건 + Yahoo 재팬 1건
+    # 동경: Google RSS 한국어 2건 + 연예·공연 1건 + Yahoo 재팬 1건 (총 4건)
     tokyo_picked = (
-        dedupe_and_pick(fetch_naver_news_html("도쿄 여행 관광 경제", 10), existing_titles, limit=2)
-        + dedupe_and_pick(fetch_naver_news_html("도쿄돔 BTS 빅뱅 K팝 콘서트", 8), existing_titles, limit=1)
+        dedupe_and_pick(fetch_google_rss(RSS_QUERIES["tokyo"]["ko"], "ko", 12), existing_titles, limit=2)
+        + dedupe_and_pick(fetch_google_rss(RSS_QUERIES["tokyo"]["ent_ko"], "ko", 10), existing_titles, limit=1)
         + dedupe_and_pick(fetch_yahoo_jp_rss("https://news.yahoo.co.jp/rss/topics/domestic.xml", 12), existing_titles, limit=1)
     )
-    # 북해도: 네이버 한국어 2건 + Yahoo 재팬 1건
+    # 북해도: Google RSS 한국어 2건 + Yahoo 재팬 1건 (총 3건)
     hokkaido_picked = (
-        dedupe_and_pick(fetch_naver_news_html("북해도 홋카이도 삿포로 여행 관광", 10), existing_titles, limit=2)
+        dedupe_and_pick(fetch_google_rss(RSS_QUERIES["hokkaido"]["ko"], "ko", 12), existing_titles, limit=2)
         + dedupe_and_pick(fetch_yahoo_jp_rss("https://news.yahoo.co.jp/rss/topics/local.xml", 12), existing_titles, limit=1)
     )
 
@@ -372,14 +352,8 @@ def main() -> None:
     for region, picked in [("tokyo", tokyo_picked), ("hokkaido", hokkaido_picked)]:
         for idx, item in enumerate(picked, start=1):
             cat = classify_category(f"{item['title']} {item['desc']}")
-            real_url = item["url"]
-            extracted_img = item.get("rss_image") or extract_og_image(real_url)
-            if extracted_img:
-                print(f"[INFO] 실제 썸네일 추출 성공 ({region}-{idx:02d}): {extracted_img[:55]}")
-            else:
-                print(f"[WARN] 기본 썸네일 사용 ({region}-{idx:02d}): {real_url[:55]}")
+            extracted_img = item.get("rss_image") or extract_og_image(item["url"])
             thumb = pick_unique_thumbnail(region, f"{today_str}-{region}-{item['title']}", used_thumbs, extracted_img)
-
             region_name = "동경·관동" if region == "tokyo" else "북해도(총괄)"
             summary = item["desc"] if len(item["desc"]) >= 35 else f"{item['title']}. {item['source']} 보도 기준 주요 {region_name} 지역 이슈입니다."
             new_articles.append({
@@ -392,7 +366,7 @@ def main() -> None:
                 "point": default_point(region, cat),
                 "source": item["source"],
                 "date": item["date"],
-                "url": real_url,
+                "url": item["url"],
                 "thumbnail": thumb,
                 "desc": item["desc"],
                 "lang": item["lang"],
@@ -401,8 +375,6 @@ def main() -> None:
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gemini_key:
         new_articles = summarize_with_gemini(new_articles, gemini_key)
-    else:
-        print("[WARN] GEMINI_API_KEY가 비어 있어 백업 번역(Google→MyMemory)을 사용합니다.")
 
     for art in new_articles:
         lang = art.get("lang", "ko")
