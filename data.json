@@ -9,13 +9,13 @@
           "region": "tokyo",
           "category": "경제·시사",
           "lead": true,
-          "title": "[일본 특징주] SMBC닛코, 미즈호 제치고 엔화채 인수 1위 눈앞",
-          "summary": "[일본 특징주] SMBC닛코, 미즈호 제치고 엔화채 인수 1위 눈앞",
+          "title": "[도쿄환시] 달러-엔 하락…BOJ 금리 인상에 엔화 강세",
+          "summary": "[도쿄환시] 달러-엔 하락…BOJ 금리 인상에 엔화 강세. KB Think 보도 기준 주요 동경·관동 지역 이슈입니다.",
           "point": "환율·물가·항공 변동은 현지 지상비와 고객 소비 여력에 직접 영향을 미치는 핵심 변수입니다.",
-          "source": "뉴스핌",
+          "source": "KB Think",
           "date": "2026-12-18",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5QM0xhUVFyeGdxM2xSbEFIWllzdmotMFJuNUdfUHVJcTRWRFREdHJVNG1rLTNDb0dpY3pNaTA0UUhfSWg4blJ6U0hGbHJFZXptN1luNkhvcEdvbUNM?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9TSWRRMFRVZFV5TUQtNWRRVjhGWUVrOTR1M25DcmxnbEhyeTJmT3h6TzBvcmJ0dU1JMENoSGNjOGd2OUZVQnh6UzZYMEsxbE1DMGg3TEhMc09NRTRiMVVDUFluZmlMNEpSbk4zT2x4STQwUQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "tokyo-20261218-02",
@@ -59,18 +59,31 @@
         {
           "id": "tokyo-20261218-05",
           "region": "tokyo",
-          "category": "관광·이벤트",
+          "category": "정치·안보",
           "lead": false,
-          "title": "20일부터 관동에서 눈 예보 한온차 주의",
-          "summary": "20일부터 관동에서 눈 예보 한온차 주의. [일본 현지] Yahoo!뉴스 보도 기준 주요 동경·관동 지역 이슈입니다.",
-          "point": "도쿄 도심·공연·스포츠 이슈와 요코하마·하코네·닛코 등 근교 연계 일정 기획·상담에 참고하기 좋은 소식입니다.",
+          "title": "정부 새로운 안보 3 문서를 각의 결정",
+          "summary": "정부 새로운 안보 3 문서를 각의 결정. [일본 현지] Yahoo! 뉴스 보도 기준 주요 동경·관동 지역 이슈입니다.",
+          "point": "지정학적 이슈가 고객 심리에 미칠 수 있어 항공 운항 및 현지 안전 동향을 수시로 점검할 필요가 있습니다.",
           "source": "[일본 현지] Yahoo!ニュース",
           "date": "2026-12-18",
-          "url": "https://news.yahoo.co.jp/pickup/6606665?source=rss",
-          "thumbnail": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2026/12/18/bf6e01297045c24bac40e0662b87f29bc09bf291cc08cd9ebf13b479e8c178ac.jpg"
+          "url": "https://news.yahoo.co.jp/pickup/6606706?source=rss",
+          "thumbnail": "https://s.yimg.jp/images/news-web/versions/20261218-ff14104/all/images/ogp_default.png"
         },
         {
           "id": "hokkaido-20261218-01",
+          "region": "hokkaido",
+          "category": "정치·안보",
+          "lead": false,
+          "title": "제주도의회, 연말 일본 삿포로 3박4일 출장 ‘논란’",
+          "summary": "제주도의회, 연말 일본 삿포로 3박4일 출장 ‘논란’. 제주투데이 보도 기준 주요 북해도(총괄) 지역 이슈입니다.",
+          "point": "지정학적 이슈가 고객 심리에 미칠 수 있어 항공 운항 및 현지 안전 동향을 수시로 점검할 필요가 있습니다.",
+          "source": "제주투데이",
+          "date": "2026-12-18",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1WTG9sM0RVNEgteWZaNHdvakNfbl9TbkVBVDZyS1hfUzMzOGVFbk8yTlRUTlFxZmtKenIxZnJlYTdISUhBUWlFLUw0TVp3d0FtRzh5NXM3T2wxYndYNWg0VEd1VmN4RjlYV2haVTBn?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261218-02",
           "region": "hokkaido",
           "category": "관광·이벤트",
           "lead": false,
@@ -81,19 +94,6 @@
           "date": "2026-12-16",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9WNEdObjh0R2NjSnh5MDBlVEN4VVBlcHZ5UWNERW9yNUhEOGM5Y2l0aDZiQ3NtMTdpT1VLR2EtbUZpVnBlS2xYRVhQQjlPdnNwWlNGOElHT3RETGE2dU9fWGJ3?oc=5",
           "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261218-02",
-          "region": "hokkaido",
-          "category": "관광·이벤트",
-          "lead": false,
-          "title": "스키는 설원에서, 저녁은 도심에서… 홋카이도 아사히카와의 겨울",
-          "summary": "스키는 설원에서, 저녁은 도심에서… 홋카이도 아사히카와의 겨울. 트래블아이 보도 기준 주요 북해도(총괄) 지역 이슈입니다.",
-          "point": "계절별 북해도 수요 흐름과 현지 공연·스포츠·이벤트 정보를 상품 구성 및 고객 안내에 반영해 볼 수 있습니다.",
-          "source": "트래블아이",
-          "date": "2026-12-14",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1qNHZSTlJhOVF2emUyZjdpazB6eDBfZnJMZERUdEVqLTFmZVVmNUpSUnZJbjZDck1jWVJHRVJJV2tRdWRMaFZNcWdObVFqS1VlNnFKNl9ycGppMG5aOXFXU1RWSE0xaDh1T2c?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "hokkaido-20261218-03",
