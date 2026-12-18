@@ -1,6 +1,89 @@
 {
-  "defaultDate": "2026-12-17",
+  "defaultDate": "2026-12-18",
   "issues": {
+    "2026-12-18": {
+      "issueLabel": "2026년 12월 18일 금요일",
+      "articles": [
+        {
+          "id": "tokyo-20261218-01",
+          "region": "tokyo",
+          "category": "관광·이벤트",
+          "lead": true,
+          "title": "연말 도쿄 여행! 맛집부터 빈티지 숍까지, 직접 다녀온 10곳",
+          "summary": "연말 도쿄 여행! 맛집부터 빈티지 숍까지, 직접 다녀온 10곳 하퍼스 바자 코리아",
+          "point": "도쿄 본도심뿐 아니라 요코하마·하코네·닛코 등 근교 연계 일정 기획·상담에 참고하기 좋은 이슈입니다.",
+          "source": "하퍼스 바자 코리아",
+          "date": "2026-12-17",
+          "url": "https://search.naver.com/search.naver?where=news&query=%EC%97%B0%EB%A7%90%20%EB%8F%84%EC%BF%84%20%EC%97%AC%ED%96%89%21%20%EB%A7%9B%EC%A7%91%EB%B6%80%ED%84%B0%20%EB%B9%88%ED%8B%B0%EC%A7%80%20%EC%88%8D%EA%B9%8C%EC%A7%80%2C%20%EC%A7%81%EC%A0%91%20%EB%8B%A4%EB%85%80%EC%98%A8%2010%EA%B3%B3",
+          "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261218-02",
+          "region": "tokyo",
+          "category": "경제·시사",
+          "lead": false,
+          "title": "[만화경] 한일 경협과 ‘도쿄 선언’",
+          "summary": "[만화경] 한일 경협과 ‘도쿄 선언’. 서울경제 보도 기준 주요 동경·관동 지역 이슈입니다. 원문 기사에서 상세 내용을 확인하실 수 있습니다.",
+          "point": "환율·물가·항공 변동은 현지 지상비와 고객 소비 여력에 직접 영향을 미치는 핵심 변수입니다.",
+          "source": "서울경제",
+          "date": "2026-12-17",
+          "url": "https://search.naver.com/search.naver?where=news&query=%5B%EB%A7%8C%ED%99%94%EA%B2%BD%5D%20%ED%95%9C%EC%9D%BC%20%EA%B2%BD%ED%98%91%EA%B3%BC%20%E2%80%98%EB%8F%84%EC%BF%84%20%EC%84%A0%EC%96%B8%E2%80%99",
+          "thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "tokyo-20261218-03",
+          "region": "tokyo",
+          "category": "관광·이벤트",
+          "lead": false,
+          "title": "横浜の新たな観光ブランディング「花の港」、緑区の醸造所が独自クラフトビールを開発",
+          "summary": "横浜の新たな観光ブランディング「花の港」、緑区の醸造所が独自クラフトビールを開発 新横浜新聞（しんよこ新聞）",
+          "point": "도쿄 본도심뿐 아니라 요코하마·하코네·닛코 등 근교 연계 일정 기획·상담에 참고하기 좋은 이슈입니다.",
+          "source": "[일본 현지] 新横浜新聞（しんよこ新聞）",
+          "date": "2026-12-17",
+          "url": "https://news.yahoo.co.jp/search?p=%E6%A8%AA%E6%B5%9C%E3%81%AE%E6%96%B0%E3%81%9F%E3%81%AA%E8%A6%B3%E5%85%89%E3%83%96%E3%83%A9%E3%83%B3%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%80%8C%E8%8A%B1%E3%81%AE%E6%B8%AF%E3%80%8D%E3%80%81%E7%B7%91%E5%8C%BA%E3%81%AE%E9%86%B8%E9%80%A0%E6%89%80%E3%81%8C%E7%8B%AC%E8%87%AA%E3%82%AF%E3%83%A9%E3%83%95%E3%83%88%E3%83%93%E3%83%BC%E3%83%AB%E3%82%92%E9%96%8B%E7%99%BA",
+          "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "hokkaido-20261218-01",
+          "region": "hokkaido",
+          "category": "정치·안보",
+          "lead": false,
+          "title": "민생 위기 속 제주도의회 대규모 해외출장 논란",
+          "summary": "민생 위기 속 제주도의회 대규모 해외출장 논란. 제민일보 보도 기준 주요 북해도(총괄) 지역 이슈입니다. 원문 기사에서 상세 내용을 확인하실 수 있습니다.",
+          "point": "지정학적 헤드라인이 고객 심리에 미칠 수 있어 항공 운항 및 현지 안전 동향을 수시로 점검할 필요가 있습니다.",
+          "source": "제민일보",
+          "date": "2026-12-17",
+          "url": "https://search.naver.com/search.naver?where=news&query=%EB%AF%BC%EC%83%9D%20%EC%9C%84%EA%B8%B0%20%EC%86%8D%20%EC%A0%9C%EC%A3%BC%EB%8F%84%EC%9D%98%ED%9A%8C%20%EB%8C%80%EA%B7%9C%EB%AA%A8%20%ED%95%B4%EC%99%B8%EC%B6%9C%EC%9E%A5%20%EB%85%BC%EB%9E%80",
+          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "hokkaido-20261218-02",
+          "region": "hokkaido",
+          "category": "관광·이벤트",
+          "lead": false,
+          "title": "北 ‘중요 표적’ 된 관광 천국 홋카이도",
+          "summary": "北 ‘중요 표적’ 된 관광 천국 홋카이도. 채널A 보도 기준 주요 북해도(총괄) 지역 이슈입니다. 원문 기사에서 상세 내용을 확인하실 수 있습니다.",
+          "point": "계절별 북해도 수요 흐름과 현지 이벤트 정보를 상품 구성 및 고객 안내에 반영해 볼 수 있습니다.",
+          "source": "채널A",
+          "date": "2026-12-13",
+          "url": "https://search.naver.com/search.naver?where=news&query=%E5%8C%97%20%E2%80%98%EC%A4%91%EC%9A%94%20%ED%91%9C%EC%A0%81%E2%80%99%20%EB%90%9C%20%EA%B4%80%EA%B4%91%20%EC%B2%9C%EA%B5%AD%20%ED%99%8B%EC%B9%B4%EC%9D%B4%EB%8F%84",
+          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          "id": "hokkaido-20261218-03",
+          "region": "hokkaido",
+          "category": "관광·이벤트",
+          "lead": false,
+          "title": "札幌の都市交通データブック2025",
+          "summary": "札幌の都市交通データブック2025. [일본 현지] 札幌市 보도 기준 주요 북해도(총괄) 지역 이슈입니다. 원문 기사에서 상세 내용을 확인하실 수 있습니다.",
+          "point": "계절별 북해도 수요 흐름과 현지 이벤트 정보를 상품 구성 및 고객 안내에 반영해 볼 수 있습니다.",
+          "source": "[일본 현지] 札幌市",
+          "date": "2026-12-15",
+          "url": "https://news.yahoo.co.jp/search?p=%E6%9C%AD%E5%B9%8C%E3%81%AE%E9%83%BD%E5%B8%82%E4%BA%A4%E9%80%9A%E3%83%87%E3%83%BC%E3%82%BF%E3%83%96%E3%83%83%E3%82%AF2025",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=800&q=80"
+        }
+      ]
+    },
     "2026-12-17": {
       "issueLabel": "2026년 12월 17일 목요일",
       "articles": [
