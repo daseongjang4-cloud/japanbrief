@@ -118,6 +118,12 @@
       return '관광·수요';
     }
 
+    function detectRegion(art) {
+      const t = `${art.region || ''} ${art.title || ''} ${art.summary || ''}`;
+      if (/북해도|홋카이도|삿포로|구시로|네무로|비에이|오타루|hok/i.test(t)) return 'hokkaido';
+      return 'tokyo';
+    }
+
     function getArticles() {
       const q = state.keyword.trim().toLowerCase();
       const all = q || state.selectedDate === 'ALL';
@@ -129,7 +135,7 @@
             ...a,
             _date: d,
             _cat: classify(a),
-            _reg: String(a.region || '').includes('hok') ? 'hokkaido' : 'tokyo'
+            _reg: detectRegion(a)
           });
         }
       }
