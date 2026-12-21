@@ -6,1483 +6,168 @@
   <title>일본 3팀 데일리 지역 브리핑</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700;900&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF9F6;
-      --paper: #FFFFFF;
-      --ink: #1A1A1A;
-      --muted: #52606D;
-      --subtle: #64748B;
-      --navy: #0A2540;
-      --navy-soft: #EEF2F6;
-      --crimson: #9B1C1C;
-      --crimson-soft: #FDF2F2;
-      --border: #D9D5CC;
-      --border-light: #E8E4DC;
-      --hl: #FEF08A;
-      --serif: "Noto Serif KR", "Batang", Georgia, serif;
-      --sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --bg: #FAF9F6; --paper: #FFFFFF; --ink: #1A1A1A; --muted: #52606D;
+      --navy: #0A2540; --navy-soft: #EEF2F6; --crimson: #9B1C1C; --border: #D9D5CC;
+      --serif: "Noto Serif KR", Georgia, serif; --sans: "Noto Sans KR", sans-serif;
     }
-
     * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button, input, select { font-family: inherit; }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 20px 64px;
-    }
-
-    /* ── Masthead (McKinsey × Chosun Ilbo double rule) ── */
-    .masthead {
-      text-align: center;
-      padding: 18px 0 16px;
-      border-top: 3px solid var(--navy);
-      border-bottom: 1px solid var(--navy);
-      position: relative;
-      margin-bottom: 18px;
-    }
-    .masthead::after {
-      content: "";
-      display: block;
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 3px;
-      border-bottom: 1px solid var(--navy);
-    }
-    .masthead-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      color: var(--crimson);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .masthead-title {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--navy);
-      line-height: 1.25;
-    }
-    .masthead-meta {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px 14px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .masthead-meta strong { color: var(--ink); font-weight: 600; }
-
-    /* ── Live Weather Desk ── */
-    .weather-strip {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--navy);
-      padding: 12px 16px;
-      margin-bottom: 18px;
-    }
-    .weather-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border-light);
-      font-size: 12px;
-      color: var(--subtle);
-    }
-    .weather-header-title {
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--navy);
-      text-transform: uppercase;
-    }
-    .weather-refresh-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--navy);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
-      cursor: pointer;
-    }
-    .weather-refresh-btn:hover { background: var(--navy-soft); }
-
-    .weather-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 24px;
-    }
-    .weather-card {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-    .weather-card + .weather-card {
-      border-left: 1px solid var(--border-light);
-      padding-left: 24px;
-    }
-    .weather-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 4px 12px;
-    }
-    .weather-city {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--ink);
-    }
-    .weather-badge {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      color: #fff;
-      background: var(--navy);
-    }
-    .weather-badge.hokkaido { background: var(--crimson); }
-    .weather-now {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .weather-card.hokkaido .weather-now { color: var(--crimson); }
-    .weather-detail {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 4px 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* ── Toolbar ── */
-    .toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 12px 0 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .toolbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .view-toggle {
-      display: inline-flex;
-      border: 1px solid var(--navy);
-      background: var(--paper);
-    }
-    .view-btn {
-      border: none;
-      background: transparent;
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .view-btn + .view-btn { border-left: 1px solid var(--navy); }
-    .view-btn.active {
-      background: var(--navy);
-      color: #FFFFFF;
-    }
-
-    .archive-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .archive-select {
-      border: 1px solid var(--navy);
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 28px 7px 11px;
-      cursor: pointer;
-      min-width: 152px;
-    }
-
-    .print-btn {
-      border: 1px solid var(--navy);
-      background: var(--paper);
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 14px;
-      cursor: pointer;
-    }
-    .print-btn:hover { background: var(--navy-soft); }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 11px;
-      cursor: pointer;
-    }
-    .pill-btn:hover { border-color: var(--navy); color: var(--navy); }
-    .pill-btn.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #FFFFFF;
-    }
-    .pill-btn.active.hokkaido {
-      background: var(--crimson);
-      border-color: var(--crimson);
-    }
-
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-      min-width: min(320px, 100%);
-      flex: 1;
-      max-width: 400px;
-    }
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      width: 15px;
-      height: 15px;
-      color: var(--subtle);
-      pointer-events: none;
-    }
-    .search-input {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 13px;
-      padding: 8px 34px 8px 34px;
-      outline: none;
-    }
-    .search-input:focus {
-      border-color: var(--navy);
-      box-shadow: 0 0 0 2px rgba(10, 37, 64, 0.08);
-    }
-    .search-clear {
-      position: absolute;
-      right: 8px;
-      border: none;
-      background: transparent;
-      color: var(--subtle);
-      font-size: 16px;
-      line-height: 1;
-      padding: 2px 5px;
-      cursor: pointer;
-      display: none;
-    }
-    .search-clear.visible { display: inline-block; }
-
-    /* ── Search / Archive Status Banner ── */
-    .search-status {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--navy-soft);
-      border-left: 3px solid var(--navy);
-      padding: 9px 14px;
-      margin-bottom: 18px;
-      font-size: 13px;
-      color: var(--navy);
-    }
-    .search-status.visible { display: flex; }
-    .search-status strong { font-weight: 700; }
-    .status-reset-btn {
-      border: 1px solid var(--navy);
-      background: var(--paper);
-      color: var(--navy);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-    .status-reset-btn:hover { background: var(--navy); color: #fff; }
-
-    mark.hl {
-      background: var(--hl);
-      color: var(--ink);
-      padding: 0 2px;
-      border-radius: 2px;
-    }
-
-    /* ── Thumbnails & Badges ── */
-    .thumb-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: #E9E6DF;
-    }
-    .thumb-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-    .region-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      color: #FFFFFF;
-      background: var(--navy);
-      letter-spacing: 0.02em;
-    }
-    .region-badge.hokkaido { background: var(--crimson); }
-
-    .issue-chip {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--navy);
-      background: var(--navy-soft);
-      padding: 1px 6px;
-      margin-right: 4px;
-    }
-
-    .meta-line {
-      font-size: 12px;
-      color: var(--subtle);
-      margin-bottom: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px 6px;
-    }
-    .meta-cat { font-weight: 700; color: var(--ink); }
-
-    /* ── View 1: Expanded Editorial Journal (펼쳐보기) ── */
-    .expanded-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .lead-article {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 24px;
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--navy);
-      padding: 20px;
-    }
-    .lead-article .article-title {
-      font-size: clamp(21px, 2.4vw, 27px);
-    }
-    .expanded-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-    .expanded-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-    }
-    .expanded-card .card-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .lead-body {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .article-title {
-      margin: 0 0 10px;
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.38;
-      color: var(--ink);
-      word-break: keep-all;
-    }
-    .article-summary {
-      margin: 0 0 14px;
-      font-size: 14px;
-      color: #2D3748;
-      line-height: 1.65;
-    }
-    .point-box {
-      background: #F4F5F7;
-      border-left: 3px solid var(--navy);
-      padding: 10px 12px;
-      margin-bottom: 14px;
-    }
-    .point-box.hokkaido { border-left-color: var(--crimson); }
-    .point-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 4px;
-      letter-spacing: 0.03em;
-    }
-    .point-box.hokkaido .point-label { color: var(--crimson); }
-    .point-text {
-      margin: 0;
-      font-size: 13px;
-      color: #1F2937;
-      line-height: 1.55;
-    }
-    .card-footer {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-light);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--subtle);
-    }
-    .ext-link {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-      white-space: nowrap;
-    }
-    .ext-link:hover { text-decoration: underline; }
-
-    /* ── View 2: Album Grid (앨범형) ── */
-    .album-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .album-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .album-card:hover {
-      border-color: var(--navy);
-      box-shadow: 0 4px 14px rgba(10, 37, 64, 0.08);
-    }
-    .album-card:hover .thumb-frame img { transform: scale(1.03); }
-    .album-body {
-      padding: 14px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .album-title {
-      margin: 0 0 8px;
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--ink);
-      word-break: keep-all;
-    }
-    .album-summary {
-      margin: 0 0 14px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .album-footer {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-light);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-    }
-    .expand-btn {
-      border: none;
-      background: transparent;
-      padding: 0;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-    }
-
-    /* ── Empty & Error State ── */
-    .state-box {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      padding: 48px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
-    .state-box h3 {
-      margin: 0 0 8px;
-      font-family: var(--serif);
-      font-size: 19px;
-      color: var(--navy);
-    }
-    .state-box p { margin: 0 0 14px; font-size: 14px; }
-
-    /* ── Reader Modal ── */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 20, 32, 0.58);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 1000;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-dialog {
-      background: var(--paper);
-      width: 100%;
-      max-width: 720px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-top: 3px solid var(--navy);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--border-light);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .modal-close {
-      border: none;
-      background: transparent;
-      font-size: 22px;
-      line-height: 1;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 0 4px;
-    }
-    .modal-close:hover { color: var(--ink); }
-    .modal-content { padding: 18px 22px 22px; }
-    .modal-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      display: block;
-      margin-bottom: 18px;
-      background: #E9E6DF;
-    }
-    .modal-title {
-      margin: 0 0 12px;
-      font-family: var(--serif);
-      font-size: clamp(20px, 2.8vw, 25px);
-      font-weight: 700;
-      line-height: 1.38;
-      color: var(--ink);
-      word-break: keep-all;
-    }
-    .modal-summary {
-      margin: 0 0 16px;
-      font-size: 14.5px;
-      color: #2D3748;
-      line-height: 1.72;
-    }
-    .modal-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-light);
-      font-size: 12.5px;
-      color: var(--subtle);
-    }
-    .modal-cta {
-      background: var(--navy);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 16px;
-      display: inline-block;
-    }
-    .modal-cta:hover { opacity: 0.92; }
-
-    .site-footer {
-      margin-top: 40px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--subtle);
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 960px) {
-      .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .lead-article { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 680px) {
-      .weather-grid,
-      .expanded-grid,
-      .album-grid { grid-template-columns: 1fr; }
-      .weather-card + .weather-card {
-        border-left: none;
-        border-top: 1px solid var(--border-light);
-        padding-left: 0;
-        padding-top: 12px;
-      }
-      .search-box { max-width: 100%; width: 100%; }
-    }
-
-    /* ── Print / PDF Export ── */
-    @media print {
-      body { background: #FFFFFF; }
-      .container { max-width: 100%; padding: 0; }
-      .toolbar,
-      .search-status,
-      .weather-refresh-btn,
-      .modal-backdrop,
-      .status-reset-btn { display: none !important; }
-      .weather-strip,
-      .lead-article,
-      .expanded-card { break-inside: avoid; box-shadow: none; }
-      .expanded-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-      .lead-article { grid-template-columns: 1fr 1fr; gap: 16px; }
-      mark.hl { background: transparent; padding: 0; }
-    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 20px 60px; }
+    .masthead { text-align: center; padding: 16px 0; border-top: 3px solid var(--navy); border-bottom: 2px solid var(--navy); margin-bottom: 16px; }
+    .masthead h1 { margin: 4px 0 0; font-family: var(--serif); color: var(--navy); font-size: clamp(24px, 3.8vw, 36px); }
+    .weather-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; background: var(--paper); border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 14px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button, select, input { font-family: inherit; }
+    .btn, select { border: 1px solid var(--navy); background: var(--paper); color: var(--navy); padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn.active { background: var(--navy); color: #fff; }
+    .pill { border: 1px solid var(--border); background: var(--paper); color: var(--muted); padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .search { min-width: 260px; border: 1px solid var(--border); background: var(--paper); padding: 7px 11px; font-size: 13px; }
+    .banner { display: none; justify-content: space-between; align-items: center; background: var(--navy-soft); border-left: 3px solid var(--navy); padding: 9px 14px; margin-bottom: 14px; font-size: 13px; color: var(--navy); }
+    .banner.show { display: flex; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid.expanded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { background: var(--paper); border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .thumb { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: #E5E7EB; }
+    .body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .meta { font-size: 12px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; }
+    .title { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.38; }
+    .summary { margin: 0; font-size: 13.5px; color: #334155; line-height: 1.58; }
+    .foot { margin-top: auto; padding-top: 10px; border-top: 1px solid #ECE8E0; display: flex; justify-content: space-between; font-size: 12px; }
+    .foot a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    @media (max-width: 900px) { .grid, .grid.expanded, .weather-strip { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="masthead">
-      <div class="masthead-kicker">JAPAN REGIONAL BRIEF · 동경 &amp; 북해도 데일리 저널</div>
-      <h1 class="masthead-title">일본 3팀 데일리 지역 브리핑</h1>
-      <div class="masthead-meta">
-        <span>발행 기준: <strong id="issueLabelText">불러오는 중...</strong></span>
-        <span>·</span>
-        <span>표시 기사: <strong id="articleCountText">0건</strong></span>
-      </div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--crimson);">JAPAN REGIONAL BRIEF</div>
+      <h1>일본 3팀 데일리 지역 브리핑</h1>
+      <div style="margin-top:6px;font-size:13px;color:var(--muted);" id="metaSummary">불러오는 중...</div>
     </header>
 
-    <section class="weather-strip" aria-label="실시간 현지 날씨">
-      <div class="weather-header">
-        <span class="weather-header-title">Weather Desk · 도쿄 / 북해도(삿포로)</span>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span id="weatherUpdated">업데이트 확인 중...</span>
-          <button type="button" class="weather-refresh-btn" id="weatherRefreshBtn">↻ 새로고침</button>
-        </div>
-      </div>
-      <div class="weather-grid">
-        <div class="weather-card tokyo" id="weatherTokyo">
-          <div class="weather-top">
-            <span class="weather-city"><span class="weather-badge">도쿄</span> 동경·관동</span>
-            <span class="weather-now">불러오는 중...</span>
-          </div>
-          <div class="weather-detail"><span>실시간 Open-Meteo 연동</span><span></span></div>
-        </div>
-        <div class="weather-card hokkaido" id="weatherHokkaido">
-          <div class="weather-top">
-            <span class="weather-city"><span class="weather-badge hokkaido">삿포로</span> 북해도(총괄)</span>
-            <span class="weather-now">불러오는 중...</span>
-          </div>
-          <div class="weather-detail"><span>실시간 Open-Meteo 연동</span><span></span></div>
-        </div>
-      </div>
+    <section class="weather-strip">
+      <div id="wTokyo">도쿄 날씨 불러오는 중...</div>
+      <div id="wSapporo">삿포로 날씨 불러오는 중...</div>
     </section>
 
-    <nav class="toolbar" aria-label="브리핑 보기 및 검색 도구">
-      <div class="toolbar-row">
-        <div class="toolbar-group">
-          <div class="view-toggle" role="group" aria-label="보기 형식 선택">
-            <button type="button" class="view-btn" id="viewExpandedBtn" data-view="expanded">≡ 펼쳐보기</button>
-            <button type="button" class="view-btn" id="viewAlbumBtn" data-view="album">⊞ 앨범형</button>
-          </div>
-          <label class="archive-wrap" for="archiveSelect">
-            <span>아카이브</span>
-            <select id="archiveSelect" class="archive-select" aria-label="아카이브 날짜 선택">
-              <option value="ALL">전체 기간</option>
-            </select>
-          </label>
-          <button type="button" class="print-btn" id="printBtn">인쇄 / PDF</button>
-        </div>
-
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="search"
-            id="searchInput"
-            class="search-input"
-            placeholder="기사 키워드 검색... (전체 날짜 자동 검색)"
-            aria-label="기사 키워드 전체 검색"
-          />
-          <button type="button" class="search-clear" id="searchClearBtn" aria-label="검색어 지우기">×</button>
-        </div>
+    <div class="toolbar">
+      <div class="group">
+        <button class="btn active" id="btnExpanded" type="button">펼쳐보기</button>
+        <button class="btn" id="btnAlbum" type="button">앨범형</button>
+        <select id="archiveSelect" aria-label="아카이브 선택"></select>
+        <button class="btn" id="btnPrint" type="button">인쇄 / PDF</button>
       </div>
-
-      <div class="toolbar-row">
-        <div class="filter-pills" id="regionFilters" role="group" aria-label="권역 필터">
-          <button type="button" class="pill-btn active" data-region="all">전체 권역</button>
-          <button type="button" class="pill-btn" data-region="tokyo">동경·관동</button>
-          <button type="button" class="pill-btn" data-region="hokkaido">북해도 총괄</button>
-        </div>
-        <div class="filter-pills" id="categoryFilters" role="group" aria-label="카테고리 필터">
-          <button type="button" class="pill-btn active" data-category="all">전체 분야</button>
-          <button type="button" class="pill-btn" data-category="관광·이벤트">관광·이벤트</button>
-          <button type="button" class="pill-btn" data-category="경제·시사">경제·시사</button>
-          <button type="button" class="pill-btn" data-category="정치·안보">정치·안보</button>
-        </div>
-      </div>
-    </nav>
-
-    <div class="search-status" id="searchStatus" role="status" aria-live="polite">
-      <span id="searchStatusText"></span>
-      <button type="button" class="status-reset-btn" id="statusResetBtn">초기화</button>
+      <input class="search" id="searchInput" type="search" placeholder="키워드 전체 검색 (날짜 무관)..." />
     </div>
 
-    <main id="articlesContainer" aria-live="polite">
-      <div class="state-box">
-        <h3>브리핑을 불러오는 중입니다</h3>
-        <p>data.json에서 최신 기사를 읽고 있습니다.</p>
+    <div class="toolbar">
+      <div class="group" id="regionPills">
+        <button class="pill active" data-region="all" type="button">전체 권역</button>
+        <button class="pill" data-region="tokyo" type="button">동경·관동</button>
+        <button class="pill" data-region="hokkaido" type="button">북해도 총괄</button>
       </div>
-    </main>
-
-    <footer class="site-footer">
-      <span>모두투어 일본 3팀 내부 참고용 데일리 브리핑</span>
-      <span id="footerArchiveInfo">아카이브 연동 대기 중</span>
-    </footer>
-  </div>
-
-  <!-- Reader Modal -->
-  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-dialog">
-      <div class="modal-head">
-        <span id="modalMetaTop"></span>
-        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">×</button>
-      </div>
-      <div class="modal-content">
-        <img id="modalThumb" class="modal-thumb" alt="기사 대표 이미지" referrerpolicy="no-referrer" />
-        <h2 id="modalTitle" class="modal-title"></h2>
-        <p id="modalSummary" class="modal-summary"></p>
-        <div class="point-box" id="modalPointBox">
-          <div class="point-label">여행·시사 포인트</div>
-          <p class="point-text" id="modalPoint"></p>
-        </div>
-        <div class="modal-foot">
-          <span id="modalMetaBottom"></span>
-          <a id="modalLink" class="modal-cta" href="#" target="_blank" rel="noopener noreferrer">원문 기사 보기 ↗</a>
-        </div>
+      <div class="group" id="catPills">
+        <button class="pill active" data-cat="all" type="button">전체 분류</button>
+        <button class="pill" data-cat="재난·안전" type="button">재난·안전</button>
+        <button class="pill" data-cat="지정학·안보" type="button">지정학·안보</button>
+        <button class="pill" data-cat="관광·수요" type="button">관광·수요</button>
+        <button class="pill" data-cat="상품·채널" type="button">상품·채널</button>
+        <button class="pill" data-cat="날씨·교통" type="button">날씨·교통</button>
       </div>
     </div>
+
+    <div class="banner" id="banner"><span id="bannerText"></span><button class="btn" id="btnReset" type="button">초기화</button></div>
+    <main class="grid expanded" id="grid"></main>
   </div>
 
   <script>
-    const VIEW_STORAGE_KEY = 'japanBriefViewMode';
+    const state = { data: { issues: {} }, dates: [], selectedDate: '', keyword: '', region: 'all', cat: 'all', view: localStorage.getItem('japanBriefViewMode') || 'expanded' };
+    const el = id => document.getElementById(id);
 
-    const state = {
-      briefData: { defaultDate: '', issues: {} },
-      allDates: [],
-      selectedDate: '',
-      keyword: '',
-      region: 'all',
-      category: 'all',
-      viewMode: loadViewMode(),
-      renderedArticles: [],
-      isPrinting: false,
-    };
-
-    const el = {
-      issueLabelText: document.getElementById('issueLabelText'),
-      articleCountText: document.getElementById('articleCountText'),
-      weatherUpdated: document.getElementById('weatherUpdated'),
-      weatherRefreshBtn: document.getElementById('weatherRefreshBtn'),
-      weatherTokyo: document.getElementById('weatherTokyo'),
-      weatherHokkaido: document.getElementById('weatherHokkaido'),
-      viewExpandedBtn: document.getElementById('viewExpandedBtn'),
-      viewAlbumBtn: document.getElementById('viewAlbumBtn'),
-      archiveSelect: document.getElementById('archiveSelect'),
-      printBtn: document.getElementById('printBtn'),
-      searchInput: document.getElementById('searchInput'),
-      searchClearBtn: document.getElementById('searchClearBtn'),
-      regionFilters: document.getElementById('regionFilters'),
-      categoryFilters: document.getElementById('categoryFilters'),
-      searchStatus: document.getElementById('searchStatus'),
-      searchStatusText: document.getElementById('searchStatusText'),
-      statusResetBtn: document.getElementById('statusResetBtn'),
-      articlesContainer: document.getElementById('articlesContainer'),
-      footerArchiveInfo: document.getElementById('footerArchiveInfo'),
-      readerModal: document.getElementById('readerModal'),
-      modalMetaTop: document.getElementById('modalMetaTop'),
-      modalCloseBtn: document.getElementById('modalCloseBtn'),
-      modalThumb: document.getElementById('modalThumb'),
-      modalTitle: document.getElementById('modalTitle'),
-      modalSummary: document.getElementById('modalSummary'),
-      modalPointBox: document.getElementById('modalPointBox'),
-      modalPoint: document.getElementById('modalPoint'),
-      modalMetaBottom: document.getElementById('modalMetaBottom'),
-      modalLink: document.getElementById('modalLink'),
-    };
-
-    function loadViewMode() {
-      try {
-        const saved = localStorage.getItem(VIEW_STORAGE_KEY);
-        return saved === 'album' ? 'album' : 'expanded';
-      } catch {
-        return 'expanded';
-      }
+    function classify(art) {
+      const t = `${art.category || ''} ${art.title || ''} ${art.summary || ''}`;
+      if (/지진|후발지진|쓰나미|대피|안전|사고|화재/.test(t)) return '재난·안전';
+      if (/안보|미사일|외교|정치|법|규제|AI기본법/.test(t)) return '지정학·안보';
+      if (/상품|코드|홈쇼핑|메가세일|채널|노출|시그니처/.test(t)) return '상품·채널';
+      if (/날씨|기상|적설|폭설|항공|JR|운휴|지연|공항/.test(t)) return '날씨·교통';
+      return '관광·수요';
     }
 
-    function saveViewMode(mode) {
-      try {
-        localStorage.setItem(VIEW_STORAGE_KEY, mode);
-      } catch {
-        /* ignore storage restrictions */
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function safeUrl(url) {
-      try {
-        const parsed = new URL(String(url || '').trim());
-        return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed.href : '#';
-      } catch {
-        return '#';
-      }
-    }
-
-    function normalizeRegion(raw) {
-      const s = String(raw || '').toLowerCase();
-      if (s.includes('hokkaido') || s.includes('북해도') || s.includes('홋카이도')) return 'hokkaido';
-      return 'tokyo';
-    }
-
-    function getRegionLabel(region) {
-      return region === 'hokkaido' ? '북해도 총괄' : '동경·관동';
-    }
-
-    function buildFallbackSvg(region) {
-      const isHok = region === 'hokkaido';
-      const bg = isHok ? '#9B1C1C' : '#0A2540';
-      const sub = isHok ? 'HOKKAIDO BRIEF' : 'TOKYO BRIEF';
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-        <rect width="800" height="500" fill="${bg}"/>
-        <rect x="34" y="34" width="732" height="432" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-        <text x="400" y="242" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="34" font-weight="700" letter-spacing="4">${sub}</text>
-        <text x="400" y="284" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-family="sans-serif" font-size="16">일본 3팀 데일리 지역 브리핑</text>
-      </svg>`;
-      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-    }
-
-    function tokenizeQuery(query) {
-      return String(query || '').trim().split(/\s+/).filter(Boolean);
-    }
-
-    function highlightText(rawText, tokens) {
-      const text = String(rawText ?? '');
-      if (!tokens.length) return escapeHtml(text);
-      const escaped = tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).filter(Boolean);
-      if (!escaped.length) return escapeHtml(text);
-      const regex = new RegExp(`(${escaped.join('|')})`, 'gi');
-      return text
-        .split(regex)
-        .map(part =>
-          tokens.some(t => part.toLowerCase() === t.toLowerCase())
-            ? `<mark class="hl">${escapeHtml(part)}</mark>`
-            : escapeHtml(part)
-        )
-        .join('');
-    }
-
-    function getTargetArticles() {
-      const issues = state.briefData.issues || {};
-      const hasKeyword = state.keyword.trim().length > 0;
-      const useAllDates = hasKeyword || state.selectedDate === 'ALL';
-
-      if (useAllDates) {
-        const seen = new Set();
-        const merged = [];
-        for (const dateKey of state.allDates) {
-          const list = issues[dateKey]?.articles || [];
-          for (const art of list) {
-            const normKey = `${String(art.title || '').trim().toLowerCase()}|${String(art.url || '').trim()}`;
-            if (seen.has(normKey)) continue;
-            seen.add(normKey);
-            merged.push({
-              ...art,
-              _regionKey: normalizeRegion(art.region),
-              _issueDate: dateKey,
-              _issueLabel: issues[dateKey]?.issueLabel || dateKey,
-            });
-          }
+    function getArticles() {
+      const q = state.keyword.trim().toLowerCase();
+      const all = q || state.selectedDate === 'ALL';
+      const keys = all ? state.dates : [state.selectedDate];
+      const list = [];
+      for (const d of keys) {
+        for (const a of (state.data.issues[d]?.articles || [])) {
+          list.push({ ...a, _date: d, _cat: classify(a), _reg: String(a.region || '').includes('hok') ? 'hokkaido' : 'tokyo' });
         }
-        merged.sort((a, b) => {
-          if (a._issueDate !== b._issueDate) return b._issueDate.localeCompare(a._issueDate);
-          const da = String(a.date || '');
-          const db = String(b.date || '');
-          if (da !== db) return db.localeCompare(da);
-          return Number(Boolean(b.lead)) - Number(Boolean(a.lead));
-        });
-        return { articles: merged, isGlobal: true };
       }
-
-      const dayIssue = issues[state.selectedDate];
-      const list = (dayIssue?.articles || []).map(art => ({
-        ...art,
-        _regionKey: normalizeRegion(art.region),
-        _issueDate: state.selectedDate,
-        _issueLabel: dayIssue?.issueLabel || state.selectedDate,
-      }));
-      return { articles: list, isGlobal: false };
-    }
-
-    function updateViewToggleUI() {
-      el.viewExpandedBtn.classList.toggle('active', state.viewMode === 'expanded');
-      el.viewAlbumBtn.classList.toggle('active', state.viewMode === 'album');
-    }
-
-    function renderArchiveOptions() {
-      const total = state.allDates.length;
-      const allOpt = `<option value="ALL">전체 기간 (${total}일치)</option>`;
-      const dateOpts = state.allDates
-        .map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`)
-        .join('');
-      el.archiveSelect.innerHTML = allOpt + dateOpts;
-      if (state.selectedDate && (state.selectedDate === 'ALL' || state.allDates.includes(state.selectedDate))) {
-        el.archiveSelect.value = state.selectedDate;
-      } else {
-        state.selectedDate = state.briefData.defaultDate && state.allDates.includes(state.briefData.defaultDate)
-          ? state.briefData.defaultDate
-          : (state.allDates[0] || 'ALL');
-        el.archiveSelect.value = state.selectedDate;
-      }
-      const totalArticles = state.allDates.reduce((sum, d) => sum + ((state.briefData.issues[d]?.articles || []).length), 0);
-      el.footerArchiveInfo.textContent = `누적 아카이브: ${total}일치 · 총 ${totalArticles}건`;
-    }
-
-    function renderExpandedView(articles, tokens, showIssueDate) {
-      const showLead = !showIssueDate && state.region === 'all' && state.category === 'all' && articles.length > 1;
-      let leadHtml = '';
-      let rest = articles;
-
-      if (showLead) {
-        const leadIdx = Math.max(0, articles.findIndex(a => Boolean(a.lead)));
-        const lead = articles[leadIdx];
-        rest = articles.filter((_, idx) => idx !== leadIdx);
-        const regLabel = getRegionLabel(lead._regionKey);
-        const url = safeUrl(lead.url);
-        const thumb = safeUrl(lead.thumbnail) !== '#' ? safeUrl(lead.thumbnail) : buildFallbackSvg(lead._regionKey);
-        leadHtml = `
-          <article class="lead-article">
-            <div class="thumb-frame">
-              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(lead.title)}" data-region="${lead._regionKey}" referrerpolicy="no-referrer" />
-              <span class="region-badge ${lead._regionKey}">${regLabel}</span>
-            </div>
-            <div class="lead-body">
-              <div class="meta-line">
-                <span class="meta-cat">${highlightText(lead.category || '주요 이슈', tokens)}</span>
-                <span>·</span>
-                <span>${escapeHtml(lead.date || lead._issueDate)}</span>
-              </div>
-              <h2 class="article-title">${highlightText(lead.title, tokens)}</h2>
-              <p class="article-summary">${highlightText(lead.summary, tokens)}</p>
-              ${lead.point ? `
-                <div class="point-box ${lead._regionKey}">
-                  <div class="point-label">여행·시사 포인트</div>
-                  <p class="point-text">${highlightText(lead.point, tokens)}</p>
-                </div>` : ''}
-              <div class="card-footer">
-                <span>출처: ${highlightText(lead.source || '-', tokens)}</span>
-                <a class="ext-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">원문 기사 보기 ↗</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      const gridHtml = rest.map((art, i) => {
-        const regLabel = getRegionLabel(art._regionKey);
-        const url = safeUrl(art.url);
-        const thumb = safeUrl(art.thumbnail) !== '#' ? safeUrl(art.thumbnail) : buildFallbackSvg(art._regionKey);
-        return `
-          <article class="expanded-card">
-            <div class="thumb-frame">
-              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(art.title)}" data-region="${art._regionKey}" referrerpolicy="no-referrer" loading="lazy" />
-              <span class="region-badge ${art._regionKey}">${regLabel}</span>
-            </div>
-            <div class="card-body">
-              <div class="meta-line">
-                ${showIssueDate ? `<span class="issue-chip">발행 ${escapeHtml(art._issueDate)}</span>` : ''}
-                <span class="meta-cat">${highlightText(art.category || '주요 이슈', tokens)}</span>
-                <span>·</span>
-                <span>${escapeHtml(art.date || art._issueDate)}</span>
-              </div>
-              <h3 class="article-title">${highlightText(art.title, tokens)}</h3>
-              <p class="article-summary">${highlightText(art.summary, tokens)}</p>
-              ${art.point ? `
-                <div class="point-box ${art._regionKey}">
-                  <div class="point-label">여행·시사 포인트</div>
-                  <p class="point-text">${highlightText(art.point, tokens)}</p>
-                </div>` : ''}
-              <div class="card-footer">
-                <span>출처: ${highlightText(art.source || '-', tokens)}</span>
-                <a class="ext-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">원문 기사 보기 ↗</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      return `<div class="expanded-wrap">${leadHtml}${gridHtml ? `<div class="expanded-grid">${gridHtml}</div>` : ''}</div>`;
-    }
-
-    function renderAlbumView(articles, tokens, showIssueDate) {
-      const cards = articles.map((art, idx) => {
-        const regLabel = getRegionLabel(art._regionKey);
-        const url = safeUrl(art.url);
-        const thumb = safeUrl(art.thumbnail) !== '#' ? safeUrl(art.thumbnail) : buildFallbackSvg(art._regionKey);
-        return `
-          <article class="album-card" data-open-idx="${idx}" tabindex="0" role="button" aria-label="${escapeHtml(art.title)} 요약 열기">
-            <div class="thumb-frame">
-              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(art.title)}" data-region="${art._regionKey}" referrerpolicy="no-referrer" loading="lazy" />
-              <span class="region-badge ${art._regionKey}">${regLabel}</span>
-            </div>
-            <div class="album-body">
-              <div class="meta-line">
-                ${showIssueDate ? `<span class="issue-chip">${escapeHtml(art._issueDate)}</span>` : ''}
-                <span class="meta-cat">${highlightText(art.category || '주요 이슈', tokens)}</span>
-                <span>·</span>
-                <span>${escapeHtml(art.date || art._issueDate)}</span>
-              </div>
-              <h3 class="album-title">${highlightText(art.title, tokens)}</h3>
-              <p class="album-summary">${highlightText(art.summary, tokens)}</p>
-              <div class="album-footer">
-                <button type="button" class="expand-btn" data-open-idx="${idx}">요약 펼치기</button>
-                <a class="ext-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" data-stop-modal="true">원문 보기 ↗</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-      return `<div class="album-grid">${cards}</div>`;
+      return list.filter(a => {
+        if (state.region !== 'all' && a._reg !== state.region) return false;
+        if (state.cat !== 'all' && a._cat !== state.cat) return false;
+        if (!q) return true;
+        return `${a.title} ${a.summary} ${a.point || ''} ${a.source || ''} ${a._cat} ${a._date}`.toLowerCase().includes(q);
+      });
     }
 
     function render() {
-      updateViewToggleUI();
-      const kw = state.keyword.trim();
-      const tokens = tokenizeQuery(kw);
-      el.searchClearBtn.classList.toggle('visible', kw.length > 0);
-
-      const { articles: baseArticles, isGlobal } = getTargetArticles();
-
-      let filtered = baseArticles;
-      if (state.region !== 'all') {
-        filtered = filtered.filter(a => a._regionKey === state.region);
-      }
-      if (state.category !== 'all') {
-        filtered = filtered.filter(a => String(a.category || '') === state.category);
-      }
-      if (tokens.length > 0) {
-        filtered = filtered.filter(a => {
-          const haystack = [
-            a.title,
-            a.summary,
-            a.point,
-            a.source,
-            a.category,
-            a._regionKey === 'tokyo' ? '동경 관동 도쿄 tokyo' : '북해도 홋카이도 총괄 hokkaido',
-            a.date,
-            a._issueDate,
-          ].join(' ').toLowerCase();
-          return tokens.every(t => haystack.includes(t.toLowerCase()));
-        });
-      }
-
-      state.renderedArticles = filtered;
-
-      if (kw) {
-        el.issueLabelText.textContent = `전체 아카이브 통합 검색 (${state.allDates.length}일치)`;
-        el.searchStatus.classList.add('visible');
-        el.searchStatusText.innerHTML =
-          `전체 <strong>${state.allDates.length}일치</strong> 아카이브에서 <strong>‘${escapeHtml(kw)}’</strong> 검색 결과 <strong>${filtered.length}건</strong>`;
-        el.statusResetBtn.textContent = '검색 초기화';
-      } else if (state.selectedDate === 'ALL') {
-        el.issueLabelText.textContent = `전체 기간 아카이브 (${state.allDates.length}일치)`;
-        el.searchStatus.classList.add('visible');
-        el.searchStatusText.innerHTML =
-          `전체 <strong>${state.allDates.length}일치</strong> 아카이브 모아보기 · <strong>${filtered.length}건</strong>`;
-        el.statusResetBtn.textContent = '최신 호 보기';
-      } else {
-        const issue = state.briefData.issues?.[state.selectedDate];
-        el.issueLabelText.textContent = issue?.issueLabel || state.selectedDate || '-';
-        el.searchStatus.classList.remove('visible');
-      }
-
-      el.articleCountText.textContent = `${filtered.length}건`;
-
-      if (!filtered.length) {
-        el.articlesContainer.innerHTML = `
-          <div class="state-box">
-            <h3>조건에 맞는 기사가 없습니다</h3>
-            <p>${kw ? `'${escapeHtml(kw)}' 검색어와 일치하는 기사를 전체 아카이브에서 찾지 못했습니다.` : '선택한 권역·카테고리에 해당하는 기사가 없습니다.'}</p>
-            <button type="button" class="status-reset-btn" id="emptyResetBtn">조건 초기화</button>
+      el('btnExpanded').classList.toggle('active', state.view === 'expanded');
+      el('btnAlbum').classList.toggle('active', state.view === 'album');
+      el('grid').className = `grid ${state.view === 'expanded' ? 'expanded' : ''}`;
+      const q = state.keyword.trim();
+      const items = getArticles();
+      el('metaSummary').textContent = `기준: ${q ? '전체 아카이브 검색' : (state.data.issues[state.selectedDate]?.issueLabel || state.selectedDate)} · 표시 ${items.length}건`;
+      el('banner').classList.toggle('show', Boolean(q || state.selectedDate === 'ALL'));
+      el('bannerText').textContent = q ? `전체 ${state.dates.length}일치에서 '${q}' 검색 결과 ${items.length}건` : `전체 ${state.dates.length}일치 아카이브 (${items.length}건)`;
+      el('grid').innerHTML = items.length ? items.map(a => `
+        <article class="card">
+          <img class="thumb" src="${a.thumbnail || ''}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+          <div class="body">
+            <div class="meta"><strong>${a._reg === 'hokkaido' ? '북해도' : '동경'}</strong><span>·</span><span>${a._cat}</span><span>·</span><span>${a._date}</span></div>
+            <h2 class="title">${a.title || ''}</h2>
+            <p class="summary">${a.summary || ''}</p>
+            <div class="foot"><span>${a.source || ''}</span><a href="${a.url || '#'}" target="_blank" rel="noopener">원문 ↗</a></div>
           </div>
-        `;
-        const resetBtn = document.getElementById('emptyResetBtn');
-        if (resetBtn) resetBtn.addEventListener('click', resetFilters);
-        return;
-      }
-
-      const effectiveMode = state.isPrinting ? 'expanded' : state.viewMode;
-      el.articlesContainer.innerHTML =
-        effectiveMode === 'album'
-          ? renderAlbumView(filtered, tokens, isGlobal)
-          : renderExpandedView(filtered, tokens, isGlobal);
-    }
-
-    function resetFilters() {
-      state.keyword = '';
-      el.searchInput.value = '';
-      state.region = 'all';
-      state.category = 'all';
-      if (state.selectedDate === 'ALL') {
-        state.selectedDate = state.briefData.defaultDate && state.allDates.includes(state.briefData.defaultDate)
-          ? state.briefData.defaultDate
-          : (state.allDates[0] || 'ALL');
-        el.archiveSelect.value = state.selectedDate;
-      }
-      syncFilterPills();
-      render();
-    }
-
-    function syncFilterPills() {
-      el.regionFilters.querySelectorAll('.pill-btn').forEach(btn => {
-        const isActive = btn.dataset.region === state.region;
-        btn.classList.toggle('active', isActive);
-        btn.classList.toggle('hokkaido', isActive && btn.dataset.region === 'hokkaido');
-      });
-      el.categoryFilters.querySelectorAll('.pill-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.category === state.category);
-      });
-    }
-
-    function openModal(idx) {
-      const art = state.renderedArticles[idx];
-      if (!art) return;
-      const regLabel = getRegionLabel(art._regionKey);
-      const url = safeUrl(art.url);
-      const thumb = url !== '#' && safeUrl(art.thumbnail) !== '#' ? safeUrl(art.thumbnail) : (safeUrl(art.thumbnail) !== '#' ? safeUrl(art.thumbnail) : buildFallbackSvg(art._regionKey));
-
-      el.modalMetaTop.textContent = `${regLabel} | ${art.category || '주요 이슈'}`;
-      el.modalThumb.dataset.region = art._regionKey;
-      el.modalThumb.src = thumb;
-      el.modalTitle.textContent = art.title || '';
-      el.modalSummary.textContent = art.summary || '';
-      el.modalPointBox.className = `point-box ${art._regionKey}`;
-      el.modalPoint.textContent = art.point || '';
-      el.modalPointBox.style.display = art.point ? 'block' : 'none';
-      el.modalMetaBottom.textContent = `출처: ${art.source || '-'}  |  ${art.date || art._issueDate}`;
-      el.modalLink.href = url;
-      el.modalLink.style.display = url === '#' ? 'none' : 'inline-block';
-
-      el.readerModal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      el.readerModal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    function weatherCodeToLabel(code) {
-      if (code === 0) return '맑음';
-      if (code === 1) return '대체로 맑음';
-      if (code === 2) return '구름 조금';
-      if (code === 3) return '흐림';
-      if (code === 45 || code === 48) return '안개';
-      if ([51, 53, 55, 56, 57].includes(code)) return '이슬비';
-      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return '비';
-      if ([71, 73, 75, 77, 85, 86].includes(code)) return '눈';
-      if ([95, 96, 99].includes(code)) return '뇌우';
-      return '구름 많음';
-    }
-
-    function formatShortDate(isoDate) {
-      const parts = String(isoDate || '').split('-');
-      return parts.length === 3 ? `${parts[1]}/${parts[2]}` : isoDate;
-    }
-
-    async function fetchCityWeather(lat, lon) {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2`;
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) throw new Error('weather fetch failed');
-      return res.json();
-    }
-
-    function renderWeatherCard(targetEl, label, badgeClass, data) {
-      const cur = data.current || {};
-      const daily = data.daily || {};
-      const todayCode = Number(daily.weather_code?.[0] ?? cur.weather_code ?? 0);
-      const isSnow = [71, 73, 75, 77, 85, 86].includes(todayCode);
-      const probLabel = isSnow ? '강설확률' : '강수확률';
-      const prob = daily.precipitation_probability_max?.[0] ?? 0;
-      const tMax = Math.round(daily.temperature_2m_max?.[0] ?? cur.temperature_2m ?? 0);
-      const tMin = Math.round(daily.temperature_2m_min?.[0] ?? cur.temperature_2m ?? 0);
-      const curTemp = Math.round(cur.temperature_2m ?? 0);
-      const hum = Math.round(cur.relative_humidity_2m ?? 0);
-
-      const tmrDate = formatShortDate(daily.time?.[1]);
-      const tmrLabel = weatherCodeToLabel(Number(daily.weather_code?.[1] ?? 0));
-      const tmrMax = Math.round(daily.temperature_2m_max?.[1] ?? 0);
-      const tmrMin = Math.round(daily.temperature_2m_min?.[1] ?? 0);
-
-      targetEl.innerHTML = `
-        <div class="weather-top">
-          <span class="weather-city"><span class="weather-badge ${badgeClass}">${escapeHtml(badgeClass === 'hokkaido' ? '삿포로' : '도쿄')}</span> ${escapeHtml(label)}</span>
-          <span class="weather-now">${escapeHtml(weatherCodeToLabel(Number(cur.weather_code ?? 0)))} ${curTemp}° <span style="font-weight:500;font-size:12px;color:#52606D;">(최고 ${tMax}° / 최저 ${tMin}°)</span></span>
-        </div>
-        <div class="weather-detail">
-          <span>습도 ${hum}% | ${probLabel} ${prob}%</span>
-          <span>내일(${escapeHtml(tmrDate)}): ${escapeHtml(tmrLabel)} ${tmrMax}° / ${tmrMin}°</span>
-        </div>
-      `;
+        </article>`).join('') : '<div style="padding:36px;text-align:center;grid-column:1/-1;">조건에 맞는 기사가 없습니다.</div>';
     }
 
     async function loadWeather() {
-      el.weatherUpdated.textContent = '갱신 중...';
-      const [tokyoRes, hokRes] = await Promise.allSettled([
-        fetchCityWeather(35.6762, 139.6503),
-        fetchCityWeather(43.0618, 141.3545),
-      ]);
-      if (tokyoRes.status === 'fulfilled') {
-        renderWeatherCard(el.weatherTokyo, '동경·관동', 'tokyo', tokyoRes.value);
-      } else {
-        el.weatherTokyo.querySelector('.weather-now').textContent = '연결 지연';
-      }
-      if (hokRes.status === 'fulfilled') {
-        renderWeatherCard(el.weatherHokkaido, '북해도(총괄)', 'hokkaido', hokRes.value);
-      } else {
-        el.weatherHokkaido.querySelector('.weather-now').textContent = '연결 지연';
-      }
-      const now = new Date();
-      el.weatherUpdated.textContent = `기준 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    }
-
-    async function loadBriefData() {
-      try {
-        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        if (!json || typeof json.issues !== 'object') throw new Error('Invalid data.json format');
-
-        state.briefData = json;
-        state.allDates = Object.keys(json.issues).sort().reverse();
-        state.selectedDate =
-          json.defaultDate && state.allDates.includes(json.defaultDate)
-            ? json.defaultDate
-            : (state.allDates[0] || 'ALL');
-
-        renderArchiveOptions();
-        render();
-      } catch (err) {
-        el.issueLabelText.textContent = '데이터 로드 실패';
-        el.articlesContainer.innerHTML = `
-          <div class="state-box">
-            <h3>data.json을 불러오지 못했습니다</h3>
-            <p>GitHub Pages에 index.html과 같은 폴더에 data.json이 있는지 확인해 주세요. (${escapeHtml(err.message)})</p>
-            <button type="button" class="status-reset-btn" id="retryDataBtn">다시 시도</button>
-          </div>
-        `;
-        const retryBtn = document.getElementById('retryDataBtn');
-        if (retryBtn) retryBtn.addEventListener('click', loadBriefData);
+      const cities = [['wTokyo', '도쿄', 35.6762, 139.6503], ['wSapporo', '삿포로', 43.0618, 141.3545]];
+      for (const [id, name, lat, lon] of cities) {
+        try {
+          const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1`);
+          const j = await r.json();
+          el(id).innerHTML = `<strong>${name}</strong> 현재 ${Math.round(j.current.temperature_2m)}° (최고 ${Math.round(j.daily.temperature_2m_max[0])}° / 최저 ${Math.round(j.daily.temperature_2m_min[0])}°)`;
+        } catch { el(id).textContent = `${name} 날씨 연결 지연`; }
       }
     }
 
-    // ── Event Binding ──
-    el.viewExpandedBtn.addEventListener('click', () => {
-      state.viewMode = 'expanded';
-      saveViewMode('expanded');
+    async function init() {
+      loadWeather();
+      const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+      state.data = await res.json();
+      state.dates = Object.keys(state.data.issues || {}).sort().reverse();
+      state.selectedDate = state.data.defaultDate || state.dates[0] || 'ALL';
+      el('archiveSelect').innerHTML = `<option value="ALL">전체 기간 (${state.dates.length}일치)</option>` + state.dates.map(d => `<option value="${d}">${d}</option>`).join('');
+      el('archiveSelect').value = state.selectedDate;
       render();
-    });
-    el.viewAlbumBtn.addEventListener('click', () => {
-      state.viewMode = 'album';
-      saveViewMode('album');
-      render();
-    });
-    el.archiveSelect.addEventListener('change', (e) => {
-      state.selectedDate = e.target.value;
-      render();
-    });
-    el.searchInput.addEventListener('input', (e) => {
-      state.keyword = e.target.value;
-      render();
-    });
-    el.searchClearBtn.addEventListener('click', () => {
-      state.keyword = '';
-      el.searchInput.value = '';
-      el.searchInput.focus();
-      render();
-    });
-    el.statusResetBtn.addEventListener('click', () => {
-      if (state.keyword.trim()) {
-        state.keyword = '';
-        el.searchInput.value = '';
-      } else if (state.selectedDate === 'ALL') {
-        state.selectedDate = state.briefData.defaultDate && state.allDates.includes(state.briefData.defaultDate)
-          ? state.briefData.defaultDate
-          : (state.allDates[0] || 'ALL');
-        el.archiveSelect.value = state.selectedDate;
-      }
-      render();
-    });
-    el.regionFilters.addEventListener('click', (e) => {
-      const btn = e.target.closest('.pill-btn');
-      if (!btn) return;
-      state.region = btn.dataset.region;
-      syncFilterPills();
-      render();
-    });
-    el.categoryFilters.addEventListener('click', (e) => {
-      const btn = e.target.closest('.pill-btn');
-      if (!btn) return;
-      state.category = btn.dataset.category;
-      syncFilterPills();
-      render();
-    });
-    el.weatherRefreshBtn.addEventListener('click', loadWeather);
-    el.printBtn.addEventListener('click', () => window.print());
+    }
 
-    window.addEventListener('beforeprint', () => {
-      state.isPrinting = true;
-      render();
-    });
-    window.addEventListener('afterprint', () => {
-      state.isPrinting = false;
-      render();
-    });
-
-    el.articlesContainer.addEventListener('click', (e) => {
-      if (e.target.closest('[data-stop-modal="true"]')) return;
-      const trigger = e.target.closest('[data-open-idx]');
-      if (!trigger) return;
-      openModal(Number(trigger.dataset.openIdx));
-    });
-    el.articlesContainer.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const trigger = e.target.closest('.album-card[data-open-idx]');
-      if (!trigger || e.target.closest('a, button')) return;
-      e.preventDefault();
-      openModal(Number(trigger.dataset.openIdx));
-    });
-
-    // Broken image fallback (capture phase)
-    el.articlesContainer.addEventListener('error', (e) => {
-      if (e.target.tagName !== 'IMG' || e.target.dataset.fallbackApplied) return;
-      e.target.dataset.fallbackApplied = '1';
-      e.target.src = buildFallbackSvg(e.target.dataset.region || 'tokyo');
-    }, true);
-    el.modalThumb.addEventListener('error', () => {
-      if (el.modalThumb.dataset.fallbackApplied) return;
-      el.modalThumb.dataset.fallbackApplied = '1';
-      el.modalThumb.src = buildFallbackSvg(el.modalThumb.dataset.region || 'tokyo');
-    });
-
-    el.modalCloseBtn.addEventListener('click', closeModal);
-    el.readerModal.addEventListener('click', (e) => {
-      if (e.target === el.readerModal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (el.readerModal.classList.contains('open')) {
-          closeModal();
-        } else if (state.keyword) {
-          state.keyword = '';
-          el.searchInput.value = '';
-          render();
-        }
-      }
-    });
-
-    loadWeather();
-    loadBriefData();
+    el('btnExpanded').onclick = () => { state.view = 'expanded'; localStorage.setItem('japanBriefViewMode', 'expanded'); render(); };
+    el('btnAlbum').onclick = () => { state.view = 'album'; localStorage.setItem('japanBriefViewMode', 'album'); render(); };
+    el('btnPrint').onclick = () => window.print();
+    el('archiveSelect').onchange = e => { state.selectedDate = e.target.value; render(); };
+    el('searchInput').oninput = e => { state.keyword = e.target.value; render(); };
+    el('btnReset').onclick = () => { state.keyword = ''; el('searchInput').value = ''; if (state.selectedDate === 'ALL') state.selectedDate = state.data.defaultDate || state.dates[0] || 'ALL'; el('archiveSelect').value = state.selectedDate; render(); };
+    el('regionPills').onclick = e => { const b = e.target.closest('[data-region]'); if (!b) return; state.region = b.dataset.region; el('regionPills').querySelectorAll('.pill').forEach(x => x.classList.toggle('active', x === b)); render(); };
+    el('catPills').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; state.cat = b.dataset.cat; el('catPills').querySelectorAll('.pill').forEach(x => x.classList.toggle('active', x === b)); render(); };
+    init();
   </script>
 </body>
 </html>
