@@ -1,6 +1,115 @@
 {
-  "defaultDate": "2026-12-21",
+  "defaultDate": "2026-12-22",
   "issues": {
+    "2026-12-22": {
+      "issueLabel": "2026년 12월 22일 화요일",
+      "articles": [
+        {
+          "id": "tokyo-20261222-01",
+          "region": "tokyo",
+          "category": "관광·이벤트",
+          "lead": true,
+          "title": "BTS, 日 국립경기장 사상 첫 7회 콘서트…10년 만 삿포로 공연도",
+          "summary": "BTS, 日 국립경기장 사상 첫 7회 콘서트…10년 만 삿포로 공연도",
+          "point": "도쿄·수도권 대형 이벤트 및 전철·공항 이동 변수를 반영해 일정 버퍼를 안내하는 것이 좋습니다.",
+          "source": "KBS 뉴스",
+          "date": "2026-12-13",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB3bkpsVDJrMkFzeUp6aE9xTEtZa3M0QzdCd3cyVl9IaFQ0S1k1QUg0T0lQR0RxaG5BRzFVcUtCZ2NWanRqeGpyUmdJaGlHMXBwS21NZnA4RWdNcG8?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261222-02",
+          "region": "tokyo",
+          "category": "정치·안보",
+          "lead": false,
+          "title": "'홋카이도·산리쿠 앞바다 후발지진 주의정보' 발표, 겨울철 대피 상정해 준비할 필요 있어",
+          "summary": "'홋카이도·산리쿠 앞바다 후발지진 주의정보' 발표, 겨울철 대피 상정해 준비할 필요 있어",
+          "point": "지진 후속 경보·대피 동선과 현지 교통 통제 변동을 수시로 확인해 고객 안내에 반영해야 합니다.",
+          "source": "NHKニュース",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE51MXBQMERiT3VueVNIX3Z5WWU4bTdTYy1qR0k1ZDU0WEl4OHd2ZFZZVGVpMWFwNkdTWVhTQjd1WGVPT3BRUUxFYlV3bkN6V0ZnY3hpNF9QaWszTTZVVEl2UTBxemY?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261222-03",
+          "region": "tokyo",
+          "category": "경제·시사",
+          "lead": false,
+          "title": "트리니티항공, 부산~하네다 매일 운항",
+          "summary": "트리니티항공, 부산~하네다 매일 운항. 트래블데일리 보도 기준 주요 동경·관동 지역 이슈입니다.",
+          "point": "항공 운항·환율·지상비 변동이 겹칠 수 있어 출발 임박 팀의 대체 노선과 정산 기준을 점검하세요.",
+          "source": "트래블데일리",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9TUjVscDI1dlp2c084Tzhka0sybklBRGpFTTh1b3A5clAteEpJMGFMdzVtdG5PNVlRdWpqb1p3VzNVXzBiTGpFMkV3QzgxQnU1WjlrVV96UE5fZTVQaGNXT0N2Mm05ampZbGZQQ0RwMmU?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261222-04",
+          "region": "tokyo",
+          "category": "경제·시사",
+          "lead": false,
+          "title": "애틀랜타발 인천행 델타항공, 도쿄로 긴급 회항",
+          "summary": "애틀랜타발 인천행 델타항공, 도쿄로 긴급 회항. 애틀랜타 중앙일보 보도 기준 주요 동경·관동 지역 이슈입니다.",
+          "point": "항공 운항·환율·지상비 변동이 겹칠 수 있어 출발 임박 팀의 대체 노선과 정산 기준을 점검하세요.",
+          "source": "애틀랜타 중앙일보",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB2a2FDT1lsNm9RTUZzR08tN1BqYmZpb2hLRkVFcVdJLUZ5dV9Ha3ZwMzFISmJYdWdkSXIteWFzY3dFSHhaR28tcXVGS2xxczA?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-01",
+          "region": "hokkaido",
+          "category": "관광·이벤트",
+          "lead": false,
+          "title": "학생 눈조각 6개에서 시작한 삿포로 눈축제",
+          "summary": "학생 눈조각 6개에서 시작한 삿포로 눈축제. 비건뉴스 보도 기준 주요 북해도(총괄) 지역 이슈입니다.",
+          "point": "북해도·삿포로 대형 행사 및 후속 여진·JR 운행 정보를 상품 상담 및 현장 가이드에 공유하세요.",
+          "source": "비건뉴스",
+          "date": "2026-12-18",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9MNlVQcnRVUC0xaG9IRVAzNi12ZU5fdk5nN2lNZ25yTGJtRjNyM0hXSEJLWkZPTDZGcDFKazBnVmtMWjlUQ2x6NGpCZXFqUXVBXzluME5CY1h0c1lRUk03SHJTVW92UQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-02",
+          "region": "hokkaido",
+          "category": "정치·안보",
+          "lead": false,
+          "title": "홋카이도 7.4 강진에 ‘후발 지진 주의정보’ 발령…난방기구 판매 5배 급증, 난카이 해곡도 경고등",
+          "summary": "홋카이도 7.4 강진에 ‘후발 지진 주의정보’ 발령…난방기구 판매 5배 급증, 난카이 해곡도 경고등",
+          "point": "지진 후속 경보·대피 동선과 현지 교통 통제 변동을 수시로 확인해 고객 안내에 반영해야 합니다.",
+          "source": "https://www.sisaworld.kr/",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9mbVBRcm9zUVMyMlRSYzlhaVFRclMzT2psdE93Umxpb0dxNnZOMmUwTVQwMU1sRkZieC1NSjBuMWVWM2JWUDBldlNZaDBabExFWnliUjBaR1BxbzNkZEhENmRWU202Q1JZZUE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-03",
+          "region": "hokkaido",
+          "category": "관광·이벤트",
+          "lead": false,
+          "title": "눈을 맞으러 삿포로에 갔습니다",
+          "summary": "눈을 맞으러 삿포로에 갔습니다. 보그 코리아 (Vogue Korea) 보도 기준 주요 북해도(총괄) 지역 이슈입니다.",
+          "point": "북해도·삿포로 대형 행사 및 후속 여진·JR 운행 정보를 상품 상담 및 현장 가이드에 공유하세요.",
+          "source": "보그 코리아 (Vogue Korea)",
+          "date": "2026-12-18",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOam91TFFNV2VydGswMDkwTnJ2dGFjOTlSZnphU2hScE41TUZYVHpNb3JuWjRSRjhOb21lTWZNUDF3aFF2b3VqSWZpem1UYUFIcVNGdGhneU8wZnVabXdUUXg5YV8wd2NzYWNjQzA1cWd1VFJVSUZwTmtLcGZhRmU0WTI3NG11UGg0QzNqdjBiYTQ4NlJOeHY2QkY2eThJVGpMcEttc1g5eW5rTDFUeEJiRmtWMW5NV3ZlY1FqbmNsdldrT0h0dTNndWVRWHlQVnBXN3I5MFFSM1BjazFXdmdSRlVYYlJHUzM0Nm03Qg?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-04",
+          "region": "hokkaido",
+          "category": "관광·이벤트",
+          "lead": false,
+          "title": "BTS 월드투어 '아리랑' 피날레는 일본… 9회 공연 추가",
+          "summary": "BTS 월드투어 '아리랑' 피날레는 일본… 9회 공연 추가. 한국경제 보도 기준 주요 북해도(총괄) 지역 이슈입니다.",
+          "point": "북해도·삿포로 대형 행사 및 후속 여진·JR 운행 정보를 상품 상담 및 현장 가이드에 공유하세요.",
+          "source": "한국경제",
+          "date": "2026-12-14",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1sMU9INVhuWllFYTlxQ2pqOU9zVXB4NXF2ODl5RHJ6c0w3ZXVfaWJEU0JldEx3ZEhIa2hudmFSZHFOSGJDNnd0UHJSTVZ4RTJXVHdMVmsyWDJEUQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    },
     "2026-12-21": {
       "issueLabel": "2026년 12월 21일 월요일",
       "articles": [
