@@ -4,7 +4,6 @@ import html
 import json
 import os
 import re
-import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -14,9 +13,7 @@ from pathlib import Path
 DATA_PATH = Path("data.json")
 MAX_ARCHIVE_DAYS = 30
 
-# 테마별 고화질 기본 사진 풀 (총 38장 — 하루 내 중복 없이 자동 배정)
 THUMB_POOLS = {
-    # 1. 도쿄·관동 (도심·관광지·근교)
     "tokyo": [
         "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80",
@@ -27,7 +24,6 @@ THUMB_POOLS = {
         "https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1504109586057-7a2ae83d1338?auto=format&fit=crop&w=900&q=80",
     ],
-    # 2. 북해도·홋카이도 (설경·오타루·온천)
     "hokkaido": [
         "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80",
@@ -38,7 +34,12 @@ THUMB_POOLS = {
         "https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=900&q=80",
     ],
-    # 3. 연예·공연·페스티벌 (K팝 전반, 해외 가수 월드투어, 연말 콘서트·시상식)
+    "quake": [
+        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80",
+    ],
     "ent": [
         "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80",
@@ -49,7 +50,6 @@ THUMB_POOLS = {
         "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80",
     ],
-    # 4. 스포츠·경기장 (J리그, B리그, 야구, 마라톤, 경마, 국제대회)
     "sports": [
         "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80",
@@ -58,14 +58,12 @@ THUMB_POOLS = {
         "https://images.unsplash.com/photo-1638569775042-ad07849118a0?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=900&q=80",
     ],
-    # 5. 경제·시사·항공·환율
     "biz": [
         "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80",
     ],
-    # 6. 정치·안보·외교
     "pol": [
         "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=900&q=80",
@@ -74,17 +72,24 @@ THUMB_POOLS = {
     ],
 }
 
-# 범용 키워드: 여행·경제·정치 + K팝·해외가수·연말 페스티벌 + 스포츠
+# 지진 후속·교통·현장 대응 위주의 구체 키워드
 RSS_QUERIES = {
     "tokyo": {
-        "ko": "(도쿄 OR 동경 OR 요코하마 OR 하코네 OR 닛코) (여행 OR 관광 OR 경제 OR 정치 OR 축제 OR 엔화 OR 일루미네이션 OR 연말) when:7d",
-        "ent_ko": "(도쿄 OR 도쿄돔 OR 요코하마 OR 일본) (콘서트 OR 월드투어 OR K팝 OR 케이팝 OR 아이돌 OR 내한 OR 방일 OR 팝스타 OR 페스티벌 OR 뮤직뱅크 OR 홍백가합전 OR 카운트다운 OR 공연) when:7d",
-        "sports_ko": "(도쿄 OR 일본 OR 요코하마 OR 사이타마 OR 치바) (스포츠 OR 야구 OR 축구 OR 농구 OR J리그 OR B리그 OR 마라톤 OR 경마 OR 스타디움 OR 개막 OR 결승 OR 올림픽 OR 월드컵) when:7d",
+        "quake_ko": "(도쿄 OR 간토 OR 치바 OR 이바라키) (후발지진 OR 지진 OR 주의정보 OR 쓰나미 OR 대피 OR 여진) when:4d",
+        "quake_ja": "(東京 OR 関東 OR 千葉 OR 茨城) (後発地震 OR 注意情報 OR 地震 OR 津波 OR 避難) when:4d",
+        "ops_ko": "(도쿄 OR 나리타 OR 하네다 OR 오메선 OR 주오선) (적설 OR 폭설 OR 운휴 OR 지연 OR 통제 OR 엔화 OR 항공) when:4d",
     },
     "hokkaido": {
-        "ko": "(북해도 OR 홋카이도 OR 삿포로 OR 오타루) (여행 OR 관광 OR 폭설 OR 항공 OR 경제 OR 안보 OR 축제 OR 콘서트 OR 공연 OR 스키 OR 스포츠 OR J리그 OR 농구) when:7d",
+        "quake_ko": "(북해도 OR 홋카이도 OR 구시로 OR 네무로 OR 삿포로) (후발지진 OR 지진 OR 주의정보 OR 쓰나미 OR 대피 OR 낙석 OR 피해) when:4d",
+        "quake_ja": "(北海道 OR 釧路 OR 根室 OR 別海 OR 中標津 OR 札幌) (後発地震 OR 注意情報 OR 地震 OR 津波 OR 避難 OR 運休) when:4d",
+        "ops_ko": "(북해도 OR 홋카이도 OR 삿포로) (폭설 OR 한파 OR 항공 OR 결항 OR JR OR 도로) when:4d",
     },
 }
+
+QUAKE_FOLLOWUP_TERMS = [
+    "후발지진", "주의정보", "여진", "쓰나미", "대피", "낙석", "산사태", "원전", "피해", "복구",
+    "後発地震", "注意情報", "余震", "津波", "避難", "震度", "釧路", "根室", "別海", "中標津", "日高",
+]
 
 DAYS_KR = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
 HEADERS = {
@@ -128,7 +133,7 @@ def translate_with_google(chunk: str) -> str:
     q = urllib.parse.quote(chunk)
     url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=ko&dt=t&q={q}"
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=12) as resp:
+    with urllib.request.urlopen(req, timeout=10) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return "".join(part[0] for part in data[0] if part and part[0]).strip()
 
@@ -137,7 +142,7 @@ def translate_with_mymemory(chunk: str) -> str:
     q = urllib.parse.quote(chunk)
     url = f"https://api.mymemory.translated.net/get?q={q}&langpair=ja|ko"
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=12) as resp:
+    with urllib.request.urlopen(req, timeout=10) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     text = (data.get("responseData") or {}).get("translatedText", "").strip()
     if "MYMEMORY WARNING" in text.upper():
@@ -178,11 +183,11 @@ def extract_og_image(article_url: str) -> str:
         return ""
     try:
         req = urllib.request.Request(article_url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=7) as resp:
             ctype = (resp.headers.get("Content-Type") or "").lower()
             if "html" not in ctype:
                 return ""
-            raw_html = resp.read(250000).decode("utf-8", errors="ignore")
+            raw_html = resp.read(200000).decode("utf-8", errors="ignore")
         patterns = [
             r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image|twitter:image:src)["\'][^>]+content=["\']([^"\']+)["\']',
             r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image|twitter:image:src)["\']',
@@ -207,7 +212,7 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 12) -> list[
     req = urllib.request.Request(url, headers=HEADERS)
     items = []
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=15) as resp:
             raw = resp.read()
         root = ET.fromstring(raw)
         for node in root.findall("./channel/item")[:max_items]:
@@ -244,7 +249,6 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 12) -> list[
                 })
     except Exception as exc:
         print(f"[WARN] Google RSS 수집 실패 ({lang}): {type(exc).__name__}")
-    items.sort(key=lambda x: x["date"], reverse=True)
     return items
 
 
@@ -252,7 +256,7 @@ def fetch_yahoo_jp_rss(rss_url: str, max_items: int = 12) -> list[dict]:
     req = urllib.request.Request(rss_url, headers=HEADERS)
     items = []
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=12) as resp:
             raw = resp.read()
         root = ET.fromstring(raw)
         for node in root.findall("./channel/item")[:max_items]:
@@ -279,40 +283,33 @@ def fetch_yahoo_jp_rss(rss_url: str, max_items: int = 12) -> list[dict]:
     return items
 
 
+def rank_quake_priority(items: list[dict]) -> list[dict]:
+    def score(item: dict) -> tuple[str, int]:
+        blob = f"{item.get('title', '')} {item.get('desc', '')}".lower()
+        hits = sum(1 for kw in QUAKE_FOLLOWUP_TERMS if kw.lower() in blob)
+        return (item.get("date", ""), hits)
+    return sorted(items, key=score, reverse=True)
+
+
 def pick_unique_thumbnail(region: str, seed_text: str, used_thumbs: set[str], extracted_url: str, category: str = "") -> str:
-    # 1순위: 실제 기사 og:image 추출 성공 시 최우선 사용
     if extracted_url and extracted_url not in used_thumbs and is_usable_image_url(extracted_url):
         used_thumbs.add(extracted_url)
         return extracted_url
 
     text = seed_text.lower()
-
-    sports_kw = [
-        "스포츠", "야구", "축구", "농구", "배구", "테니스", "골프", "마라톤", "경마", "복싱", "격투기",
-        "j리그", "j-league", "b리그", "b.league", "npb", "mlb", "월드컵", "올림픽", "챔피언", "결승", "개막", "우승",
-        "스타디움", "경기장", "에스콘", "콘사도레", "아리마", "스키", "スキー", "サッカー", "野球", "バスケ", "競馬",
-        "スポーツ", "試合", "大会", "マラソン", "スタジアム", "リーグ", "五輪",
-    ]
-    ent_kw = [
-        "콘서트", "공연", "투어", "월드투어", "페스티벌", "라이브", "팬미팅", "시상식", "가요제", "홍백",
-        "카운트다운", "뮤직뱅크", "아레나", "도쿄돔", "내한", "방일", "해외가수", "팝스타", "밴드", "싱어",
-        "k팝", "케이팝", "k-pop", "j팝", "아이돌", "연예", "가수", "무대", "매진", "티켓", "연말 공연",
-        "ライブ", "コンサート", "ツアー", "フェス", "ドーム", "アリーナ", "来日", "紅白", "音楽", "エンタメ", "公演",
-    ]
-
-    # 2순위: 키워드·카테고리별 전용 사진 풀 선택 (돔/스타디움 중복 대비 스포츠 우선)
-    if any(k in text for k in sports_kw):
+    if any(k in text for k in ["지진", "후발지진", "쓰나미", "대피", "여진", "낙석", "地震", "津波", "避難", "余震"]):
+        pool = THUMB_POOLS["quake"] + THUMB_POOLS[region]
+    elif any(k in text for k in ["스포츠", "야구", "축구", "농구", "j리그", "b리그", "마라톤", "경마", "경기장"]):
         pool = THUMB_POOLS["sports"] + THUMB_POOLS[region]
-    elif any(k in text for k in ent_kw):
+    elif any(k in text for k in ["콘서트", "공연", "투어", "페스티벌", "라이브", "k팝", "내한", "ライブ", "コンサート"]):
         pool = THUMB_POOLS["ent"] + THUMB_POOLS[region]
-    elif category == "경제·시사" or any(k in text for k in ["항공", "운휴", "환율", "엔화", "공항", "물가"]):
+    elif category == "경제·시사" or any(k in text for k in ["항공", "운휴", "환율", "엔화", "공항", "결항"]):
         pool = THUMB_POOLS["biz"] + THUMB_POOLS[region]
     elif category == "정치·안보":
         pool = THUMB_POOLS["pol"] + THUMB_POOLS[region]
     else:
         pool = THUMB_POOLS["tokyo"] + THUMB_POOLS["hokkaido"] if region == "tokyo" else THUMB_POOLS["hokkaido"] + THUMB_POOLS["tokyo"]
 
-    # 하루 내 중복 없이 배정
     start_idx = int(hashlib.md5(seed_text.encode("utf-8")).hexdigest(), 16) % len(pool)
     for offset in range(len(pool)):
         candidate = pool[(start_idx + offset) % len(pool)]
@@ -323,21 +320,21 @@ def pick_unique_thumbnail(region: str, seed_text: str, used_thumbs: set[str], ex
 
 
 def classify_category(text: str) -> str:
-    if any(k in text for k in ["미사일", "안보", "정부", "외교", "군사", "총리", "의회", "북한", "러시아", "대만", "政府", "安全", "外交", "首相"]):
+    if any(k in text for k in ["지진", "후발지진", "쓰나미", "대피", "여진", "안보", "정부", "외교", "주의정보", "地震", "津波", "避難", "後発地震"]):
         return "정치·안보"
-    if any(k in text for k in ["환율", "엔화", "엔저", "무역", "물가", "소비세", "적자", "유가", "증시", "금리", "경제", "経済", "物価", "円安", "航空", "運休"]):
+    if any(k in text for k in ["환율", "엔화", "물가", "항공", "운휴", "결항", "증시", "금리", "경제", "経済", "運休"]):
         return "경제·시사"
     return "관광·이벤트"
 
 
 def default_point(region: str, category: str) -> str:
     if category == "정치·안보":
-        return "지정학적 이슈가 고객 심리에 미칠 수 있어 항공 운항 및 현지 안전 동향을 수시로 점검할 필요가 있습니다."
+        return "지진 후속 경보·대피 동선과 현지 교통 통제 변동을 수시로 확인해 고객 안내에 반영해야 합니다."
     if category == "경제·시사":
-        return "환율·물가·항공 변동은 현지 지상비와 고객 소비 여력에 직접 영향을 미치는 핵심 변수입니다."
+        return "항공 운항·환율·지상비 변동이 겹칠 수 있어 출발 임박 팀의 대체 노선과 정산 기준을 점검하세요."
     if region == "tokyo":
-        return "도쿄 도심·공연·스포츠 이슈와 요코하마·하코네·닛코 등 근교 연계 일정 기획·상담에 참고하기 좋은 소식입니다."
-    return "계절별 북해도 수요 흐름과 현지 공연·스포츠·이벤트 정보를 상품 구성 및 고객 안내에 반영해 볼 수 있습니다."
+        return "도쿄·수도권 연안 경계 및 강설·전철 지연 가능성을 반영해 이동 버퍼를 안내하는 것이 좋습니다."
+    return "북해도 동부·연안 후속 여진과 적설·JR 운행 정보를 상품 상담 및 현장 가이드에 공유하세요."
 
 
 def dedupe_and_pick(items: list[dict], existing_titles: set[str], limit: int = 2) -> list[dict]:
@@ -374,7 +371,7 @@ def summarize_with_gemini(articles: list[dict], api_key: str) -> list[dict]:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=50) as resp:
+        with urllib.request.urlopen(req, timeout=45) as resp:
             result = json.loads(resp.read().decode("utf-8"))
         text = result["candidates"][0]["content"]["parts"][0]["text"]
         enriched = json.loads(text)
@@ -424,18 +421,33 @@ def main() -> None:
             if norm:
                 existing_titles.add(norm)
 
-    # 동경: 여행·경제 2건 + 공연·연예 1건 + 스포츠 1건 + Yahoo 재팬 현지 1건 (총 5건)
+    # 동경 4건: 지진 후속(ko 1 + ja 1) + 교통/운항/기상·경제(2)
+    tokyo_pool = (
+        rank_quake_priority(fetch_google_rss(RSS_QUERIES["tokyo"]["quake_ko"], "ko", 10))
+        + rank_quake_priority(fetch_google_rss(RSS_QUERIES["tokyo"]["quake_ja"], "ja", 10))
+    )
+    tokyo_ops = fetch_google_rss(RSS_QUERIES["tokyo"]["ops_ko"], "ko", 10) + fetch_yahoo_jp_rss("https://news.yahoo.co.jp/rss/topics/domestic.xml", 10)
     tokyo_picked = (
-        dedupe_and_pick(fetch_google_rss(RSS_QUERIES["tokyo"]["ko"], "ko", 12), existing_titles, limit=2)
-        + dedupe_and_pick(fetch_google_rss(RSS_QUERIES["tokyo"]["ent_ko"], "ko", 12), existing_titles, limit=1)
-        + dedupe_and_pick(fetch_google_rss(RSS_QUERIES["tokyo"]["sports_ko"], "ko", 10), existing_titles, limit=1)
-        + dedupe_and_pick(fetch_yahoo_jp_rss("https://news.yahoo.co.jp/rss/topics/domestic.xml", 12), existing_titles, limit=1)
+        dedupe_and_pick(tokyo_pool, existing_titles, limit=2)
+        + dedupe_and_pick(tokyo_ops, existing_titles, limit=2)
     )
-    # 북해도: 한국어 2건 + Yahoo 재팬 현지 1건 (총 3건)
+    if len(tokyo_picked) < 4:
+        tokyo_picked += dedupe_and_pick(tokyo_pool + tokyo_ops, existing_titles, limit=4 - len(tokyo_picked))
+    tokyo_picked = tokyo_picked[:4]
+
+    # 북해도 4건: 지진 후속(ko 2 + ja 1) + 기상/JR·항공(1)
+    hok_pool = (
+        rank_quake_priority(fetch_google_rss(RSS_QUERIES["hokkaido"]["quake_ko"], "ko", 12))
+        + rank_quake_priority(fetch_google_rss(RSS_QUERIES["hokkaido"]["quake_ja"], "ja", 12))
+    )
+    hok_ops = fetch_google_rss(RSS_QUERIES["hokkaido"]["ops_ko"], "ko", 10) + fetch_yahoo_jp_rss("https://news.yahoo.co.jp/rss/topics/local.xml", 10)
     hokkaido_picked = (
-        dedupe_and_pick(fetch_google_rss(RSS_QUERIES["hokkaido"]["ko"], "ko", 12), existing_titles, limit=2)
-        + dedupe_and_pick(fetch_yahoo_jp_rss("https://news.yahoo.co.jp/rss/topics/local.xml", 12), existing_titles, limit=1)
+        dedupe_and_pick(hok_pool, existing_titles, limit=3)
+        + dedupe_and_pick(hok_ops, existing_titles, limit=1)
     )
+    if len(hokkaido_picked) < 4:
+        hokkaido_picked += dedupe_and_pick(hok_pool + hok_ops, existing_titles, limit=4 - len(hokkaido_picked))
+    hokkaido_picked = hokkaido_picked[:4]
 
     if not tokyo_picked and not hokkaido_picked:
         print("[WARN] 수집된 기사가 없어 기존 데이터를 유지합니다.")
