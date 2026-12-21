@@ -18,16 +18,23 @@
     .container { max-width: 1180px; margin: 0 auto; padding: 20px 20px 60px; }
     .masthead { text-align: center; padding: 16px 0; border-top: 3px solid var(--navy); border-bottom: 2px solid var(--navy); margin-bottom: 14px; }
     .masthead h1 { margin: 4px 0 0; font-family: var(--serif); color: var(--navy); font-size: clamp(24px, 3.8vw, 36px); }
-    .schedule-note { margin-top: 8px; font-size: 12.5px; color: var(--navy); background: var(--navy-soft); display: inline-block; padding: 5px 12px; border-radius: 999px; font-weight: 600; }
+    .schedule-note { margin-top: 8px; font-size: 12px; color: var(--muted); letter-spacing: .02em; font-weight: 500; }
     .weather-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; background: var(--paper); border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 14px; align-items: center; }
-    .weather-box { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.5px; }
+    .weather-box { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13.5px; }
     .weather-time-btn {
-      border: 1px solid var(--navy); background: var(--navy-soft); color: var(--navy);
-      padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      appearance: none; -webkit-appearance: none;
+      border: none; border-bottom: 1px solid rgba(10, 37, 64, .35);
+      background: transparent; color: var(--muted);
+      padding: 2px 2px; font-size: 11.5px; font-weight: 500;
       cursor: pointer; white-space: nowrap; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: color .15s ease, border-color .15s ease;
     }
-    .weather-time-btn:hover { background: var(--navy); color: #fff; }
-    .weather-time-btn:disabled { opacity: 0.65; cursor: wait; }
+    .weather-time-btn:hover { color: var(--navy); border-bottom-color: var(--navy); }
+    .weather-time-btn:hover svg { transform: rotate(90deg); }
+    .weather-time-btn svg { width: 12px; height: 12px; transition: transform .25s ease; }
+    .weather-time-btn.is-cache { color: var(--crimson); border-bottom-color: rgba(155, 28, 28, .45); }
+    .weather-time-btn:disabled { opacity: .5; cursor: wait; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
     .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     button, select, input { font-family: inherit; }
@@ -63,11 +70,11 @@
     <section class="weather-strip">
       <div class="weather-box" id="wTokyo">
         <span>도쿄 날씨 불러오는 중...</span>
-        <button class="weather-time-btn" type="button" data-weather-city="tokyo" title="클릭해서 실시간 온도 갱신">Open-Meteo ↻</button>
+        <button class="weather-time-btn" type="button" data-weather-city="tokyo" title="클릭해서 실시간 온도 갱신">Open-Meteo</button>
       </div>
       <div class="weather-box" id="wSapporo">
         <span>삿포로 날씨 불러오는 중...</span>
-        <button class="weather-time-btn" type="button" data-weather-city="sapporo" title="클릭해서 실시간 온도 갱신">Open-Meteo ↻</button>
+        <button class="weather-time-btn" type="button" data-weather-city="sapporo" title="클릭해서 실시간 온도 갱신">Open-Meteo</button>
       </div>
     </section>
 
@@ -114,6 +121,8 @@
     };
     const el = id => document.getElementById(id);
 
+    const REFRESH_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>`;
+
     const WEATHER_CITIES = {
       tokyo: { id: 'wTokyo', name: '도쿄', lat: 35.6762, lon: 139.6503 },
       sapporo: { id: 'wSapporo', name: '삿포로', lat: 43.0618, lon: 141.3545 }
@@ -126,13 +135,20 @@
       80: '소나기', 85: '눈 소나기', 95: '뇌우'
     };
 
+    function isBigEventForRegion(text) {
+      const hasRegion = /도쿄|동경|나리타|하네다|요코하마|북해도|홋카이도|삿포로|東京|北海道|札幌|ドーム|スタジアム/.test(text);
+      const hasBigEvent = /돔투어|돔 투어|스타디움|내한|월드투어|페스티벌|엑스포|올림픽|월드컵|그랑프리|눈축제|アリーナ|来日/.test(text);
+      const isNoise = /열애|결혼|이혼|화보|티저|시청률|이적료|부상복귀|은퇴|시구|포토월/.test(text);
+      return hasRegion && hasBigEvent && !isNoise;
+    }
+
     function classify(art) {
       const t = `${art.category || ''} ${art.title || ''} ${art.summary || ''}`;
       if (/지진|후발지진|쓰나미|대피|안전|사고|화재/.test(t)) return '재난·안전';
       if (/안보|미사일|외교|정치|법|규제|AI기본법/.test(t)) return '지정학·안보';
-      if (/상품|코드|홈쇼핑|메가세일|채널|노출|시그니처/.test(t)) return '상품·채널';
       if (/날씨|기상|적설|폭설|항공|JR|운휴|지연|공항/.test(t)) return '날씨·교통';
-      return '관광·수요';
+      if (isBigEventForRegion(t)) return '관광·수요';
+      return '상품·채널';
     }
 
     function detectRegion(art) {
@@ -148,6 +164,8 @@
       const list = [];
       for (const d of keys) {
         for (const a of (state.data.issues[d]?.articles || [])) {
+          const text = `${a.title || ''} ${a.summary || ''}`;
+          if (/열애|결혼|이혼|화보|티저|시청률|포토월/.test(text)) continue;
           list.push({
             ...a,
             _date: d,
@@ -193,10 +211,10 @@
       if (!node) return;
       node.innerHTML = `
         <span>${textHtml}</span>
-        <button class="weather-time-btn" type="button" data-weather-city="${cityKey}" title="클릭해서 실시간 온도 갱신">${btnLabel} ↻</button>
+        <button class="weather-time-btn ${isCache ? 'is-cache' : ''}" type="button" data-weather-city="${cityKey}" title="클릭해서 실시간 온도 갱신">
+          ${btnLabel}${REFRESH_SVG}
+        </button>
       `;
-      const btn = node.querySelector('.weather-time-btn');
-      if (btn && isCache) btn.style.borderStyle = 'dashed';
     }
 
     async function loadCityWeather(cityKey) {
@@ -223,7 +241,7 @@
           const min = Math.round(j.daily.temperature_2m_min[0]);
           const desc = WEATHER_DESC[j.current.weather_code] || '관측';
           const textHtml = `<strong>${cfg.name}</strong> ${desc} · 현재 <strong>${cur}°</strong> (최고 ${max}° / 최저 ${min}°)`;
-          const btnLabel = `JST ${nowLabel} 기준`;
+          const btnLabel = `JST ${nowLabel}`;
           setWeatherBox(cityKey, textHtml, btnLabel, false);
           localStorage.setItem(cacheKey, JSON.stringify({ textHtml, btnLabel, ts: Date.now() }));
           ok = true;
@@ -237,7 +255,7 @@
         try {
           const saved = JSON.parse(localStorage.getItem(cacheKey) || 'null');
           if (saved?.textHtml) {
-            setWeatherBox(cityKey, saved.textHtml, '캐시 갱신', true);
+            setWeatherBox(cityKey, saved.textHtml, '캐시', true);
             return;
           }
         } catch (_) {}
