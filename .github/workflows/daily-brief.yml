@@ -2,40 +2,37 @@ name: Daily Japan Team 3 Brief
 
 on:
   schedule:
-    - cron: '45 23 * * 0-4'
+    - cron: '0 23 * * 0-4'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-data:
+  update-brief:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Setup Python
+        uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
-      - name: Install URL decoder
-        run: pip install googlenewsdecoder
-
-      - name: Fetch daily Tokyo & Hokkaido news
+      - name: Run update_brief.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/update_brief.py
 
-      - name: Commit and push updated data.json
+      - name: Commit and push data.json
         run: |
-          if git diff --quiet data.json; then
-            echo "변경된 내용이 없습니다."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git commit -m "chore: update daily brief ($(date -u +%Y-%m-%d))"
-          git push
+          if git diff --staged --quiet; then
+            echo "No changes to data.json"
+          else
+            git commit -m "chore: update daily brief (08:00 KST)"
+            git push
+          fi
