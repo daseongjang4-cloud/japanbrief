@@ -16,9 +16,12 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
     .container { max-width: 1180px; margin: 0 auto; padding: 20px 20px 60px; }
-    .masthead { text-align: center; padding: 16px 0; border-top: 3px solid var(--navy); border-bottom: 2px solid var(--navy); margin-bottom: 16px; }
+    .masthead { text-align: center; padding: 16px 0; border-top: 3px solid var(--navy); border-bottom: 2px solid var(--navy); margin-bottom: 14px; }
     .masthead h1 { margin: 4px 0 0; font-family: var(--serif); color: var(--navy); font-size: clamp(24px, 3.8vw, 36px); }
-    .weather-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; background: var(--paper); border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 14px; }
+    .schedule-note { margin-top: 8px; font-size: 12.5px; color: var(--navy); background: var(--navy-soft); display: inline-block; padding: 5px 12px; border-radius: 999px; font-weight: 600; }
+    .weather-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; background: var(--paper); border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 14px; align-items: center; }
+    .weather-box { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.5px; }
+    .weather-sub { font-size: 11.5px; color: var(--muted); }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
     .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     button, select, input { font-family: inherit; }
@@ -48,11 +51,12 @@
       <div style="font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--crimson);">JAPAN REGIONAL BRIEF</div>
       <h1>일본 3팀 데일리 지역 브리핑</h1>
       <div style="margin-top:6px;font-size:13px;color:var(--muted);" id="metaSummary">불러오는 중...</div>
+      <div class="schedule-note">매일 평일 08:00 KST 자동 업데이트 (UTC 23:00 · GitHub Actions 대기열에 따라 지연 가능)</div>
     </header>
 
     <section class="weather-strip">
-      <div id="wTokyo">도쿄 날씨 불러오는 중...</div>
-      <div id="wSapporo">삿포로 날씨 불러오는 중...</div>
+      <div class="weather-box" id="wTokyo"><span>도쿄 날씨 불러오는 중...</span><span class="weather-sub">Open-Meteo</span></div>
+      <div class="weather-box" id="wSapporo"><span>삿포로 날씨 불러오는 중...</span><span class="weather-sub">Open-Meteo</span></div>
     </section>
 
     <div class="toolbar">
@@ -60,6 +64,7 @@
         <button class="btn active" id="btnExpanded" type="button">펼쳐보기</button>
         <button class="btn" id="btnAlbum" type="button">앨범형</button>
         <select id="archiveSelect" aria-label="아카이브 선택"></select>
+        <button class="btn" id="btnWeatherRefresh" type="button">날씨 새로고침</button>
         <button class="btn" id="btnPrint" type="button">인쇄 / PDF</button>
       </div>
       <input class="search" id="searchInput" type="search" placeholder="키워드 전체 검색 (날짜 무관)..." />
@@ -88,6 +93,13 @@
   <script>
     const state = { data: { issues: {} }, dates: [], selectedDate: '', keyword: '', region: 'all', cat: 'all', view: localStorage.getItem('japanBriefViewMode') || 'expanded' };
     const el = id => document.getElementById(id);
+
+    const WEATHER_DESC = {
+      0: '맑음', 1: '대체로 맑음', 2: '구름 조금', 3: '흐림',
+      45: '안개', 48: '착빙 안개', 51: '약한 이슬비', 53: '이슬비', 55: '강한 이슬비',
+      61: '약한 비', 63: '비', 65: '강한 비', 71: '약한 눈', 73: '눈', 75: '폭설',
+      80: '소나기', 85: '눈 소나기', 95: '뇌우'
+    };
 
     function classify(art) {
       const t = `${art.category || ''} ${art.title || ''} ${art.summary || ''}`;
@@ -138,29 +150,46 @@
     }
 
     async function loadWeather() {
-      const cities = [['wTokyo', '도쿄', 35.6762, 139.6503], ['wSapporo', '삿포로', 43.0618, 141.3545]];
+      const cities = [
+        ['wTokyo', '도쿄', 35.6762, 139.6503],
+        ['wSapporo', '삿포로', 43.0618, 141.3545]
+      ];
+      const nowLabel = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tokyo' });
       for (const [id, name, lat, lon] of cities) {
         try {
-          const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1`);
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1`;
+          const r = await fetch(url, { cache: 'no-store' });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
           const j = await r.json();
-          el(id).innerHTML = `<strong>${name}</strong> 현재 ${Math.round(j.current.temperature_2m)}° (최고 ${Math.round(j.daily.temperature_2m_max[0])}° / 최저 ${Math.round(j.daily.temperature_2m_min[0])}°)`;
-        } catch { el(id).textContent = `${name} 날씨 연결 지연`; }
+          const cur = Math.round(j.current.temperature_2m);
+          const max = Math.round(j.daily.temperature_2m_max[0]);
+          const min = Math.round(j.daily.temperature_2m_min[0]);
+          const desc = WEATHER_DESC[j.current.weather_code] || '관측';
+          el(id).innerHTML = `<span><strong>${name}</strong> ${desc} · 현재 <strong>${cur}°</strong> (최고 ${max}° / 최저 ${min}°)</span><span class="weather-sub">JST ${nowLabel} 기준</span>`;
+        } catch {
+          el(id).innerHTML = `<span><strong>${name}</strong> 실시간 날씨 조회 실패 (차단/네트워크 확인)</span><span class="weather-sub">Open-Meteo</span>`;
+        }
       }
     }
 
     async function init() {
       loadWeather();
-      const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
-      state.data = await res.json();
-      state.dates = Object.keys(state.data.issues || {}).sort().reverse();
-      state.selectedDate = state.data.defaultDate || state.dates[0] || 'ALL';
-      el('archiveSelect').innerHTML = `<option value="ALL">전체 기간 (${state.dates.length}일치)</option>` + state.dates.map(d => `<option value="${d}">${d}</option>`).join('');
-      el('archiveSelect').value = state.selectedDate;
-      render();
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        state.data = await res.json();
+        state.dates = Object.keys(state.data.issues || {}).sort().reverse();
+        state.selectedDate = state.data.defaultDate || state.dates[0] || 'ALL';
+        el('archiveSelect').innerHTML = `<option value="ALL">전체 기간 (${state.dates.length}일치)</option>` + state.dates.map(d => `<option value="${d}">${d}</option>`).join('');
+        el('archiveSelect').value = state.selectedDate;
+        render();
+      } catch {
+        el('metaSummary').textContent = 'data.json 불러오기 실패';
+      }
     }
 
     el('btnExpanded').onclick = () => { state.view = 'expanded'; localStorage.setItem('japanBriefViewMode', 'expanded'); render(); };
     el('btnAlbum').onclick = () => { state.view = 'album'; localStorage.setItem('japanBriefViewMode', 'album'); render(); };
+    el('btnWeatherRefresh').onclick = () => loadWeather();
     el('btnPrint').onclick = () => window.print();
     el('archiveSelect').onchange = e => { state.selectedDate = e.target.value; render(); };
     el('searchInput').oninput = e => { state.keyword = e.target.value; render(); };
