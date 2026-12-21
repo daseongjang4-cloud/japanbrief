@@ -233,8 +233,11 @@
     }
 
     function detectRegion(art) {
-      const t = `${art.region || ''} ${art.title || ''} ${art.summary || ''}`;
-      if (/북해도|홋카이도|삿포로|구시로|네무로|비에이|오타루|hok/i.test(t)) return 'hokkaido';
+      // update_brief.py가 배정한 권역(tokyo 4건 / hokkaido 4건)을 그대로 유지
+      if (art.region === 'hokkaido') return 'hokkaido';
+      if (art.region === 'tokyo') return 'tokyo';
+      const t = `${art.title || ''} ${art.summary || ''}`;
+      if (/북해도|홋카이도|삿포로|구시로|네무로|비에이|오타루/i.test(t)) return 'hokkaido';
       return 'tokyo';
     }
 
@@ -246,7 +249,7 @@
       for (const d of keys) {
         for (const a of (state.data.issues[d]?.articles || [])) {
           const text = `${a.title || ''} ${a.summary || ''}`;
-          if (/열애|결혼|이혼|화보|티저|시청률|포토월/.test(text)) continue;
+          if (/열애|결혼|이혼|화보|티저|시청률|포토월|부산~|김해~|영남권|대구~/.test(text)) continue;
           list.push({
             ...a,
             _date: d,
@@ -399,7 +402,7 @@
         loadCityWeather(wBtn.dataset.weatherCity);
         return;
       }
-      if (e.target.closest('.foot a')) return; // '원문 ↗' 링크 클릭 시에는 새 창으로 바로 이동
+      if (e.target.closest('.foot a')) return;
       const card = e.target.closest('.card[data-idx]');
       if (card) openModal(Number(card.dataset.idx));
     });
