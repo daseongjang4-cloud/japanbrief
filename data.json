@@ -5,20 +5,20 @@
       "issueLabel": "2026년 12월 22일 화요일",
       "articles": [
         {
-          "id": "tokyo-20261222-01",
+          "id": "tokyo-20261222-02",
           "region": "tokyo",
-          "category": "관광·수요",
-          "lead": true,
-          "title": "BTS, 日 국립경기장 사상 첫 7회 콘서트…10년 만 삿포로 공연도",
-          "summary": "도쿄 국립경기장 대규모 공연과 삿포로 투어 일정이 맞물리며 항공·숙박 수요 변동이 예상됩니다.",
-          "point": "대형 공연 기간 도쿄·삿포로 항공 좌석 및 숙박 마감 여부를 조기 점검하세요.",
-          "source": "KBS 뉴스",
-          "date": "2026-12-22",
-          "url": "https://news.kbs.co.kr/",
-          "thumbnail": "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=80"
+          "category": "재난·안전",
+          "lead": false,
+          "title": "\"큰 게 온다, 즉시 대피할 준비\" 정부 경고…홋카이도서 도쿄까지 초긴장",
+          "summary": "\"큰 게 온다, 즉시 대피할 준비\" 정부 경고…홋카이도서 도쿄까지 초긴장 아시아경제",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "아시아경제",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zS2xsMnZHM1ZNVG0ydEFIaHJ1WGFVaUYxcTNqbkgzTTJzRklvVnZYQWFuclFZMG5FUkEyblZ4aUEwd2I1UDM0c2YxOGVYTmpBMUh0dXZreUNrc0cwb0hyTQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
         },
         {
-          "id": "tokyo-20261222-02",
+          "id": "tokyo-20261222-03",
           "region": "tokyo",
           "category": "날씨·교통",
           "lead": false,
@@ -31,7 +31,7 @@
           "thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80"
         },
         {
-          "id": "tokyo-20261222-03",
+          "id": "tokyo-20261222-04",
           "region": "tokyo",
           "category": "날씨·교통",
           "lead": false,
@@ -41,33 +41,7 @@
           "source": "서울경제TV",
           "date": "2026-12-19",
           "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9UQVBCazdaSlNUSGZHanJ1UGt1cWFLc1Bic0NTbGNoenhVMWRzcldaZ0dZa1BrSWZIa1I2WEJoWkZ0ZjN4TGJXaG9xNjFWd25KQWVXTnFtSUNfQ2hhSW9qbFgwYXA?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "tokyo-20261222-04",
-          "region": "tokyo",
-          "category": "날씨·교통",
-          "lead": false,
-          "title": "도쿄까지 전용기 7000만원…기업들이 비싼 항공료에도 전용기 타는 이유",
-          "summary": "도쿄까지 전용기 7000만원…기업들이 비싼 항공료에도 전용기 타는 이유 동아일보",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "동아일보",
-          "date": "2026-12-19",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUV1lQVi1yQW5fX0VYMVBRcC1uYWVoM3ZNWXQtZkZuXzFWMzFTQXhoc1paQy1wanZxT0o4QS14dmFJR2ljcVg2SklqZ052YjRoeHJjTnJJT1hqOFNyeGs3TVV5UUViMks2eV9DWGpkaW1pUWF5MkHSAWZBVV95cUxQSl9lRGZ3a21ramVvUXNWQmNVbERQd1dhaWJ3NXFNNUlSUUpFWWR5WVlTRWxYZnpSWW5SQXFHajRjandnMC1WRFJkd1VlSUtxTFk1ZUpjQ2VWYzlOd0VtMGNIU3BQWkE?oc=5",
           "thumbnail": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-01",
-          "region": "hokkaido",
-          "category": "관광·수요",
-          "lead": false,
-          "title": "삿포로 눈축제 시즌 개막 준비…도심 이동·숙박 혼잡 점검",
-          "summary": "동계 삿포로 눈축제 및 연말연시 방한 수요가 겹치며 시내 동선과 공항버스 배차 확인이 필요합니다.",
-          "point": "신치토세 공항 이동 버퍼와 호텔 체크인 안내를 출발 전 공지에 포함하세요.",
-          "source": "비건뉴스",
-          "date": "2026-12-22",
-          "url": "https://www.vegannews.co.kr/",
-          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "hokkaido-20261222-02",
@@ -81,32 +55,6 @@
           "date": "2026-12-22",
           "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE81YVdCVWY2MHMwZWZ1X2ItU3FuN252c21qWV81Z0hrd2dZd0RKaUVBWVJfVXpvM0RqTmpUQUZ1UWVnNVZNTG01LTIwRGdvM1hHQmtmb2NDQlBnanRtc1VLZUhVR3IydWc4NXNqRWhR?oc=5",
           "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-03",
-          "region": "hokkaido",
-          "category": "상품·채널",
-          "lead": false,
-          "title": "[일본 현지 번역] 연말연시 홋카이도 발착 항공 예약률 상승…귀경 피크 대비",
-          "summary": "신치토세·하네다 등 주요 노선의 연말연시 예약이 높은 수준을 보이며 스케줄 변동 안내가 중요합니다.",
-          "point": "연말연시 결항·지연 시 대체편 및 비상 연락망을 재확인하세요.",
-          "source": "[일본 현지] STV 삿포로 TV",
-          "date": "2026-12-22",
-          "url": "https://www.stv.jp/",
-          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-04",
-          "region": "hokkaido",
-          "category": "상품·채널",
-          "lead": false,
-          "title": "에어로케이, 일본 교육기관 15곳과 한일 교류·방한 협력 체결",
-          "summary": "에어로케이항공의 일본 교육기관 협력 소식을 1건으로 통합 반영했습니다.",
-          "point": "단체·교육 연계 수요 및 노선 편성 변동을 참고하세요.",
-          "source": "뉴스충청인",
-          "date": "2026-12-22",
-          "url": "https://www.newscc.kr/",
-          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
         }
       ]
     }
