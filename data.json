@@ -33,14 +33,14 @@
         {
           "id": "tokyo-20261222-04",
           "region": "tokyo",
-          "category": "날씨·교통",
+          "category": "관광·수요",
           "lead": false,
-          "title": "테네시 내슈빌공항, 서울·도쿄 직항 노선 추진",
-          "summary": "테네시 내슈빌공항, 서울·도쿄 직항 노선 추진 애틀랜타 K 뉴스",
+          "title": "[뉴스초점] ‘색동날개’ 아시아나 38년만의 착륙···도쿄서 시작돼 도쿄로 끝난 마지막 비행",
+          "summary": "[뉴스초점] ‘색동날개’ 아시아나 38년만의 착륙···도쿄서 시작돼 도쿄로 끝난 마지막 비행 https://www.theleader.co.kr/",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "애틀랜타 K 뉴스",
-          "date": "2026-12-20",
-          "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxOa1ZhdGtHaXZqS19RLUE1ejVlU0E3N1JWbFQ2TlU0bzF3Y1M4bHhKb3BJb3MwNjZ3Y1UxRFk1NVdKc2p5RVgzRVZDcGdHMl9uRzBBSVZlQ1NDSGh0b1U4XzBEVzJMcjVHYVM5WGJYbU9nZjhLd1hKUjA3bV85TVRMeFVVSmRETUE5SER4MWhxNUFRYnZqTy1TTnRxa0hvRDIxV01qYjFUWWtiYVdIekE1YmJhSFJTY0pCVmVKcDM0YlV1VXNEbVJvVDJONkllNEQwSUg3T3FIMlpaWDVpRHVKdFN4ZmlYWFVSUEFKTWlHdVpQLXBmX3RkMnJiYTdXRU01TlhWaTNBT3dGcFh1cEt5MjJaM2luek9IQU80SjhLbEk?oc=5",
+          "source": "주요 언론",
+          "date": "2026-12-17",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9OQ0JneUZ6ejNNcnhLRGQycG54Sm1aeHFqZHVsQW4tRG84V3VUWWZPWTZFWGtYM3ZOUG0xcVY4SVFBT0VkSDYtN0RiVDVhMTE0LVB2Qi1qOGM0bVJEcmk2RE5HNE90emp6VkpYbnlB?oc=5",
           "thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80"
         },
         {
@@ -74,26 +74,26 @@
           "region": "hokkaido",
           "category": "관광·수요",
           "lead": false,
-          "title": "[독자 기고-홋카이도 여행기]“세자매(?) 홋카이도에 가다”",
-          "summary": "[독자 기고-홋카이도 여행기]“세자매(?) 홋카이도에 가다” 브레이크뉴스",
+          "title": "눈을 맞으러 삿포로에 갔습니다",
+          "summary": "눈을 맞으러 삿포로에 갔습니다 보그 코리아 (Vogue Korea)",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "브레이크뉴스",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE0yYlo1c1BzS21NNTJMVms4UF9wQlhfYWlpYnVOTFJLOTJXRXBSSUNjMmJFQjRITFNtYTVrSlFKQlBvdw?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
+          "source": "보그 코리아 (Vogue Korea)",
+          "date": "2026-12-18",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOam91TFFNV2VydGswMDkwTnJ2dGFjOTlSZnphU2hScE41TUZYVHpNb3JuWjRSRjhOb21lTWZNUDF3aFF2b3VqSWZpem1UYUFIcVNGdGhneU8wZnVabXdUUXg5YV8wd2NzYWNjQzA1cWd1VFJVSUZwTmtLcGZhRmU0WTI3NG11UGg0QzNqdjBiYTQ4NlJOeHY2QkY2eThJVGpMcEttc1g5eW5rTDFUeEJiRmtWMW5NV3ZlY1FqbmNsdldrT0h0dTNndWVRWHlQVnBXN3I5MFFSM1BjazFXdmdSRlVYYlJHUzM0Nm03Qg?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "hokkaido-20261222-04",
           "region": "hokkaido",
           "category": "관광·수요",
           "lead": false,
-          "title": "학생 눈조각 6개에서 시작한 삿포로 눈축제",
-          "summary": "학생 눈조각 6개에서 시작한 삿포로 눈축제 비건뉴스",
+          "title": "SNOW SLIDE PARK（삿포로시）| Domingo",
+          "summary": "SNOW SLIDE PARK（삿포로시）| Domingo domingo.ne.jp",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "비건뉴스",
-          "date": "2026-12-18",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9MNlVQcnRVUC0xaG9IRVAzNi12ZU5fdk5nN2lNZ25yTGJtRjNyM0hXSEJLWkZPTDZGcDFKazBnVmtMWjlUQ2x6NGpCZXFqUXVBXzluME5CY1h0c1lRUk03SHJTVW92UQ?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+          "source": "domingo.ne.jp",
+          "date": "2026-12-19",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ZUWQtZFRRbzZiZmVVaFg4SGpfZzU2Y1RybmJxcUh2UVo1aDVRYzFTZVVIZS1FaDdkd3h5VjRrOUdaTXJ5VW41VjkzLWg?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
         }
       ]
     }
