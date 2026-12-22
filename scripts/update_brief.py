@@ -12,6 +12,7 @@ from pathlib import Path
 
 DATA_PATH = Path("data.json")
 MAX_ARCHIVE_DAYS = 30
+MAX_DISASTER_PER_REGION = 2
 
 THUMB_POOLS = {
     "tokyo": [
@@ -30,26 +31,24 @@ THUMB_POOLS = {
         "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80",
     ],
-    "biz": [
-        "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
-    ],
 }
 
 RSS_QUERIES = {
     "tokyo": {
-        "ko": "(도쿄 OR 간토 OR 나리타 OR 하네다) (적설 OR 항공 OR 회항 OR 돔투어 OR 월드투어 OR 난카이) -부산 -김해 -영남권 -해킹 -유출 -도쿄전력 when:5d",
-        "ja": "(東京 OR 関東 OR 成田 OR 羽田) (雪 OR 地震 OR 注意情報 OR 空港 OR 運休) -ハッキング -情報漏洩 -東電 when:5d",
+        "ko_main": "(도쿄 OR 간토 OR 나리타 OR 하네다) (항공 OR 노선 OR 예약 OR 숙박 OR 눈축제 OR 콘서트 OR 적설 OR 결항 OR 회항) -부산 -김해 -영남권 -해킹 -유출 -도쿄전력 when:5d",
+        "ko_disaster": "(도쿄 OR 간토 OR 난카이) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) -해킹 -유출 when:5d",
+        "ja": "(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 観光 OR 雪 OR 運休 OR 地震 OR 津波) -ハッキング -情報漏洩 -東電 when:5d",
     },
     "hokkaido": {
-        "ko": "(북해도 OR 홋카이도 OR 삿포로 OR 신치토세) (지진 OR 후발지진 OR 주의정보 OR 화재 OR 눈축제 OR 항공) -부산 -김해 -영남권 -해킹 -유출 when:5d",
-        "ja": "(北海道 OR 札幌 OR 新千歳) (地震 OR 後発地震 OR 注意情報 OR 観光 OR 運休) -ハッキング -情報漏洩 when:5d",
+        "ko_main": "(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루 OR 아사히카와) (항공 OR 노선 OR 예약 OR 관광 OR 눈축제 OR 온천 OR 폭설 OR 결항) -부산 -김해 -영남권 -해킹 -유출 when:5d",
+        "ko_disaster": "(북해도 OR 홋카이도 OR 구시로) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) -해킹 -유출 when:5d",
+        "ja": "(北海道 OR 札幌 OR 新千歳) (観光 OR 雪まつり OR 空港 OR 運休 OR 地震 OR 津波) -ハッキング -情報漏洩 when:5d",
     },
 }
 
 REGION_STRICT_TERMS = {
     "tokyo": ["도쿄", "동경", "관동", "나리타", "하네다", "요코하마", "치바", "東京", "関東", "成田", "羽田"],
-    "hokkaido": ["북해도", "홋카이도", "삿포로", "신치토세", "오타루", "구시로", "네무로", "北海道", "札幌", "釧路", "根室"],
+    "hokkaido": ["북해도", "홋카이도", "삿포로", "신치토세", "오타루", "구시로", "네무로", "아사히카와", "北海道", "札幌", "釧路", "根室"],
 }
 
 BLOCK_TERMS = [
@@ -72,7 +71,7 @@ def format_issue_label(dt: datetime.date) -> str:
     return f"{dt.year}년 {dt.month:02d}월 {dt.day:02d}일 {DAYS_KR[dt.weekday()]}"
 
 
-def clean_title_text(text: str) -> str:
+def clean_text(text: str) -> str:
     if not text:
         return ""
     cleaned = re.sub(r"<[^>]+>", " ", html.unescape(text))
@@ -80,37 +79,25 @@ def clean_title_text(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def has_japanese_kana(text: str) -> bool:
+def has_kana(text: str) -> bool:
     return bool(re.search(r"[\u3040-\u30ff]", text or ""))
 
 
-def translate_ja_to_ko(text: str) -> str:
-    if not text or not has_japanese_kana(text):
-        return text
-    endpoints = [
-        "https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=ko&dt=t&q=",
-        "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=ja&tl=ko&q=",
-    ]
-    q = urllib.parse.quote(text[:400])
-    for base in endpoints:
-        try:
-            req = urllib.request.Request(base + q, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            if isinstance(data, list) and data:
-                if isinstance(data[0], list):
-                    out = "".join(part[0] for part in data[0] if part and part[0]).strip()
-                else:
-                    out = str(data[0]).strip()
-                if out and not has_japanese_kana(out):
-                    return out
-        except Exception:
-            continue
-    return text
+def is_blocked(text: str) -> bool:
+    low = (text or "").lower()
+    return any(b.lower() in low for b in BLOCK_TERMS)
+
+
+def is_disaster_item(title: str, desc: str) -> bool:
+    blob = f"{title} {desc}".lower()
+    return any(k in blob for k in [
+        "지진", "강진", "여진", "후발지진", "쓰나미", "태풍", "홍수", "산사태",
+        "화재", "대피", "사고", "침몰", "추락", "地震", "津波", "火災",
+    ])
 
 
 def normalize_source(source: str, lang: str) -> str:
-    src = clean_title_text(source)
+    src = clean_text(source)
     if not src or src.startswith("http"):
         src = "일본 언론" if lang == "ja" else "주요 언론"
     if lang == "ja" and "[일본 현지]" not in src:
@@ -122,8 +109,6 @@ def event_cluster_key(title: str) -> str:
     t = title.lower()
     if "버스" in t and ("화재" in t or "대피" in t):
         return "cluster:hokkaido_bus_fire"
-    if "후발" in t and ("지진" in t or "주의" in t):
-        return "cluster:hokkaido_quake_followup"
     if "에어로케이" in t and ("교육" in t or "협약" in t):
         return "cluster:aerok_edu"
     if "아시아나" in t and ("교신" in t or "배웅" in t):
@@ -133,12 +118,12 @@ def event_cluster_key(title: str) -> str:
 
 
 def is_region_match(region: str, title: str, desc: str) -> bool:
-    blob = f"{title} {desc}".lower()
-    if any(b.lower() in blob for b in BLOCK_TERMS):
+    blob = f"{title} {desc}"
+    if is_blocked(blob):
         return False
     other = "hokkaido" if region == "tokyo" else "tokyo"
-    own_hits = sum(1 for k in REGION_STRICT_TERMS[region] if k.lower() in blob)
-    other_hits = sum(1 for k in REGION_STRICT_TERMS[other] if k.lower() in blob)
+    own_hits = sum(1 for k in REGION_STRICT_TERMS[region] if k.lower() in blob.lower())
+    other_hits = sum(1 for k in REGION_STRICT_TERMS[other] if k.lower() in blob.lower())
     if own_hits == 0:
         return False
     if other_hits > own_hits and ("강진" in blob or "화재" in blob):
@@ -159,13 +144,12 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 16) -> list[
         with urllib.request.urlopen(req, timeout=15) as resp:
             root = ET.fromstring(resp.read())
         for node in root.findall("./channel/item")[:max_items]:
-            raw_title = clean_title_text(node.findtext("title") or "")
+            raw_title = clean_text(node.findtext("title") or "")
             link = (node.findtext("link") or "").strip()
             pub_raw = (node.findtext("pubDate") or "").strip()
-            desc = clean_title_text(node.findtext("description") or "")
-            if not is_region_match("tokyo", raw_title, desc) and not is_region_match("hokkaido", raw_title, desc):
-                if any(b.lower() in f"{raw_title} {desc}".lower() for b in BLOCK_TERMS):
-                    continue
+            desc = clean_text(node.findtext("description") or "")
+            if is_blocked(f"{raw_title} {desc}"):
+                continue
             source_el = node.find("source")
             source = normalize_source(source_el.text if source_el is not None else "", lang)
             title = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip() if " - " in raw_title else raw_title
@@ -184,7 +168,7 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 16) -> list[
 
 
 def classify_category(text: str) -> str:
-    if any(k in text for k in ["지진", "후발지진", "화재", "대피"]):
+    if is_disaster_item(text, ""):
         return "재난·안전"
     if any(k in text for k in ["적설", "폭설", "결항", "회항", "운휴", "공항"]):
         return "날씨·교통"
@@ -192,8 +176,7 @@ def classify_category(text: str) -> str:
 
 
 def pick_thumbnail(region: str, seed: str, used: set[str], cat: str) -> str:
-    pool = THUMB_POOLS["quake"] if cat == "재난·안전" else (THUMB_POOLS["biz"] if cat == "날씨·교통" else THUMB_POOLS[region])
-    pool = pool + THUMB_POOLS[region]
+    pool = (THUMB_POOLS["quake"] if cat == "재난·안전" else THUMB_POOLS[region]) + THUMB_POOLS[region]
     idx = int(hashlib.md5(seed.encode("utf-8")).hexdigest(), 16) % len(pool)
     for i in range(len(pool)):
         cand = pool[(idx + i) % len(pool)]
@@ -203,39 +186,15 @@ def pick_thumbnail(region: str, seed: str, used: set[str], cat: str) -> str:
     return pool[idx]
 
 
-def pick_region_4(region: str, ko_items: list[dict], ja_items: list[dict], seen_titles: set[str], seen_clusters: set[str]) -> list[dict]:
-    picked = []
-    combined = ko_items + ja_items
-    for item in combined:
-        if len(picked) >= 4:
-            break
-        title = translate_ja_to_ko(item["title"]) if (item["lang"] == "ja" or has_japanese_kana(item["title"])) else item["title"]
-        desc = translate_ja_to_ko(item["desc"]) if (item["lang"] == "ja" or has_japanese_kana(item["desc"])) else item["desc"]
-        if not is_region_match(region, title, desc):
-            continue
-        norm = re.sub(r"[^가-힣a-zA-Z0-9]", "", title)[:18]
-        cluster = event_cluster_key(title)
-        if not norm or norm in seen_titles or (cluster and cluster in seen_clusters):
-            continue
-        seen_titles.add(norm)
-        if cluster:
-            seen_clusters.add(cluster)
-        item = dict(item)
-        item["title"] = title
-        item["desc"] = desc
-        picked.append(item)
-    return picked
-
-
-def summarize_with_gemini(articles: list[dict], api_key: str) -> list[dict]:
+def gemini_translate_and_summarize(articles: list[dict], api_key: str) -> list[dict]:
     if not api_key or not articles:
         return articles
     payload = {
         "systemInstruction": {
             "parts": [{
                 "text": (
-                    "일본 3팀 브리핑 에디터입니다. 일본어 원문이 있으면 반드시 자연스러운 한국어로 번역하고 "
-                    "모든 title, summary, point를 한국어로만 반환하세요. "
+                    "일본 3팀 브리핑 에디터입니다. 일본어 원문(히라가나/가타카나)은 반드시 자연스러운 한국어로 번역하고, "
+                    "title, summary, point에 일본어 가나를 절대 남기지 마세요. "
                     '[{"id":"...","title":"...","category":"재난·안전|날씨·교통|관광·수요","summary":"...","point":"..."}]'
                 )
             }]
@@ -255,10 +214,36 @@ def summarize_with_gemini(articles: list[dict], api_key: str) -> list[dict]:
             if e:
                 for k in ("title", "category", "summary", "point"):
                     if e.get(k):
-                        a[k] = clean_title_text(e[k])
+                        a[k] = clean_text(e[k])
     except Exception as exc:
-        print(f"[WARN] Gemini 요약 생략: {type(exc).__name__}")
+        print(f"[WARN] Gemini 호출 실패: {type(exc).__name__}")
     return articles
+
+
+def pick_region_4(region: str, pools: list[list[dict]], seen_titles: set[str], seen_clusters: set[str]) -> list[dict]:
+    picked = []
+    ordered = (pools[0] + pools[2] + pools[1]) if len(pools) >= 3 else [x for p in pools for x in p]
+    disaster_count = 0
+
+    for item in ordered:
+        if len(picked) >= 4:
+            break
+        if not is_region_match(region, item["title"], item["desc"]):
+            continue
+        is_dis = is_disaster_item(item["title"], item["desc"])
+        if is_dis and disaster_count >= MAX_DISASTER_PER_REGION:
+            continue
+        norm = re.sub(r"[^가-힣a-zA-Z0-9]", "", item["title"])[:18]
+        cluster = event_cluster_key(item["title"])
+        if not norm or norm in seen_titles or (cluster and cluster in seen_clusters):
+            continue
+        seen_titles.add(norm)
+        if cluster:
+            seen_clusters.add(cluster)
+        if is_dis:
+            disaster_count += 1
+        picked.append(dict(item))
+    return picked
 
 
 def load_existing_data() -> dict:
@@ -290,15 +275,21 @@ def main() -> None:
     seen_clusters: set[str] = set()
     tokyo_picked = pick_region_4(
         "tokyo",
-        fetch_google_rss(RSS_QUERIES["tokyo"]["ko"], "ko", 16),
-        fetch_google_rss(RSS_QUERIES["tokyo"]["ja"], "ja", 12),
+        [
+            fetch_google_rss(RSS_QUERIES["tokyo"]["ko_main"], "ko", 16),
+            fetch_google_rss(RSS_QUERIES["tokyo"]["ko_disaster"], "ko", 10),
+            fetch_google_rss(RSS_QUERIES["tokyo"]["ja"], "ja", 12),
+        ],
         seen_titles,
         seen_clusters,
     )
     hokkaido_picked = pick_region_4(
         "hokkaido",
-        fetch_google_rss(RSS_QUERIES["hokkaido"]["ko"], "ko", 16),
-        fetch_google_rss(RSS_QUERIES["hokkaido"]["ja"], "ja", 12),
+        [
+            fetch_google_rss(RSS_QUERIES["hokkaido"]["ko_main"], "ko", 16),
+            fetch_google_rss(RSS_QUERIES["hokkaido"]["ko_disaster"], "ko", 10),
+            fetch_google_rss(RSS_QUERIES["hokkaido"]["ja"], "ja", 12),
+        ],
         seen_titles,
         seen_clusters,
     )
@@ -329,32 +320,37 @@ def main() -> None:
 
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gemini_key:
-        new_articles = summarize_with_gemini(new_articles, gemini_key)
+        new_articles = gemini_translate_and_summarize(new_articles, gemini_key)
 
-    # 최종 가나 잔존 방지(Gemini가 실패하거나 원문을 남겼을 때 마지막 방어)
+    clean_articles = []
+    region_disaster_counts = {"tokyo": 0, "hokkaido": 0}
     for art in new_articles:
-        for k in ("title", "summary", "point"):
-            if has_japanese_kana(art.get(k, "")):
-                art[k] = translate_ja_to_ko(art[k])
-        art["title"] = clean_title_text(art["title"])
+        blob = f"{art.get('title', '')} {art.get('summary', '')}"
+        if is_blocked(blob):
+            continue
+        if has_kana(art.get("title", "")) or has_kana(art.get("summary", "")):
+            continue
+        reg = art.get("region", "tokyo")
+        if is_disaster_item(art.get("title", ""), art.get("summary", "")):
+            if region_disaster_counts.get(reg, 0) >= MAX_DISASTER_PER_REGION:
+                continue
+            region_disaster_counts[reg] = region_disaster_counts.get(reg, 0) + 1
+        clean_articles.append(art)
 
-    # 차단 기사(도쿄전력 해킹 등)가 섞여 들어왔으면 제거
-    new_articles = [
-        a for a in new_articles
-        if not any(b.lower() in f"{a.get('title','')} {a.get('summary','')}".lower() for b in BLOCK_TERMS)
-    ]
+    if not clean_articles:
+        print("[WARN] 번역/필터 통과 기사가 없어 기존 데이터를 유지합니다.")
+        return
 
-    # 기존 issues 날짜 키는 유지하고 오늘 날짜만 갱신
     issues[today_str] = {
         "issueLabel": format_issue_label(kst_today),
-        "articles": new_articles,
+        "articles": clean_articles,
     }
     sorted_dates = sorted(issues.keys(), reverse=True)[:MAX_ARCHIVE_DAYS]
     data["defaultDate"] = sorted_dates[0]
     data["issues"] = {d: issues[d] for d in sorted_dates}
 
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] {today_str} 업데이트 완료 (총 {len(new_articles)}건)")
+    print(f"[OK] {today_str} 업데이트 완료 (총 {len(clean_articles)}건)")
 
 
 if __name__ == "__main__":
