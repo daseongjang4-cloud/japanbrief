@@ -16,7 +16,7 @@
       --ink-muted: #737373;
       --line: #dcd9d0;
       --line-dark: #1f1f1f;
-      --accent: #9e1b1b; /* 조선일보풍 딥 크림슨 포인트 */
+      --accent: #9e1b1b;
       --accent-soft: #f9efef;
       --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.035);
       --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.08);
@@ -37,7 +37,6 @@
       padding: 20px 24px 60px;
     }
 
-    /* 상단 유틸 & 마스트헤드 */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -78,13 +77,12 @@
       color: var(--ink-sub);
     }
 
-    /* 컨트롤 바 (날짜/검색/뷰/필터) */
     .controls {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: var(--paper);
       border: 1px solid var(--line);
       box-shadow: var(--shadow-soft);
@@ -95,7 +93,13 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+    }
+    .divider {
+      width: 1px;
+      height: 20px;
+      background: var(--line);
+      margin: 0 4px;
     }
     select, input[type="search"], .btn {
       font-family: inherit;
@@ -108,7 +112,7 @@
       outline: none;
       transition: all 0.15s ease;
     }
-    input[type="search"] { width: 220px; }
+    input[type="search"] { width: 210px; }
     select:focus, input[type="search"]:focus { border-color: var(--line-dark); }
     .btn { cursor: pointer; font-weight: 500; }
     .btn:hover { border-color: var(--line-dark); background: #fafafa; }
@@ -118,7 +122,6 @@
       border-color: var(--line-dark);
     }
 
-    /* 카테고리 탭 바 */
     .cat-bar {
       display: flex;
       flex-wrap: wrap;
@@ -144,7 +147,6 @@
       border-color: var(--accent);
     }
 
-    /* 1면 톱기사 + 우측 사이드 헤드라인 (입체적 비대칭 레이아웃) */
     .front-page {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -238,7 +240,6 @@
       color: var(--ink);
     }
 
-    /* 우측 주요 헤드라인 리스트 */
     .side-stack {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -293,7 +294,6 @@
       background: #eae8e1;
     }
 
-    /* 하단 전체 그리드 (정제된 신문 섹션) */
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -377,6 +377,7 @@
     @media (max-width: 600px) {
       .container { padding: 14px 14px 40px; }
       .grid { grid-template-columns: 1fr; }
+      .divider { display: none; }
       input[type="search"] { width: 100%; }
     }
   </style>
@@ -396,6 +397,9 @@
 
     <div class="controls">
       <div class="control-group">
+        <button class="btn active" data-view="broadsheet">펼쳐보기</button>
+        <button class="btn" data-view="album">앨범형</button>
+        <span class="divider"></span>
         <select id="dateSelect"></select>
         <button class="btn active" data-region="all">전체 권역</button>
         <button class="btn" data-region="tokyo">동경·관동</button>
@@ -421,7 +425,7 @@
 
   <script>
     let allData = null;
-    let state = { date: "", region: "all", category: "all", query: "" };
+    let state = { date: "", region: "all", category: "all", query: "", view: "broadsheet" };
 
     const regionName = (r) => r === "tokyo" ? "동경·관동" : "북해도";
 
@@ -443,6 +447,15 @@
       const sel = document.getElementById("dateSelect");
       sel.innerHTML = dates.map(d => `<option value="${d}" ${d === state.date ? "selected" : ""}>${d}</option>`).join("");
       sel.addEventListener("change", (e) => { state.date = e.target.value; render(); });
+
+      document.querySelectorAll("[data-view]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-view]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.view = btn.dataset.view;
+          render();
+        });
+      });
 
       document.querySelectorAll("[data-region]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -492,6 +505,26 @@
       });
     }
 
+    function cardHtml(item) {
+      return `
+        <a class="card" href="${item.url}" target="_blank" rel="noopener">
+          <img class="card-thumb" src="${item.thumbnail}" alt="" />
+          <div class="card-body">
+            <div class="badge-row">
+              <span class="badge-region">${regionName(item.region)}</span>
+              <span class="badge-cat">${item.category}</span>
+            </div>
+            <div class="card-title">${item.title}</div>
+            <div class="card-summary">${item.summary}</div>
+            <div class="card-footer">
+              <span>${item.source}</span>
+              <span class="read-more">원문 ↗</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
     function render() {
       const issue = (allData.issues || {})[state.date];
       const articles = getFilteredArticles();
@@ -505,6 +538,19 @@
         return;
       }
 
+      // 앨범형 보기
+      if (state.view === "album") {
+        area.innerHTML = `
+          <div class="section-head">
+            <h2>앨범형 보기</h2>
+            <span>총 ${articles.length}건</span>
+          </div>
+          <section class="grid">${articles.map(cardHtml).join("")}</section>
+        `;
+        return;
+      }
+
+      // 펼쳐보기 (신문 1면 + 하단 상세 리포트)
       const lead = articles.find(a => a.lead) || articles[0];
       const side = articles.filter(a => a.id !== lead.id).slice(0, 3);
       const rest = articles.filter(a => a.id !== lead.id && !side.some(s => s.id === a.id));
@@ -553,25 +599,7 @@
             <h2>권역별 상세 리포트</h2>
             <span>총 ${rest.length}건</span>
           </div>
-          <section class="grid">
-            ${rest.map(item => `
-              <a class="card" href="${item.url}" target="_blank" rel="noopener">
-                <img class="card-thumb" src="${item.thumbnail}" alt="" />
-                <div class="card-body">
-                  <div class="badge-row">
-                    <span class="badge-region">${regionName(item.region)}</span>
-                    <span class="badge-cat">${item.category}</span>
-                  </div>
-                  <div class="card-title">${item.title}</div>
-                  <div class="card-summary">${item.summary}</div>
-                  <div class="card-footer">
-                    <span>${item.source}</span>
-                    <span class="read-more">원문 ↗</span>
-                  </div>
-                </div>
-              </a>
-            `).join("")}
-          </section>
+          <section class="grid">${rest.map(cardHtml).join("")}</section>
         `;
       }
 
