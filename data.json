@@ -70,6 +70,19 @@
           "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
         },
         {
+          "id": "hokkaido-20261222-02",
+          "region": "hokkaido",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "눈을 맞으러 삿포로에 갔습니다",
+          "summary": "눈을 맞으러 삿포로에 갔습니다 보그 코리아 (Vogue Korea)",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "보그 코리아 (Vogue Korea)",
+          "date": "2026-12-18",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOam91TFFNV2VydGswMDkwTnJ2dGFjOTlSZnphU2hScE41TUZYVHpNb3JuWjRSRjhOb21lTWZNUDF3aFF2b3VqSWZpem1UYUFIcVNGdGhneU8wZnVabXdUUXg5YV8wd2NzYWNjQzA1cWd1VFJVSUZwTmtLcGZhRmU0WTI3NG11UGg0QzNqdjBiYTQ4NlJOeHY2QkY2eThJVGpMcEttc1g5eW5rTDFUeEJiRmtWMW5NV3ZlY1FqbmNsdldrT0h0dTNndWVRWHlQVnBXN3I5MFFSM1BjazFXdmdSRlVYYlJHUzM0Nm03Qg?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+        },
+        {
           "id": "hokkaido-20261222-03",
           "region": "hokkaido",
           "category": "재난·안전",
@@ -87,26 +100,13 @@
           "region": "hokkaido",
           "category": "관광·수요",
           "lead": false,
-          "title": "제주도의회, 연말 일본 삿포로 3박4일 출장 ‘논란’",
-          "summary": "제주도의회, 연말 일본 삿포로 3박4일 출장 ‘논란’ 제주투데이",
+          "title": "이번 주말 삿포로 나들이는 여기! 추천 주말 이벤트 BEST 3【2026년 12월 26일~27일】",
+          "summary": "이번 주말 삿포로 나들이는 여기! 추천 주말 이벤트 BEST 3【2026년 12월 26일~27일】 domingo.ne.jp",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "제주투데이",
-          "date": "2026-12-18",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1WTG9sM0RVNEgteWZaNHdvakNfbl9TbkVBVDZyS1hfUzMzOGVFbk8yTlRUTlFxZmtKenIxZnJlYTdISUhBUWlFLUw0TVp3d0FtRzh5NXM3T2wxYndYNWg0VEd1VmN4RjlYV2haVTBn?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-04",
-          "region": "hokkaido",
-          "category": "관광·수요",
-          "lead": false,
-          "title": "베트남 하노이-호치민, ‘세계서 가장 붐비는 하늘길’ 국내선 4위…英OAG",
-          "summary": "베트남 하노이-호치민, ‘세계서 가장 붐비는 하늘길’ 국내선 4위…英OAG 인사이드비나",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "인사이드비나",
-          "date": "2026-12-18",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9xcU80R2psLWRBcU0yOVZRazZmaHpXLW4xNFlTdFBjNGNiNmVCdDFjOFdUVmwzREdnblBTSlhmYmNkc01GOVo2ZzBqOHc2QUxSeXJQR2Q3SWtHS3ltVU5kTnpKaHd4azVEME9kbw?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
+          "source": "domingo.ne.jp",
+          "date": "2026-12-19",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0wYXZPYkZMVUw3MjhDVERGVFJOSVJORlVYenc4d05fVlh4cUZkd2ZfdE9LcFViU0FOZVVvNUYwOEZ4ckpXaTBwVG9CS1pmZkE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
         }
       ]
     }
