@@ -50,7 +50,6 @@
     }
     .topbar strong { color: var(--ink); font-weight: 600; }
 
-    /* 도쿄·삿포로 날씨 스트립 + 빨간 업데이트 버튼 */
     .weather-strip {
       display: flex;
       flex-wrap: wrap;
@@ -80,10 +79,7 @@
       gap: 10px;
       margin-left: auto;
     }
-    .weather-stamp {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
+    .weather-stamp { font-size: 12px; color: var(--ink-muted); }
     .btn-weather {
       font-family: inherit;
       font-size: 12px;
@@ -97,16 +93,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: background 0.15s ease;
     }
-    .btn-weather:hover:not(:disabled) {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-    .btn-weather:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
+    .btn-weather:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-weather:disabled { opacity: 0.7; cursor: not-allowed; }
     .spin { display: inline-block; animation: rot 0.8s linear infinite; }
     @keyframes rot { to { transform: rotate(360deg); } }
 
@@ -132,11 +122,7 @@
       color: var(--ink);
       line-height: 1.15;
     }
-    .masthead .meta {
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--ink-sub);
-    }
+    .masthead .meta { margin-top: 8px; font-size: 13px; color: var(--ink-sub); }
 
     .controls {
       display: flex;
@@ -150,18 +136,8 @@
       padding: 10px 14px;
       margin-bottom: 18px;
     }
-    .control-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .divider {
-      width: 1px;
-      height: 20px;
-      background: var(--line);
-      margin: 0 4px;
-    }
+    .control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .divider { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
     select, input[type="search"], .btn {
       font-family: inherit;
       font-size: 13px;
@@ -177,11 +153,7 @@
     select:focus, input[type="search"]:focus { border-color: var(--line-dark); }
     .btn { cursor: pointer; font-weight: 500; }
     .btn:hover { border-color: var(--line-dark); background: #fafafa; }
-    .btn.active {
-      background: var(--line-dark);
-      color: #fff;
-      border-color: var(--line-dark);
-    }
+    .btn.active { background: var(--line-dark); color: #fff; border-color: var(--line-dark); }
 
     .cat-bar {
       display: flex;
@@ -202,11 +174,7 @@
       transition: all 0.15s ease;
     }
     .cat-btn:hover { color: var(--ink); border-color: var(--line); background: #fff; }
-    .cat-btn.active {
-      color: #fff;
-      background: var(--accent);
-      border-color: var(--accent);
-    }
+    .cat-btn.active { color: #fff; background: var(--accent); border-color: var(--accent); }
 
     .front-page {
       display: grid;
@@ -229,10 +197,7 @@
       text-decoration: none;
       color: inherit;
     }
-    .lead-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
-    }
+    .lead-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
     .lead-thumb {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -241,29 +206,10 @@
       background: #eae8e1;
     }
     .lead-body { padding: 20px 22px 22px; }
-    .badge-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      margin-bottom: 8px;
-    }
-    .badge-region {
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: -0.01em;
-    }
-    .badge-cat {
-      color: var(--ink-sub);
-      border-left: 1px solid var(--line);
-      padding-left: 8px;
-      font-weight: 500;
-    }
-    .badge-date {
-      color: var(--ink-muted);
-      margin-left: auto;
-      font-size: 12px;
-    }
+    .badge-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 8px; }
+    .badge-region { font-weight: 700; color: var(--accent); letter-spacing: -0.01em; }
+    .badge-cat { color: var(--ink-sub); border-left: 1px solid var(--line); padding-left: 8px; font-weight: 500; }
+    .badge-date { color: var(--ink-muted); margin-left: auto; font-size: 12px; }
     .lead-title {
       font-family: "Noto Serif KR", Georgia, serif;
       font-size: clamp(22px, 2.4vw, 29px);
@@ -273,12 +219,7 @@
       margin-bottom: 12px;
       color: var(--ink);
     }
-    .lead-summary {
-      font-size: 15px;
-      color: var(--ink-sub);
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
+    .lead-summary { font-size: 15px; color: var(--ink-sub); line-height: 1.6; margin-bottom: 14px; }
     .lead-point {
       background: var(--accent-soft);
       border-left: 3px solid var(--accent);
@@ -296,10 +237,7 @@
       border-top: 1px solid #efede7;
       padding-top: 10px;
     }
-    .card-footer .read-more {
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .card-footer .read-more { font-weight: 700; color: var(--ink); }
 
     .side-stack {
       background: var(--paper);
@@ -325,7 +263,6 @@
       border-bottom: 1px solid var(--line);
       text-decoration: none;
       color: inherit;
-      transition: background 0.15s ease;
     }
     .side-item:last-child { border-bottom: none; padding-bottom: 4px; }
     .side-item:hover .side-title { color: var(--accent); }
@@ -371,11 +308,7 @@
     }
     .section-head span { font-size: 12px; color: var(--ink-muted); }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .card {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -386,10 +319,7 @@
       color: inherit;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
-    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
     .card-thumb {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -397,12 +327,7 @@
       border-bottom: 1px solid var(--line);
       background: #eae8e1;
     }
-    .card-body {
-      padding: 14px 15px 15px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
+    .card-body { padding: 14px 15px 15px; display: flex; flex-direction: column; flex: 1; }
     .card-title {
       font-family: "Noto Serif KR", Georgia, serif;
       font-size: 16px;
@@ -503,7 +428,13 @@
     let allData = null;
     let state = { date: "", region: "all", category: "all", query: "", view: "broadsheet" };
 
+    const FALLBACK_IMG = {
+      tokyo: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80",
+      hokkaido: "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80",
+    };
+
     const regionName = (r) => r === "tokyo" ? "동경·관동" : "북해도";
+    const imgErrAttr = (r) => `onerror="this.onerror=null; this.src='${FALLBACK_IMG[r] || FALLBACK_IMG.tokyo}';"`;
 
     function wmoToKr(code) {
       if (code === 0) return "맑음";
@@ -639,7 +570,7 @@
     function cardHtml(item) {
       return `
         <a class="card" href="${item.url}" target="_blank" rel="noopener">
-          <img class="card-thumb" src="${item.thumbnail}" alt="" />
+          <img class="card-thumb" src="${item.thumbnail}" alt="" ${imgErrAttr(item.region)} />
           <div class="card-body">
             <div class="badge-row">
               <span class="badge-region">${regionName(item.region)}</span>
@@ -687,7 +618,7 @@
       let html = `
         <section class="front-page">
           <a class="lead-card" href="${lead.url}" target="_blank" rel="noopener">
-            <img class="lead-thumb" src="${lead.thumbnail}" alt="" />
+            <img class="lead-thumb" src="${lead.thumbnail}" alt="" ${imgErrAttr(lead.region)} />
             <div class="lead-body">
               <div class="badge-row">
                 <span class="badge-region">${regionName(lead.region)}</span>
@@ -715,7 +646,7 @@
                   <div class="side-title">${item.title}</div>
                   <div class="side-summary">${item.summary}</div>
                 </div>
-                <img class="side-thumb" src="${item.thumbnail}" alt="" />
+                <img class="side-thumb" src="${item.thumbnail}" alt="" ${imgErrAttr(item.region)} />
               </a>
             `).join("")}
           </aside>
