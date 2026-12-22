@@ -22,16 +22,20 @@ THUMB_POOLS = {
         "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80",
     ],
     "hokkaido": [
         "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80",
     ],
     "quake": [
-        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80",
     ],
 }
 
@@ -190,6 +194,37 @@ def classify_category(text: str) -> str:
     return "관광·수요"
 
 
+def fetch_og_image(article_url: str) -> str:
+    try:
+        req = urllib.request.Request(article_url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            final_url = resp.geturl()
+            html_text = resp.read(200_000).decode("utf-8", errors="ignore")
+        m = re.search(
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            html_text,
+            re.I,
+        ) or re.search(
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+            html_text,
+            re.I,
+        )
+        if not m:
+            return ""
+        img_url = html.unescape(m.group(1).strip())
+        if img_url.startswith("//"):
+            img_url = "https:" + img_url
+        elif img_url.startswith("/"):
+            img_url = urllib.parse.urljoin(final_url, img_url)
+        if not img_url.startswith("http"):
+            return ""
+        if any(x in img_url.lower() for x in ["google", "favicon", "logo", "default", "noimage", "1x1"]):
+            return ""
+        return img_url
+    except Exception:
+        return ""
+
+
 def pick_thumbnail(region: str, seed: str, used: set[str], cat: str) -> str:
     pool = (THUMB_POOLS["quake"] if cat == "재난·안전" else THUMB_POOLS[region]) + THUMB_POOLS[region]
     idx = int(hashlib.md5(seed.encode("utf-8")).hexdigest(), 16) % len(pool)
@@ -199,6 +234,14 @@ def pick_thumbnail(region: str, seed: str, used: set[str], cat: str) -> str:
             used.add(cand)
             return cand
     return pool[idx]
+
+
+def resolve_thumbnail(article_url: str, region: str, seed: str, used: set[str], cat: str) -> str:
+    real_img = fetch_og_image(article_url)
+    if real_img and real_img not in used:
+        used.add(real_img)
+        return real_img
+    return pick_thumbnail(region, seed, used, cat)
 
 
 def translate_ja_fallback(text: str) -> str:
@@ -357,6 +400,7 @@ def main() -> None:
         for idx, item in enumerate(picked, start=1):
             cat = classify_category(f"{item['title']} {item['desc']}")
             summary = item["desc"] if len(item["desc"]) >= 25 else f"{item['title']} ({item['source']})"
+            thumb = resolve_thumbnail(item["url"], region, f"{today_str}-{region}-{item['title']}", used_thumbs, cat)
             new_articles.append({
                 "id": f"{region}-{today_str.replace('-', '')}-{idx:02d}",
                 "region": region,
@@ -368,7 +412,7 @@ def main() -> None:
                 "source": item["source"],
                 "date": item["date"],
                 "url": item["url"],
-                "thumbnail": pick_thumbnail(region, f"{today_str}-{region}-{item['title']}", used_thumbs, cat),
+                "thumbnail": thumb,
             })
 
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -433,6 +477,7 @@ def main() -> None:
                 used_clusters_final.add(cluster)
             if is_dis:
                 region_disaster_counts[region] = region_disaster_counts.get(region, 0) + 1
+            thumb = resolve_thumbnail(item["url"], region, f"{today_str}-{region}-{title_ko}", used_thumbs, cat)
             cur.append({
                 "id": f"{region}-{today_str.replace('-', '')}-{len(cur)+1:02d}",
                 "region": region,
@@ -444,7 +489,7 @@ def main() -> None:
                 "source": item["source"],
                 "date": item["date"],
                 "url": item["url"],
-                "thumbnail": pick_thumbnail(region, f"{today_str}-{region}-{title_ko}", used_thumbs, cat),
+                "thumbnail": thumb,
             })
 
     final_articles = by_region["tokyo"][:4] + by_region["hokkaido"][:4]
