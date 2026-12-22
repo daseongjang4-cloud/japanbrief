@@ -5,19 +5,6 @@
       "issueLabel": "2026년 12월 22일 화요일",
       "articles": [
         {
-          "id": "tokyo-20261222-01",
-          "region": "tokyo",
-          "category": "관광·수요",
-          "lead": true,
-          "title": "관동에서 또 눈인가…크리스마스 25일(금) 밤은 넓게 비, 26일(토)는 내륙 중심에 눈의 예상",
-          "summary": "관동에서 또 눈인가…크리스마스 25일(금) 밤은 넓게 비, 26일(토)는 내륙 중심에 눈의 예상",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "[일본 현지] Yahoo!ニュース",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBEaTNXR0lYaUYzeHB3R3FNLUdrOVhLcVUzZWVKdWN4UVdaaFFCS3V6ZC0zanltZkg0MERfQk1jOWVPUTRsYUlNaDR1WkRWcXR6bkJ2Q3pDcWxuSVdDSkJSX0JlZjRHenA5ekg1d1ZiS2J6Y3praWsyZUZMMzctRGM?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80"
-        },
-        {
           "id": "tokyo-20261222-02",
           "region": "tokyo",
           "category": "날씨·교통",
@@ -28,7 +15,7 @@
           "source": "서울경제TV",
           "date": "2026-12-19",
           "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9UQVBCazdaSlNUSGZHanJ1UGt1cWFLc1Bic0NTbGNoenhVMWRzcldaZ0dZa1BrSWZIa1I2WEJoWkZ0ZjN4TGJXaG9xNjFWd25KQWVXTnFtSUNfQ2hhSW9qbFgwYXA?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
+          "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "tokyo-20261222-03",
@@ -41,20 +28,33 @@
           "source": "캠페인 인사이트",
           "date": "2026-12-20",
           "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5MMDBkaG1XYjdabVo0WjhHSEVKeU5oNUxhYWthTklpZGtjMHFISjRPTV9lankza3hOVDFsaWFlN1RrbWlKZUFaOEFyOEc1blN5WVdSRjRrbnJPc2pWQnVJbDlyZDVacF9OUGF0TEFVblFQXzZi?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
+          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "tokyo-20261222-04",
           "region": "tokyo",
           "category": "재난·안전",
           "lead": false,
-          "title": "\"큰 게 온다, 즉시 대피할 준비\" 정부 경고…홋카이도서 도쿄까지 초긴장",
-          "summary": "\"큰 게 온다, 즉시 대피할 준비\" 정부 경고…홋카이도서 도쿄까지 초긴장 아시아경제",
+          "title": "오세훈 “스크린도어 과감한 투자 효과”…도쿄 사고에 서울 정책 재조명",
+          "summary": "오세훈 “스크린도어 과감한 투자 효과”…도쿄 사고에 서울 정책 재조명 이투데이",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "아시아경제",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zS2xsMnZHM1ZNVG0ydEFIaHJ1WGFVaUYxcTNqbkgzTTJzRklvVnZYQWFuclFZMG5FUkEyblZ4aUEwd2I1UDM0c2YxOGVYTmpBMUh0dXZreUNrc0cwb0hyTQ?oc=5",
+          "source": "이투데이",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9XZXgweENYNHA2YVgza3lEM2FCVXJDNFBWVWNqcjhDTWpWNG9BOWhGUmhhQ2dHeHZ0NU9XX1NsRnFJbDJBYVNmOEV4MnRqZEZIV2xMNQ?oc=5",
           "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261222-04",
+          "region": "tokyo",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "日 여행 숙소, 사진·후기만 보고 골랐다간 큰일…‘이 번호’ 꼭 확인하세요 [핫이슈]",
+          "summary": "日 여행 숙소, 사진·후기만 보고 골랐다간 큰일…‘이 번호’ 꼭 확인하세요 [핫이슈] 서울신문",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "서울신문",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8yWl9NMmVwWkg2eXVJMEFyZTFTNDJBZXBmNzlPTUxzR0p0YzRqYUdaeC16T29nR01CM1Y2Qmk0Y1psMHlkam5NNWx3Rnpxbzh3Zmptb2ozUWlTQQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "hokkaido-20261222-02",
@@ -72,31 +72,18 @@
         {
           "id": "hokkaido-20261222-03",
           "region": "hokkaido",
-          "category": "날씨·교통",
-          "lead": false,
-          "title": "한국인 1~3일 해외 항공권 검색 49% 늘어…삿포로는 91% 증가",
-          "summary": "한국인 1~3일 해외 항공권 검색 49% 늘어…삿포로는 91% 증가 뉴스탭",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "뉴스탭",
-          "date": "2026-12-20",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1pUk9IaUJpVXVXTkNKYUcxQkowRkc3eTlUR2dSR2pVTFVCb1hONW9QNkcxNThzRmxTVzNsQ3dfSGhYZTZrTlFIZ1FlN0h5dnhYYlRxZ3JlTTNhRjNSVFB1bGVyRFp3NTV6M08wcA?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-04",
-          "region": "hokkaido",
           "category": "재난·안전",
           "lead": false,
-          "title": "홋카이도 관광버스 화재…한국인 40여 명 긴급 대피",
-          "summary": "홋카이도 관광버스 화재…한국인 40여 명 긴급 대피 SBS 뉴스",
+          "title": "日홋카이도 관광버스 화재, 40여명 대피…한국인 확인 안돼",
+          "summary": "日홋카이도 관광버스 화재, 40여명 대피…한국인 확인 안돼 동아일보",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "SBS 뉴스",
+          "source": "동아일보",
           "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1YZHZPTkxjbFJOajIyeXFvOVhnMzg3VlI4aTV4VlhqWEZYejl5MDRvRzkxdnZreVFSejhlbThlLVhDTThPRVZXbjFBOXNXcWdzOVVvbmJYcVZDVXdsUlA3WVlydWdEU3hZc2fSAWZBVV95cUxPanJhQVdLV1dveTY4TUlodV9jZkZONGpIcHV6U1lnUHRNdVZ6V3YxaVdTQ2p3dmd5MVB0WG95bFBCc0RsVzRlem5yVmd4OTJJYTQ2eGY3aU9JVkoyWGlSQ2czVjBCaVE?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1HQmFzVktubXdyMHIwdFBkOFdURFhIUWpFMVQwTHRKbzdlQ3J5aVRZODc4VDFKZ0pORlc2VFpsMEhBTUE5bWVTV3Rnd3ZIZ290ZjY5RzVZSUprSlpSSzQxTTh2QkVGWFpodWtUU3ZmUHZnOW_SAWZBVV95cUxQWXBXQUg2QlFDWlF4cTNJTFVWNFRaV3BMcF9Jdmx4VEdodkZZNTNxQWttODdaYVJ1aThoZFloSV9QLWxkOEdOTHM5UWJTX0lyX2pObXV1SE52RmRoR0ZoNjdFcUlfN1E?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
         },
         {
-          "id": "hokkaido-20261222-04",
+          "id": "hokkaido-20261222-03",
           "region": "hokkaido",
           "category": "재난·안전",
           "lead": false,
@@ -106,7 +93,20 @@
           "source": "이데일리",
           "date": "2026-12-21",
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOOTFTeGUwb2ZJeHp3NWdGWXphNWtWYkN4RW5Mb19vUGRkSWMwaWV2STlFeHpDLXY3TEUwV2pacEhNUVdRdG9qRTM1ZzFIWmxSUldpd3FvUGg2dVBta2hXdmlNVU1KT1M5RWZDeEhJaW9SaEowU2pmLUtlNEItcHVSSQ?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
+          "thumbnail": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-04",
+          "region": "hokkaido",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "가방 속 '시한폭탄'...하늘 집어삼킨 검은 연기 [자막뉴스]",
+          "summary": "가방 속 '시한폭탄'...하늘 집어삼킨 검은 연기 [자막뉴스] YTN",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "YTN",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE40QmxoaDJRNjdCWTFkY1Zrb203ck5jeThmazlCRzdjNkJJNUJVcFYwYXpmMUg1SWx3eTNjdEJIVTVPdFhySExBbmU2azhFYVBuWTM2U0Rzb00wY2tWbTZBSUxoTFBwTTNLckhaY3Q0UlJVZGJWUkE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
         }
       ]
     }
