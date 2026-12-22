@@ -17,6 +17,7 @@
       --line: #dcd9d0;
       --line-dark: #1f1f1f;
       --accent: #9e1b1b;
+      --accent-hover: #7e1414;
       --accent-soft: #f9efef;
       --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.035);
       --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.08);
@@ -45,9 +46,69 @@
       color: var(--ink-muted);
       border-bottom: 1px solid var(--line);
       padding-bottom: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
     .topbar strong { color: var(--ink); font-weight: 600; }
+
+    /* 도쿄·삿포로 날씨 스트립 + 빨간 업데이트 버튼 */
+    .weather-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      box-shadow: var(--shadow-soft);
+      padding: 9px 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .weather-cities {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      color: var(--ink-sub);
+    }
+    .weather-city strong { color: var(--ink); font-weight: 700; }
+    .weather-sep { color: var(--line); }
+    .weather-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .weather-stamp {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .btn-weather {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      height: 30px;
+      padding: 0 12px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-weather:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-weather:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    .spin { display: inline-block; animation: rot 0.8s linear infinite; }
+    @keyframes rot { to { transform: rotate(360deg); } }
 
     .masthead {
       text-align: center;
@@ -378,6 +439,7 @@
       .container { padding: 14px 14px 40px; }
       .grid { grid-template-columns: 1fr; }
       .divider { display: none; }
+      .weather-actions { width: 100%; justify-content: space-between; margin-left: 0; }
       input[type="search"] { width: 100%; }
     }
   </style>
@@ -385,8 +447,22 @@
 <body>
   <div class="container">
     <div class="topbar">
-      <div id="clockInfo"><strong>KST</strong> 불러오는 중...</div>
+      <div id="clockInfo"><strong>JST</strong> 불러오는 중...</div>
       <div>매일 08:00 자동 업데이트 · 동경·북해도 브리핑</div>
+    </div>
+
+    <div class="weather-strip" aria-label="도쿄 및 삿포로 실시간 날씨">
+      <div class="weather-cities">
+        <span class="weather-city"><strong>도쿄</strong> <span id="weatherTokyo">불러오는 중...</span></span>
+        <span class="weather-sep">|</span>
+        <span class="weather-city"><strong>삿포로</strong> <span id="weatherSapporo">불러오는 중...</span></span>
+      </div>
+      <div class="weather-actions">
+        <span class="weather-stamp" id="weatherStamp">JST --:--</span>
+        <button class="btn-weather" id="btnWeatherUpdate" type="button">
+          <span id="weatherIcon">↻</span> 날씨 업데이트
+        </button>
+      </div>
     </div>
 
     <header class="masthead">
@@ -429,14 +505,69 @@
 
     const regionName = (r) => r === "tokyo" ? "동경·관동" : "북해도";
 
+    function wmoToKr(code) {
+      if (code === 0) return "맑음";
+      if (code <= 2) return "구름 조금";
+      if (code === 3) return "흐림";
+      if (code === 45 || code === 48) return "안개";
+      if (code >= 51 && code <= 67) return "비";
+      if (code >= 71 && code <= 77) return "눈";
+      if (code >= 80 && code <= 82) return "소나기";
+      if (code >= 85 && code <= 86) return "눈보라";
+      if (code >= 95) return "뇌우";
+      return "변화 있음";
+    }
+
+    function formatJstTime(date = new Date()) {
+      return new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Tokyo",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(date);
+    }
+
     function updateClock() {
-      const now = new Date();
-      const opts = { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hour12: false };
-      const jst = new Intl.DateTimeFormat("ko-KR", opts).format(now);
-      document.getElementById("clockInfo").innerHTML = `<strong>JST ${jst}</strong> · 도쿄 / 삿포로 기준`;
+      document.getElementById("clockInfo").innerHTML = `<strong>JST ${formatJstTime()}</strong> · 도쿄 / 삿포로 기준`;
     }
     updateClock();
     setInterval(updateClock, 30000);
+
+    async function fetchCityWeather(lat, lon) {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=1`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error("weather");
+      const json = await res.json();
+      const cur = Math.round(json.current?.temperature_2m);
+      const max = Math.round(json.daily?.temperature_2m_max?.[0]);
+      const min = Math.round(json.daily?.temperature_2m_min?.[0]);
+      const desc = wmoToKr(json.current?.weather_code);
+      return `${desc} · 현재 ${cur}° (최고 ${max}° / 최저 ${min}°)`;
+    }
+
+    async function updateWeather() {
+      const btn = document.getElementById("btnWeatherUpdate");
+      const icon = document.getElementById("weatherIcon");
+      btn.disabled = true;
+      icon.classList.add("spin");
+      try {
+        const [tokyo, sapporo] = await Promise.all([
+          fetchCityWeather(35.6762, 139.6503),
+          fetchCityWeather(43.0618, 141.3545),
+        ]);
+        document.getElementById("weatherTokyo").textContent = tokyo;
+        document.getElementById("weatherSapporo").textContent = sapporo;
+        document.getElementById("weatherStamp").textContent = `JST ${formatJstTime()}`;
+      } catch (e) {
+        document.getElementById("weatherStamp").textContent = "갱신 실패 · 재시도 가능";
+      } finally {
+        btn.disabled = false;
+        icon.classList.remove("spin");
+      }
+    }
+
+    document.getElementById("btnWeatherUpdate").addEventListener("click", updateWeather);
+    updateWeather();
 
     async function init() {
       const res = await fetch("./data.json?t=" + Date.now());
@@ -538,7 +669,6 @@
         return;
       }
 
-      // 앨범형 보기
       if (state.view === "album") {
         area.innerHTML = `
           <div class="section-head">
@@ -550,7 +680,6 @@
         return;
       }
 
-      // 펼쳐보기 (신문 1면 + 하단 상세 리포트)
       const lead = articles.find(a => a.lead) || articles[0];
       const side = articles.filter(a => a.id !== lead.id).slice(0, 3);
       const rest = articles.filter(a => a.id !== lead.id && !side.some(s => s.id === a.id));
