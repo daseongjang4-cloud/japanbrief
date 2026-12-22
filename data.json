@@ -5,19 +5,6 @@
       "issueLabel": "2026년 12월 22일 화요일",
       "articles": [
         {
-          "id": "tokyo-20261222-01",
-          "region": "tokyo",
-          "category": "상품·채널",
-          "lead": true,
-          "title": "企業や職種の垣根を越えて対話、成田空港で働く約40名が自身の想いと姿をアートで表現",
-          "summary": "企業や職種の垣根を越えて対話、成田空港で働く約40名が自身の想いと姿をアートで表現 AIRLINE web",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "[일본 현지] AIRLINE web",
-          "date": "2026-12-22",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1kNHJiQ2tRbExBU0poYmtkY2hmMXdGZmRVRE12aElxNDRNTlZwRW8zejExVU43M1E3MEZtdXJyVVNzLUtYQXVFcjFJSGlmdw?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80"
-        },
-        {
           "id": "tokyo-20261222-02",
           "region": "tokyo",
           "category": "날씨·교통",
@@ -57,19 +44,6 @@
           "thumbnail": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80"
         },
         {
-          "id": "hokkaido-20261222-01",
-          "region": "hokkaido",
-          "category": "상품·채널",
-          "lead": false,
-          "title": "令和8年12月18日の地震及び北海道・三陸沖後発地震注意情報における市長メッセージ",
-          "summary": "令和8年12月18日の地震及び北海道・三陸沖後発地震注意情報における市長メッセージ 八戸市",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "[일본 현지] 八戸市",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSThhNFdmVjB2eGVfUl8xYmdsUmEzbDlYTjlHdWJ2VVlqcU5LbnNGSWNnMW5Ya1NKaWsyRERPcG5ycEpWbkpiSGhIVVFkdGRiTFRhXzI0QUFxSDBhbEZtMFloZGx6aEh0bTZDUFpvcGF4and1b1VqX1pMT0s2bHdiSUN1OW5Oc25KOFRvS2lmR0c?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
-        },
-        {
           "id": "hokkaido-20261222-02",
           "region": "hokkaido",
           "category": "재난·안전",
@@ -81,19 +55,6 @@
           "date": "2026-12-22",
           "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE81YVdCVWY2MHMwZWZ1X2ItU3FuN252c21qWV81Z0hrd2dZd0RKaUVBWVJfVXpvM0RqTmpUQUZ1UWVnNVZNTG01LTIwRGdvM1hHQmtmb2NDQlBnanRtc1VLZUhVR3IydWc4NXNqRWhR?oc=5",
           "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-03",
-          "region": "hokkaido",
-          "category": "상품·채널",
-          "lead": false,
-          "title": "제주특별자치도의회, 홋카이도의회 우호협력 교류 방문 일정 조정",
-          "summary": "제주특별자치도의회, 홋카이도의회 우호협력 교류 방문 일정 조정 채널제주",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "채널제주",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA3czY2R0VrTGswZ1lFaHd4Rk1Ga0duZXRoZEtHRFZYUUhWRHJkQzN4NEZEbTZOY0tyUms2dXE2UzN6cEF6dXAwbkFKbm05OTlBem5EZWlFTldndTM1Yjh1aXBILUxzMzVrYnlCYm9INA?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
         }
       ]
     },
