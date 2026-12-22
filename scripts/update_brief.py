@@ -50,26 +50,54 @@ THUMB_POOLS = {
     ],
 }
 
+
 def build_queries(window: str) -> dict:
     return {
         "tokyo": {
-            "ko_main": f"(도쿄 OR 간토 OR 나리타 OR 하네다) (항공 OR 노선 OR 적설 OR 결항 OR 회항 OR 운휴 OR 입국 OR 치안 OR 정책) -호텔추천 -숙소추천 -브런치 -인터뷰 -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -팬미팅 -성료 -기고 -여행기 -에세이 -베트남 -하노이 -호치민 when:{window}",
-            "ko_disaster": f"(도쿄 OR 간토 OR 난카이) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) -해킹 -유출 -기고 -여행기 -인터뷰 when:{window}",
-            "ja": f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策) -ハッキング -情報漏洩 -東電 -インタビュー when:{window}",
+            "ko_main": (
+                f"(도쿄 OR 간토 OR 나리타 OR 하네다) (항공 OR 노선 OR 적설 OR 결항 OR 회항 OR 운휴 OR 입국 OR 치안 OR 정책) "
+                f"-호텔추천 -숙소추천 -브런치 -인터뷰 -증시 -마감 -코스피 -닛케이 -공동연구 -연구협약 -양자 "
+                f"-부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -팬미팅 -성료 -기고 -여행기 -에세이 -베트남 -하노이 -호치민 when:{window}"
+            ),
+            "ko_disaster": (
+                f"(도쿄 OR 간토 OR 난카이) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) "
+                f"-해킹 -유출 -기고 -여행기 -인터뷰 when:{window}"
+            ),
+            "ja": (
+                f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策) "
+                f"-ハッキング -情報漏洩 -東電 -インタビュー -株式 -株価 when:{window}"
+            ),
         },
         "hokkaido": {
-            "ko_main": f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루 OR 아사히카와) (항공 OR 노선 OR 폭설 OR 결항 OR 운휴 OR 입국 OR 안전 OR 정책) -호텔추천 -숙소추천 -브런치 -인터뷰 -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -기고 -여행기 -에세이 -베트남 -하노이 -호치민 when:{window}",
-            "ko_disaster": f"(북해도 OR 홋카이도 OR 구시로) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) -해킹 -유출 -기고 -여행기 -인터뷰 when:{window}",
-            "ja": f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策) -ハッキング -情報漏洩 -インタビュー when:{window}",
+            "ko_main": (
+                f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루 OR 아사히카와) (항공 OR 노선 OR 폭설 OR 결항 OR 운휴 OR 입국 OR 안전 OR 정책) "
+                f"-호텔추천 -숙소추천 -브런치 -인터뷰 -증시 -마감 -코스피 -닛케이 -공동연구 -연구협약 -양자 "
+                f"-부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -기고 -여행기 -에세이 -베트남 -하노이 -호치민 when:{window}"
+            ),
+            "ko_disaster": (
+                f"(북해도 OR 홋카이도 OR 구시로) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) "
+                f"-해킹 -유출 -기고 -여행기 -인터뷰 when:{window}"
+            ),
+            "ja": (
+                f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策) "
+                f"-ハッキング -情報漏洩 -インタビュー -株式 -株価 when:{window}"
+            ),
         },
     }
+
 
 REGION_STRICT_TERMS = {
     "tokyo": ["도쿄", "동경", "관동", "나리타", "하네다", "요코하마", "치바", "東京", "関東", "成田", "羽田"],
     "hokkaido": ["북해도", "홋카이도", "삿포로", "신치토세", "오타루", "구시로", "네무로", "아사히카와", "北海道", "札幌", "釧路", "根室"],
 }
 
+MAJOR_EVENT_TERMS = ["급락", "폭락", "서킷브레이커", "전면 중단", "휴장", "대규모 정전", "비상사태"]
+
 BLOCK_TERMS = [
+    # 단순 증시/시황
+    "증시", "시황", "마감", "닛케이", "사수", "상한가", "하한가", "주가", "배당", "주식", "株価",
+    # 과학·연구·학술 성과
+    "공동연구", "국제공동연구", "연구협약", "논문", "학술", "양자", "양자내성암호", "백신", "감염병 연구", "임상",
     # 호텔·숙박 추천 / 블로그·인터뷰·의전성 잡음
     "호텔 추천", "숙소 추천", "리조트 추천", "브런치", "인터뷰", "관계인구", "우호협력", "교류 방문",
     # 기존 차단
@@ -131,6 +159,8 @@ def has_untranslated_foreign(text: str) -> bool:
 
 def is_blocked(text: str, url: str = "") -> bool:
     low = (text or "").lower()
+    if any(k in low for k in MAJOR_EVENT_TERMS):
+        return False
     if any(b.lower() in low for b in BLOCK_TERMS):
         return True
     dom = extract_domain(url)
@@ -223,15 +253,26 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 20) -> list[
 
 
 def classify_category(text: str) -> str:
+    low = (text or "").lower()
     if is_disaster_item(text, ""):
         return "재난·안전"
-    if any(k in text for k in ["적설", "폭설", "결항", "회항", "운휴", "공항", "노선", "항공"]):
+    if any(k in low for k in ["적설", "폭설", "결항", "회항", "운휴", "공항", "노선", "항공"]):
         return "날씨·교통"
-    if any(k in text for k in ["예약", "가격", "할인", "패키지", "판매", "전용기"]):
+    if any(k in low for k in ["예약", "가격", "할인", "패키지", "판매", "전용기"]):
         return "상품·채널"
-    if any(k in text for k in ["안보", "외교", "경보", "대사관", "규제", "정책", "치안"]):
+    if any(k in low for k in ["안보", "외교", "경보", "대사관", "치안"]) and "증시" not in low and "마감" not in low:
         return "지정학·안보"
     return "관광·수요"
+
+
+def default_point_by_category(cat: str) -> str:
+    return {
+        "재난·안전": "현지 기상·재난 속보와 대피 동선을 확인해 출발 전·체류 중 안전 안내에 반영하세요.",
+        "날씨·교통": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+        "상품·채널": "노선·예약 수요 변화와 현지 프로모션 동향을 상품 운영에 참고하세요.",
+        "지정학·안보": "출입국·외교·안전 공지 변동을 확인해 현지 운영 리스크에 참고하세요.",
+        "관광·수요": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+    }.get(cat, "관련 현지 동향을 확인해 업무에 참고하세요.")
 
 
 def fetch_og_image(article_url: str) -> str:
@@ -271,7 +312,7 @@ def pick_thumbnail(region: str, seed: str, used: set[str], cat: str, historical_
     elif cat == "날씨·교통":
         primary = THUMB_POOLS["transport"] + THUMB_POOLS[region]
     else:
-        primary = THUMB_POOLS[region] + THUMB_POOLS["transport"]
+        primary = THUMB_POOLS[region]
 
     all_pool = primary + THUMB_POOLS["tokyo"] + THUMB_POOLS["hokkaido"]
     idx = int(hashlib.md5(seed.encode("utf-8")).hexdigest(), 16) % len(all_pool)
@@ -494,7 +535,7 @@ def main() -> None:
                 "lead": region == "tokyo" and idx == 1,
                 "title": item["title"],
                 "summary": summary,
-                "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+                "point": default_point_by_category(cat),
                 "source": item["source"],
                 "date": item["date"],
                 "url": item["url"],
@@ -539,7 +580,6 @@ def main() -> None:
     for art in clean_articles:
         by_region.setdefault(art.get("region", "tokyo"), []).append(art)
 
-    # 8건(권역별 4건) 미달 시 when:4d 풀까지 확장해 과거 중복 없이 보충
     fallback_pools = {
         "tokyo": tokyo_ko + tokyo_ja + fetch_google_rss(q4["tokyo"]["ko_main"], "ko", 20) + fetch_google_rss(q4["tokyo"]["ja"], "ja", 15),
         "hokkaido": hokkaido_ko + hokkaido_ja + fetch_google_rss(q4["hokkaido"]["ko_main"], "ko", 20) + fetch_google_rss(q4["hokkaido"]["ja"], "ja", 15),
@@ -583,7 +623,7 @@ def main() -> None:
                 "lead": region == "tokyo" and len(cur) == 0,
                 "title": title_ko,
                 "summary": desc_ko if len(desc_ko) >= 25 else f"{title_ko} ({item['source']})",
-                "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+                "point": default_point_by_category(cat),
                 "source": item["source"],
                 "date": item["date"],
                 "url": item["url"],
