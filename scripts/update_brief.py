@@ -88,6 +88,14 @@ def has_kana(text: str) -> bool:
     return bool(re.search(r"[\u3040-\u30ff]", text or ""))
 
 
+def has_untranslated_foreign(text: str) -> bool:
+    if has_kana(text):
+        return True
+    # 영문 대문자 위주 제목/도메인성 잔존 차단 (NHK, JR, AI 등 짧은 약어 제외)
+    stripped = re.sub(r"\b(?:NHK|JR|AI|KTX|LCC|JCB|SNS|ETF|USD|JPY|KRW|TV|SBS|KBS|MBC)\b", "", text or "", flags=re.I)
+    return bool(re.search(r"[A-Za-z]{5,}", stripped))
+
+
 def is_blocked(text: str) -> bool:
     low = (text or "").lower()
     return any(b.lower() in low for b in BLOCK_TERMS)
@@ -112,10 +120,10 @@ def normalize_source(source: str, lang: str) -> str:
 
 def event_cluster_key(title: str) -> str:
     t = title.lower()
+    if ("버스" in t or "관광버스" in t) and ("화재" in t or "대피" in t or "불" in t):
+        return "cluster:hokkaido_bus_fire"
     if any(k in t for k in ["지진", "강진", "여진", "후발지진", "쓰나미", "地震", "津波", "後発地震"]):
         return "cluster:earthquake"
-    if "버스" in t and ("화재" in t or "대피" in t):
-        return "cluster:hokkaido_bus_fire"
     toks = sorted(set(re.findall(r"[가-힣a-z0-9]{2,}", t)))[:3]
     return "tok:" + "_".join(toks) if toks else ""
 
@@ -218,8 +226,8 @@ def gemini_translate_and_summarize(articles: list[dict], api_key: str) -> list[d
         "systemInstruction": {
             "parts": [{
                 "text": (
-                    "일본 3팀 브리핑 에디터입니다. 일본어 원문은 반드시 자연스러운 한국어로 번역하고, "
-                    "title, summary, point에 히라가나/가타카나를 절대 남기지 마세요. "
+                    "일본 3팀 브리핑 에디터입니다. 일본어·영어 제목/요약은 모두 자연스러운 한국어로 번역하고, "
+                    "title, summary, point에 히라가나/가타카나나 긴 영문 원문을 남기지 마세요. "
                     '[{"id":"...","title":"...","category":"재난·안전|날씨·교통|관광·수요|상품·채널|지정학·안보","summary":"...","point":"..."}]'
                 )
             }]
@@ -367,31 +375,35 @@ def main() -> None:
     if gemini_key:
         new_articles = gemini_translate_and_summarize(new_articles, gemini_key)
 
-    # 1차 필터링 + 일본어 가나 폴백 번역
     clean_articles = []
     region_disaster_counts = {"tokyo": 0, "hokkaido": 0}
+    used_clusters_final: set[str] = set()
+    used_urls = set()
+
     for art in new_articles:
         for k in ("title", "summary", "point"):
             if has_kana(art.get(k, "")):
                 art[k] = translate_ja_fallback(art[k])
         blob = f"{art.get('title', '')} {art.get('summary', '')}"
-        if is_blocked(blob):
+        if is_blocked(blob) or has_untranslated_foreign(art.get("title", "")):
             continue
-        if has_kana(art.get("title", "")) or has_kana(art.get("summary", "")):
+        cluster = event_cluster_key(art.get("title", ""))
+        if cluster and cluster in used_clusters_final:
             continue
         reg = art.get("region", "tokyo")
         if is_disaster_item(art.get("title", ""), art.get("summary", "")):
             if region_disaster_counts.get(reg, 0) >= MAX_DISASTER_PER_REGION:
                 continue
             region_disaster_counts[reg] = region_disaster_counts.get(reg, 0) + 1
+        if cluster:
+            used_clusters_final.add(cluster)
+        used_urls.add(art.get("url"))
         clean_articles.append(art)
 
-    # 권역별 4건 보충(사후 필터로 빠진 슬롯 채우기)
     by_region = {"tokyo": [], "hokkaido": []}
     for art in clean_articles:
         by_region.setdefault(art.get("region", "tokyo"), []).append(art)
 
-    used_urls = {a.get("url") for a in clean_articles}
     fallback_pools = {
         "tokyo": tokyo_ko + tokyo_ja,
         "hokkaido": hokkaido_ko + hokkaido_ja,
@@ -405,12 +417,20 @@ def main() -> None:
                 continue
             title_ko = translate_ja_fallback(item["title"]) if has_kana(item["title"]) else item["title"]
             desc_ko = translate_ja_fallback(item["desc"]) if has_kana(item["desc"]) else item["desc"]
-            if is_blocked(f"{title_ko} {desc_ko}"):
+            if is_blocked(f"{title_ko} {desc_ko}") or has_untranslated_foreign(title_ko):
                 continue
-            if has_kana(title_ko) or has_kana(desc_ko):
+            cluster = event_cluster_key(title_ko)
+            if cluster and cluster in used_clusters_final:
+                continue
+            is_dis = is_disaster_item(title_ko, desc_ko)
+            if is_dis and region_disaster_counts.get(region, 0) >= MAX_DISASTER_PER_REGION:
                 continue
             cat = classify_category(f"{title_ko} {desc_ko}")
             used_urls.add(item["url"])
+            if cluster:
+                used_clusters_final.add(cluster)
+            if is_dis:
+                region_disaster_counts[region] = region_disaster_counts.get(region, 0) + 1
             cur.append({
                 "id": f"{region}-{today_str.replace('-', '')}-{len(cur)+1:02d}",
                 "region": region,
