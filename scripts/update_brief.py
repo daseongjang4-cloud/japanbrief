@@ -37,12 +37,12 @@ THUMB_POOLS = {
 
 RSS_QUERIES = {
     "tokyo": {
-        "ko_main": "(도쿄 OR 간토 OR 나리타 OR 하네다) (항공 OR 노선 OR 예약 OR 숙박 OR 적설 OR 결항 OR 회항 OR 운휴) -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -팬미팅 -성료 -기고 -여행기 -에세이 -내슈빌 -테네시 -애틀랜타 when:5d",
+        "ko_main": "(도쿄 OR 간토 OR 나리타 OR 하네다) (항공 OR 노선 OR 예약 OR 숙박 OR 적설 OR 결항 OR 회항 OR 운휴) -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -팬미팅 -성료 -기고 -여행기 -에세이 -내슈빌 -테네시 -애틀랜타 -베트남 -하노이 -호치민 when:5d",
         "ko_disaster": "(도쿄 OR 간토 OR 난카이) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) -해킹 -유출 -기고 -여행기 when:5d",
         "ja": "(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 観光 OR 雪 OR 運休 OR 地震 OR 津波) -ハッキング -情報漏洩 -東電 when:5d",
     },
     "hokkaido": {
-        "ko_main": "(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루 OR 아사히카와) (항공 OR 노선 OR 예약 OR 관광 OR 눈축제 OR 온천 OR 폭설 OR 결항) -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -기고 -여행기 -에세이 when:5d",
+        "ko_main": "(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루 OR 아사히카와) (항공 OR 노선 OR 예약 OR 관광 OR 눈축제 OR 온천 OR 폭설 OR 결항) -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -기고 -여행기 -에세이 -베트남 -하노이 -호치민 when:5d",
         "ko_disaster": "(북해도 OR 홋카이도 OR 구시로) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) -해킹 -유출 -기고 -여행기 when:5d",
         "ja": "(北海道 OR 札幌 OR 新千歳) (観光 OR 雪まつり OR 空港 OR 運休 OR 地震 OR 津波) -ハッキング -情報漏洩 when:5d",
     },
@@ -59,6 +59,7 @@ BLOCK_TERMS = [
     "해킹", "유출", "명단", "도쿄전력", "법률사무소", "핵물질", "ハッキング", "漏洩", "東電",
     "독자 기고", "독자기고", "기고", "여행기", "수필", "에세이", "칼럼",
     "내슈빌", "테네시", "애틀랜타",
+    "베트남", "하노이", "호치민", "다낭", "인사이드비나", "OAG",
 ]
 
 DAYS_KR = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
@@ -91,7 +92,6 @@ def has_kana(text: str) -> bool:
 def has_untranslated_foreign(text: str) -> bool:
     if has_kana(text):
         return True
-    # 영문 대문자 위주 제목/도메인성 잔존 차단 (NHK, JR, AI 등 짧은 약어 제외)
     stripped = re.sub(r"\b(?:NHK|JR|AI|KTX|LCC|JCB|SNS|ETF|USD|JPY|KRW|TV|SBS|KBS|MBC)\b", "", text or "", flags=re.I)
     return bool(re.search(r"[A-Za-z]{5,}", stripped))
 
@@ -417,6 +417,8 @@ def main() -> None:
                 continue
             title_ko = translate_ja_fallback(item["title"]) if has_kana(item["title"]) else item["title"]
             desc_ko = translate_ja_fallback(item["desc"]) if has_kana(item["desc"]) else item["desc"]
+            if not is_region_match(region, title_ko, desc_ko):
+                continue
             if is_blocked(f"{title_ko} {desc_ko}") or has_untranslated_foreign(title_ko):
                 continue
             cluster = event_cluster_key(title_ko)
