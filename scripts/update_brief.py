@@ -12,6 +12,7 @@ from pathlib import Path
 
 DATA_PATH = Path("data.json")
 MAX_ARCHIVE_DAYS = 30
+MAX_AGE_DAYS = 4
 
 THUMB_POOLS = {
     "tokyo": [
@@ -42,25 +43,51 @@ THUMB_POOLS = {
 
 RSS_QUERIES = {
     "tokyo": {
-        "quake_ko": "(도쿄 OR 간토 OR 홋카이도) (후발지진 OR 주의정보 OR 지진 OR 대피) when:4d",
-        "quake_ja": "(東京 OR 関東 OR 北海道) (後発地震 OR 注意情報 OR 地震 OR 避難) when:4d",
-        "ops_ko": "(도쿄 OR 나리타 OR 하네다 OR 아시아나 OR 델타항공) (운항 OR 회항 OR 교신 OR 콘서트 OR 삿포로) -부산 -김해 -영남권 when:5d",
+        "ko": "(도쿄 OR 간토 OR 나리타 OR 하네다) (지진 OR 후발지진 OR 주의정보 OR 항공 OR 회항 OR 돔투어 OR 월드투어) -부산 -김해 -영남권 when:4d",
+        "ja": "(東京 OR 関東 OR 成田 OR 羽田) (地震 OR 後発地震 OR 注意情報 OR 空港 OR 予約 OR 運休) when:4d",
     },
     "hokkaido": {
-        "quake_ko": "(북해도 OR 홋카이도 OR 삿포로) (후발지진 OR 주의정보 OR 지진 OR 눈축제 OR 에어로케이) -부산 -김해 -영남권 when:5d",
-        "quake_ja": "(北海道 OR 札幌 OR 新千歳) (後発地震 OR 注意情報 OR 地震 OR 運休) when:5d",
-        "ops_ko": "(북해도 OR 홋카이도 OR 삿포로 OR 에어로케이) (협약 OR 방한 OR 항공 OR 눈축제) -부산 -김해 -영남권 when:5d",
+        "ko": "(북해도 OR 홋카이도 OR 삿포로 OR 신치토세) (지진 OR 후발지진 OR 주의정보 OR 항공 OR 눈축제 OR 돔투어) -부산 -김해 -영남권 when:4d",
+        "ja": "(北海道 OR 札幌 OR 新千歳) (地震 OR 後発地震 OR 注意情報 OR 観光 OR 年末年始 OR 運休) when:4d",
     },
 }
 
-QUAKE_FOLLOWUP_TERMS = [
-    "후발지진", "주의정보", "대피", "대비", "복구", "난방", "점검",
-    "後発地震", "注意情報", "避難", "対策",
-]
+# 소규모·팬미팅·토크쇼 및 블랙리스트
+EXCLUDE_EVENT_TERMS = {
+    "팬미팅", "토크쇼", "live & talk", "live&talk", "쇼케이스", "사인회", "팬콘",
+    "소극장", "클럽공연", "버스킹", "강연회", "열애", "결혼", "이혼", "화보", "티저",
+    "ファンミ", "トークショー", "ミニライブ", "熱愛", "グラビア",
+}
+BLACKLIST_ARTISTS = {"김필", "kim feel"}
+
+# 슈퍼스타·대형 투어 예외 허용
+SUPERSTAR_TERMS = {
+    "빅뱅", "bigbang", "방탄", "bts", "블랙핑크", "blackpink", "세븐틴", "seventeen",
+    "아이유", "iu", "트와이스", "twice", "뉴진스", "newjeans", "에스파", "aespa",
+    "콜드플레이", "coldplay", "테일러 스위프트", "taylor swift", "오아시스", "oasis",
+}
+MEGA_VENUE_TERMS = {
+    "돔투어", "돔 투어", "월드투어", "월드 투어", "스타디움", "도쿄돔", "도쿄 돔",
+    "오사카돔", "교세라돔", "고척돔", "아레나", "kspo dome", "내한",
+    "ドームツアー", "ワールドツアー", "東京ドーム", "スタジアム", "アリーナ",
+}
+ENT_TERMS = {
+    "공연", "콘서트", "내한", "투어", "연예", "가수", "아이돌", "배우", "앨범", "컴백",
+    "ライブ", "コンサート", "ツアー", "公演",
+}
 
 BLOCK_DEPARTURE_TERMS = [
     "부산~", "부산-", "김해~", "김해-", "부산 출발", "김해 출발",
     "영남권", "대구~", "대구 출발", "광주~", "무안~", "제주~",
+]
+FOREIGN_NOISE_TERMS = ["독일", "포츠담", "싱가포르", "수곡동", "청주시"]
+JAPAN_ANCHOR_TERMS = {
+    "tokyo": ["도쿄", "동경", "관동", "나리타", "하네다", "요코하마", "치바", "난카이", "東京", "関東", "成田", "羽田"],
+    "hokkaido": ["북해도", "홋카이도", "삿포로", "신치토세", "오타루", "구시로", "네무로", "요이치", "北海道", "札幌", "千歳"],
+}
+FOLLOWUP_TERMS = [
+    "후발지진", "주의정보", "대피", "대비", "복구", "난방", "점검", "운휴", "예약",
+    "後発地震", "注意情報", "避難", "対策", "復旧",
 ]
 
 DAYS_KR = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
@@ -85,9 +112,31 @@ def strip_html(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def is_blocked_departure(title: str, desc: str) -> bool:
+def _contains_any(text: str, terms: set[str] | list[str]) -> bool:
+    low = text.lower()
+    return any(t.lower() in low for t in terms)
+
+
+def is_allowed_article(region: str, title: str, desc: str) -> bool:
     blob = f"{title} {desc}".lower()
-    return any(term.lower() in blob for term in BLOCK_DEPARTURE_TERMS)
+    if _contains_any(blob, BLOCK_DEPARTURE_TERMS):
+        return False
+    if _contains_any(blob, BLACKLIST_ARTISTS) or _contains_any(blob, EXCLUDE_EVENT_TERMS):
+        return False
+
+    # 무관 해외/국내 타지역 사고 컷 (단, 일본 노선·대사관 연계는 예외)
+    if _contains_any(blob, FOREIGN_NOISE_TERMS) and not ("일본" in blob and any(k in blob for k in ["항공", "관광", "노선", "대사관"])):
+        return False
+
+    # 권역 앵커 확인
+    if not _contains_any(blob, JAPAN_ANCHOR_TERMS.get(region, [])):
+        return False
+
+    # 공연/연예는 슈퍼스타 + 대형 투어/돔/아레나/내한만 허용
+    if _contains_any(blob, ENT_TERMS):
+        return _contains_any(blob, SUPERSTAR_TERMS) and _contains_any(blob, MEGA_VENUE_TERMS)
+
+    return True
 
 
 def normalize_url(url: str) -> str:
@@ -97,55 +146,49 @@ def normalize_url(url: str) -> str:
 
 def extract_topic_key(title: str, summary: str = "") -> str:
     blob = f"{title} {summary}".lower()
+    if "에어로케이" in blob and ("교육" in blob or "협약" in blob or "방한" in blob):
+        return "cluster:aerok_edu"
+    if "아시아나" in blob and ("교신" in blob or "기장" in blob or "조종사" in blob):
+        return "cluster:asiana_comm"
     if re.search(r"지진|후발지진|강진|여진|쓰나미|地震|津波|後発地震", blob):
         return "cluster:earthquake_followup"
-    if re.search(r"에어로케이.{0,24}(교육|협약|방한)", blob):
-        return "cluster:aerok_edu_agreement"
-    if re.search(r"아시아나.{0,20}(교신|기장|마지막)", blob):
-        return "cluster:asiana_farewell"
-    if re.search(r"bts.{0,24}(국립경기장|삿포로|콘서트)", blob):
-        return "cluster:bts_japan_tour"
-    t = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", title or "")
-    t = re.sub(r"[-|–—]\s*[가-힣A-Za-z0-9·\s]+$", "", t)
-    toks = re.findall(r"[가-힣a-z0-9]{2,}|[一-龥ぁ-ゔァ-ヴー]{2,}", t.lower())
-    stop = {"일본", "홋카이도", "북해도", "도쿄", "동경", "삿포로", "주의", "보도", "발표", "현장영상"}
-    core = sorted({x for x in toks if x not in stop})[:3]
-    return "topic:" + "_".join(core) if core else ""
+    toks = [
+        t for t in re.findall(r"[가-힣a-z0-9]{2,}", blob)
+        if t not in {"일본", "홋카이도", "북해도", "도쿄", "동경", "삿포로", "발표", "보도"}
+    ]
+    return "topic:" + "_".join(sorted(set(toks))[:3]) if toks else ""
 
 
-def is_near_duplicate(title: str, seen_signatures: list[set[str]]) -> bool:
+def is_near_duplicate(title: str, seen_sigs: list[set[str]], threshold: float = 0.55) -> bool:
     toks = {
-        x for x in re.findall(r"[가-힣a-z0-9]{2,}", (title or "").lower())
-        if x not in {"일본", "홋카이도", "북해도", "도쿄", "동경", "삿포로", "발표", "보도"}
+        t for t in re.findall(r"[가-힣a-z0-9]{2,}", (title or "").lower())
+        if t not in {"일본", "홋카이도", "북해도", "도쿄", "동경", "삿포로", "발표", "보도"}
     }
     if not toks:
         return False
-    for prev in seen_signatures:
-        overlap = len(toks & prev) / max(1, min(len(toks), len(prev)))
-        if overlap >= 0.65:
+    for prev in seen_sigs:
+        if len(toks & prev) / len(toks | prev) >= threshold:
             return True
     return False
 
 
 def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 12) -> list[dict]:
     encoded = urllib.parse.quote(query)
-    if lang == "ja":
-        url = f"https://news.google.com/rss/search?q={encoded}&hl=ja&gl=JP&ceid=JP:ja"
-    else:
-        url = f"https://news.google.com/rss/search?q={encoded}&hl=ko&gl=KR&ceid=KR:ko"
+    url = (
+        f"https://news.google.com/rss/search?q={encoded}&hl=ja&gl=JP&ceid=JP:ja"
+        if lang == "ja"
+        else f"https://news.google.com/rss/search?q={encoded}&hl=ko&gl=KR&ceid=KR:ko"
+    )
     req = urllib.request.Request(url, headers=HEADERS)
     items = []
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            raw = resp.read()
-        root = ET.fromstring(raw)
+            root = ET.fromstring(resp.read())
         for node in root.findall("./channel/item")[:max_items]:
             raw_title = strip_html(node.findtext("title") or "")
             link = (node.findtext("link") or "").strip()
             pub_raw = (node.findtext("pubDate") or "").strip()
             desc = strip_html(node.findtext("description") or "")
-            if is_blocked_departure(raw_title, desc):
-                continue
             source_el = node.find("source")
             source_clean = strip_html(source_el.text) if source_el is not None and source_el.text else ""
             source = source_clean or ("일본 언론" if lang == "ja" else "주요 언론")
@@ -162,14 +205,14 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 12) -> list[
                     "date": pub_date, "desc": desc, "lang": lang,
                 })
     except Exception as exc:
-        print(f"[WARN] Google RSS 수집 실패 ({lang}): {type(exc).__name__}")
+        print(f"[WARN] Google RSS 실패 ({lang}): {type(exc).__name__}")
     return items
 
 
-def rank_quake_priority(items: list[dict]) -> list[dict]:
+def rank_followup_priority(items: list[dict]) -> list[dict]:
     def score(item: dict) -> tuple[str, int]:
         blob = f"{item.get('title', '')} {item.get('desc', '')}".lower()
-        hits = sum(1 for kw in QUAKE_FOLLOWUP_TERMS if kw.lower() in blob)
+        hits = sum(1 for kw in FOLLOWUP_TERMS if kw.lower() in blob)
         return (item.get("date", ""), hits)
     return sorted(items, key=score, reverse=True)
 
@@ -177,9 +220,9 @@ def rank_quake_priority(items: list[dict]) -> list[dict]:
 def pick_thumbnail(region: str, seed_text: str, used: set[str], cat: str) -> str:
     if any(k in seed_text for k in ["지진", "후발지진", "주의정보", "대피"]):
         pool = THUMB_POOLS["quake"] + THUMB_POOLS[region]
-    elif any(k in seed_text for k in ["콘서트", "공연", "눈축제", "BTS"]):
+    elif cat == "관광·수요":
         pool = THUMB_POOLS["ent"] + THUMB_POOLS[region]
-    elif cat == "상품·채널" or any(k in seed_text for k in ["항공", "협약", "회항"]):
+    elif cat == "날씨·교통":
         pool = THUMB_POOLS["biz"] + THUMB_POOLS[region]
     else:
         pool = THUMB_POOLS[region]
@@ -193,55 +236,70 @@ def pick_thumbnail(region: str, seed_text: str, used: set[str], cat: str) -> str
 
 
 def classify_category(text: str) -> str:
-    if any(k in text for k in ["지진", "후발지진", "주의정보", "대피", "화재", "사고"]):
+    if any(k in text for k in ["지진", "후발지진", "주의정보", "대피", "화재", "침몰", "사고"]):
         return "재난·안전"
-    if any(k in text for k in ["회항", "결항", "운휴", "항공", "공항", "교통"]):
+    if any(k in text for k in ["회항", "결항", "운휴", "항공", "예약", "직항"]):
         return "날씨·교통"
-    if any(k in text for k in ["콘서트", "공연", "눈축제", "관광"]):
+    if any(k in text for k in ["돔투어", "월드투어", "콘서트", "눈축제"]):
         return "관광·수요"
     return "상품·채널"
 
 
-def dedupe_and_pick(
-    items: list[dict],
+def pick_region_4(
+    region: str,
+    ko_items: list[dict],
+    ja_items: list[dict],
     existing_titles: set[str],
     seen_urls: set[str],
-    seen_signatures: list[set[str]],
+    seen_sigs: list[set[str]],
     topic_counts: dict[str, int],
-    limit: int,
+    ja_quota: int = 1,
     max_per_topic: int = 2,
 ) -> list[dict]:
-    picked = []
-    for item in items:
-        if is_blocked_departure(item.get("title", ""), item.get("desc", "")):
-            continue
-        norm = re.sub(r"[^가-힣a-zA-Z0-9]", "", item["title"])[:20]
-        if not norm or norm in existing_titles:
-            continue
-        u = normalize_url(item.get("url", ""))
-        if u and u in seen_urls:
-            continue
-        if is_near_duplicate(item.get("title", ""), seen_signatures):
-            continue
-        topic = extract_topic_key(item.get("title", ""), item.get("desc", ""))
-        if topic and topic_counts.get(topic, 0) >= max_per_topic:
-            continue
+    picked: list[dict] = []
 
-        picked.append(item)
-        existing_titles.add(norm)
-        if u:
-            seen_urls.add(u)
-        toks = {
-            x for x in re.findall(r"[가-힣a-z0-9]{2,}", (item.get("title", "")).lower())
-            if x not in {"일본", "홋카이도", "북해도", "도쿄", "동경", "삿포로", "발표", "보도"}
-        }
-        if toks:
-            seen_signatures.append(toks)
-        if topic:
-            topic_counts[topic] = topic_counts.get(topic, 0) + 1
-        if len(picked) >= limit:
-            break
-    return picked
+    def try_add(pool: list[dict], limit: int) -> int:
+        added = 0
+        for item in pool:
+            if added >= limit:
+                break
+            if not is_allowed_article(region, item.get("title", ""), item.get("desc", "")):
+                continue
+            norm = re.sub(r"[^가-힣a-zA-Z0-9]", "", item["title"])[:20]
+            if not norm or norm in existing_titles:
+                continue
+            u = normalize_url(item.get("url", ""))
+            if u and u in seen_urls:
+                continue
+            if is_near_duplicate(item.get("title", ""), seen_sigs):
+                continue
+            tkey = extract_topic_key(item.get("title", ""), item.get("desc", ""))
+            if tkey and topic_counts.get(tkey, 0) >= max_per_topic:
+                continue
+
+            picked.append(item)
+            existing_titles.add(norm)
+            if u:
+                seen_urls.add(u)
+            toks = {
+                t for t in re.findall(r"[가-힣a-z0-9]{2,}", (item.get("title", "")).lower())
+                if t not in {"일본", "홋카이도", "북해도", "도쿄", "동경", "삿포로", "발표", "보도"}
+            }
+            if toks:
+                seen_sigs.append(toks)
+            if tkey:
+                topic_counts[tkey] = topic_counts.get(tkey, 0) + 1
+            added += 1
+        return added
+
+    # 1) 현지 기사(ja) 1건 우선 확보
+    try_add(ja_items, ja_quota)
+    # 2) 국내 기사(ko)로 채움
+    try_add(ko_items, 4 - len(picked))
+    # 3) 부족 시 잔여 풀 보충
+    if len(picked) < 4:
+        try_add(ja_items + ko_items, 4 - len(picked))
+    return picked[:4]
 
 
 def summarize_with_gemini(articles: list[dict], api_key: str) -> list[dict]:
@@ -253,7 +311,7 @@ def summarize_with_gemini(articles: list[dict], api_key: str) -> list[dict]:
     ]
     system_prompt = (
         "당신은 모두투어 일본 3팀 에디터입니다. 제공된 사실만 사용해 한국어 JSON 배열로 반환하세요. "
-        "지진 기사는 대책·후속보도·주의정보 영향을 우선 반영하세요. "
+        "lang이 'ja'인 일본 현지 뉴스는 title, summary, point 모두 자연스러운 한국어로 번역하세요. "
         '형식: [{"id":"...","title":"한국어 제목","category":"재난·안전|날씨·교통|관광·수요|상품·채널","summary":"1~2문장 요약","point":"실무 포인트 1문장"}]'
     )
     payload = {
@@ -272,14 +330,9 @@ def summarize_with_gemini(articles: list[dict], api_key: str) -> list[dict]:
             e = by_id.get(a["id"])
             if not e:
                 continue
-            if e.get("title"):
-                a["title"] = e["title"].strip()
-            if e.get("category"):
-                a["category"] = e["category"].strip()
-            if e.get("summary"):
-                a["summary"] = e["summary"].strip()
-            if e.get("point"):
-                a["point"] = e["point"].strip()
+            for k in ("title", "category", "summary", "point"):
+                if e.get(k):
+                    a[k] = e[k].strip()
     except Exception as exc:
         print(f"[WARN] Gemini 요약 생략: {type(exc).__name__}")
     return articles
@@ -313,38 +366,16 @@ def main() -> None:
                 existing_titles.add(norm)
 
     seen_urls: set[str] = set()
-    seen_signatures: list[set[str]] = []
+    seen_sigs: list[set[str]] = []
     topic_counts: dict[str, int] = {}
 
-    # 동경 4건: 동일 클러스터 최대 2건 제한
-    tokyo_quake = rank_quake_priority(
-        fetch_google_rss(RSS_QUERIES["tokyo"]["quake_ko"], "ko", 10)
-        + fetch_google_rss(RSS_QUERIES["tokyo"]["quake_ja"], "ja", 10)
-    )
-    tokyo_ops = fetch_google_rss(RSS_QUERIES["tokyo"]["ops_ko"], "ko", 12)
-    tokyo_picked = dedupe_and_pick(
-        tokyo_ops + tokyo_quake, existing_titles, seen_urls, seen_signatures, topic_counts, limit=4, max_per_topic=2
-    )
-    if len(tokyo_picked) < 4:
-        tokyo_picked += dedupe_and_pick(
-            tokyo_quake + tokyo_ops, existing_titles, seen_urls, seen_signatures, topic_counts, limit=4 - len(tokyo_picked), max_per_topic=2
-        )
-    tokyo_picked = tokyo_picked[:4]
+    tokyo_ko = rank_followup_priority(fetch_google_rss(RSS_QUERIES["tokyo"]["ko"], "ko", 14))
+    tokyo_ja = rank_followup_priority(fetch_google_rss(RSS_QUERIES["tokyo"]["ja"], "ja", 10))
+    hok_ko = rank_followup_priority(fetch_google_rss(RSS_QUERIES["hokkaido"]["ko"], "ko", 14))
+    hok_ja = rank_followup_priority(fetch_google_rss(RSS_QUERIES["hokkaido"]["ja"], "ja", 10))
 
-    # 북해도 4건: 동일 클러스터 최대 2건 제한(전체 지진·에어로케이 중복 방지)
-    hok_quake = rank_quake_priority(
-        fetch_google_rss(RSS_QUERIES["hokkaido"]["quake_ko"], "ko", 12)
-        + fetch_google_rss(RSS_QUERIES["hokkaido"]["quake_ja"], "ja", 12)
-    )
-    hok_ops = fetch_google_rss(RSS_QUERIES["hokkaido"]["ops_ko"], "ko", 12)
-    hokkaido_picked = dedupe_and_pick(
-        hok_ops + hok_quake, existing_titles, seen_urls, seen_signatures, topic_counts, limit=4, max_per_topic=2
-    )
-    if len(hokkaido_picked) < 4:
-        hokkaido_picked += dedupe_and_pick(
-            hok_quake + hok_ops, existing_titles, seen_urls, seen_signatures, topic_counts, limit=4 - len(hokkaido_picked), max_per_topic=2
-        )
-    hokkaido_picked = hokkaido_picked[:4]
+    tokyo_picked = pick_region_4("tokyo", tokyo_ko, tokyo_ja, existing_titles, seen_urls, seen_sigs, topic_counts, ja_quota=1, max_per_topic=2)
+    hokkaido_picked = pick_region_4("hokkaido", hok_ko, hok_ja, existing_titles, seen_urls, seen_sigs, topic_counts, ja_quota=1, max_per_topic=2)
 
     if not tokyo_picked and not hokkaido_picked:
         print("[WARN] 수집된 기사가 없어 기존 데이터를 유지합니다.")
