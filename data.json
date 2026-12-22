@@ -59,6 +59,32 @@
         {
           "id": "hokkaido-20261222-01",
           "region": "hokkaido",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "ほっとニュース北海道 「北海道・三陸沖後発地震注意情報」発表 冬の防災に詳しい専門家は NHK ONE 配信中 12/28まで",
+          "summary": "ほっとニュース北海道 「北海道・三陸沖後発地震注意情報」発表 冬の防災に詳しい専門家は NHK ONE 配信中 12/28まで NHK",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "[일본 현지] NHK",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1BRF9sQTFFOUh4Z2JRek13QlB3UnZHY2ZHZVc0TjhaTlpiWDEtWDVXMFlsWnZ6UjFhdUg2TWlmT2F2VEpnd2UwcEM2bUxHU1dfNEVZTFBwSHJCTFhxTUpPNUplVGtmeE0?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-02",
+          "region": "hokkaido",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "震度5強の地震受け「北海道・三陸沖後発地震注意情報」発表 真冬の大地震への備えを ホームセンターには防災用品求める人増加（TBS NEWS DIG Powered by JNN）",
+          "summary": "震度5強の地震受け「北海道・三陸沖後発地震注意情報」発表 真冬の大地震への備えを ホームセンターには防災用品求める人増加（TBS NEWS DIG Powered by JNN） Yahoo!ニュース",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "[일본 현지] Yahoo!ニュース",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5ObDdMNU9NeGM2U3VSZjQ2U2JSRTQzU3FEcHRDcVotXzBabkZyTHlwU3pYQmVySnZ4NF90WGRDR1g1Z1c2OWh1ZHlaVDYyUHA2QUowMG9LZWI1djJwU0t6WC1haWpfdExZX01iUGp2N19NTF9TcUZhUkJRVEwxM0U?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-03",
+          "region": "hokkaido",
           "category": "재난·안전",
           "lead": false,
           "title": "日 홋카이도 지진 규모 7.2→7.4 상향…후발지진 주의정보 발령",
@@ -70,7 +96,7 @@
           "thumbnail": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
         },
         {
-          "id": "hokkaido-20261222-02",
+          "id": "hokkaido-20261222-04",
           "region": "hokkaido",
           "category": "재난·안전",
           "lead": false,
@@ -80,33 +106,7 @@
           "source": "주간조선",
           "date": "2026-12-19",
           "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9yY3V0Ynh2bEtlVzgxUzJqeURYbnVwQ0FPam1jVDE0bFVlbEhyY21paENWSVdUQ2hlall2bTczSzVIM1I0YjlTM1hOZENHTloyRmU1Mmd3ZklndFhqR09UMGtQMXEzMTdVby1r?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-03",
-          "region": "hokkaido",
-          "category": "재난·안전",
-          "lead": false,
-          "title": "日홋카이도 규모 7.4 강진에 추가 지진 우려…난로 판매 급증",
-          "summary": "日홋카이도 규모 7.4 강진에 추가 지진 우려…난로 판매 급증 중앙일보",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "중앙일보",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5tdUZURlFxTTZGWWtSWlp0cVpZQUhxZW1IVjBzNU9DY1lJSjVFQlN2S2xwUDNnTXVjSlpzbkdIemVJa0xDWmdwdUlMYUZCZGFTQU9QZzVn?oc=5",
           "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-04",
-          "region": "hokkaido",
-          "category": "재난·안전",
-          "lead": false,
-          "title": "홋카이도 7.4 강진에 ‘후발 지진 주의정보’ 발령…난방기구 판매 5배 급증, 난카이 해곡도 경고등",
-          "summary": "홋카이도 7.4 강진에 ‘후발 지진 주의정보’ 발령…난방기구 판매 5배 급증, 난카이 해곡도 경고등 https://www.sisaworld.kr/",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "주요 언론",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9mbVBRcm9zUVMyMlRSYzlhaVFRclMzT2psdE93Umxpb0dxNnZOMmUwTVQwMU1sRkZieC1NSjBuMWVWM2JWUDBldlNZaDBabExFWnliUjBaR1BxbzNkZEhENmRWU202Q1JZZUE?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
         }
       ]
     }
