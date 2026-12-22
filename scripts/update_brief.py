@@ -38,12 +38,12 @@ THUMB_POOLS = {
 
 RSS_QUERIES = {
     "tokyo": {
-        "ko": "(도쿄 OR 간토 OR 나리타 OR 하네다) (적설 OR 항공 OR 회항 OR 돔투어 OR 월드투어 OR 해킹 OR 난카이) -부산 -김해 -영남권 when:5d",
-        "ja": "(東京 OR 関東 OR 成田 OR 羽田) (雪 OR 地震 OR 注意情報 OR 空港 OR 運休) when:5d",
+        "ko": "(도쿄 OR 간토 OR 나리타 OR 하네다) (적설 OR 항공 OR 회항 OR 돔투어 OR 월드투어 OR 난카이) -부산 -김해 -영남권 -해킹 -유출 -도쿄전력 when:5d",
+        "ja": "(東京 OR 関東 OR 成田 OR 羽田) (雪 OR 地震 OR 注意情報 OR 空港 OR 運休) -ハッキング -情報漏洩 -東電 when:5d",
     },
     "hokkaido": {
-        "ko": "(북해도 OR 홋카이도 OR 삿포로 OR 신치토세) (지진 OR 후발지진 OR 주의정보 OR 화재 OR 눈축제 OR 항공) -부산 -김해 -영남권 when:5d",
-        "ja": "(北海道 OR 札幌 OR 新千歳) (地震 OR 後発地震 OR 注意情報 OR 観光 OR 運休) when:5d",
+        "ko": "(북해도 OR 홋카이도 OR 삿포로 OR 신치토세) (지진 OR 후발지진 OR 주의정보 OR 화재 OR 눈축제 OR 항공) -부산 -김해 -영남권 -해킹 -유출 when:5d",
+        "ja": "(北海道 OR 札幌 OR 新千歳) (地震 OR 後発地震 OR 注意情報 OR 観光 OR 運休) -ハッキング -情報漏洩 when:5d",
     },
 }
 
@@ -51,9 +51,12 @@ REGION_STRICT_TERMS = {
     "tokyo": ["도쿄", "동경", "관동", "나리타", "하네다", "요코하마", "치바", "東京", "関東", "成田", "羽田"],
     "hokkaido": ["북해도", "홋카이도", "삿포로", "신치토세", "오타루", "구시로", "네무로", "北海道", "札幌", "釧路", "根室"],
 }
+
 BLOCK_TERMS = [
     "부산~", "부산-", "김해~", "김해-", "영남권", "팬미팅", "토크쇼", "열애", "결혼", "김필",
+    "해킹", "유출", "명단", "도쿄전력", "법률사무소", "핵물질", "ハッキング", "漏洩", "東電",
 ]
+
 DAYS_KR = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -84,16 +87,26 @@ def has_japanese_kana(text: str) -> bool:
 def translate_ja_to_ko(text: str) -> str:
     if not text or not has_japanese_kana(text):
         return text
-    try:
-        q = urllib.parse.quote(text[:400])
-        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=ko&dt=t&q={q}"
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        out = "".join(part[0] for part in data[0] if part and part[0]).strip()
-        return out or text
-    except Exception:
-        return text
+    endpoints = [
+        "https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=ko&dt=t&q=",
+        "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=ja&tl=ko&q=",
+    ]
+    q = urllib.parse.quote(text[:400])
+    for base in endpoints:
+        try:
+            req = urllib.request.Request(base + q, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            if isinstance(data, list) and data:
+                if isinstance(data[0], list):
+                    out = "".join(part[0] for part in data[0] if part and part[0]).strip()
+                else:
+                    out = str(data[0]).strip()
+                if out and not has_japanese_kana(out):
+                    return out
+        except Exception:
+            continue
+    return text
 
 
 def normalize_source(source: str, lang: str) -> str:
@@ -109,6 +122,8 @@ def event_cluster_key(title: str) -> str:
     t = title.lower()
     if "버스" in t and ("화재" in t or "대피" in t):
         return "cluster:hokkaido_bus_fire"
+    if "후발" in t and ("지진" in t or "주의" in t):
+        return "cluster:hokkaido_quake_followup"
     if "에어로케이" in t and ("교육" in t or "협약" in t):
         return "cluster:aerok_edu"
     if "아시아나" in t and ("교신" in t or "배웅" in t):
@@ -148,6 +163,9 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 16) -> list[
             link = (node.findtext("link") or "").strip()
             pub_raw = (node.findtext("pubDate") or "").strip()
             desc = clean_title_text(node.findtext("description") or "")
+            if not is_region_match("tokyo", raw_title, desc) and not is_region_match("hokkaido", raw_title, desc):
+                if any(b.lower() in f"{raw_title} {desc}".lower() for b in BLOCK_TERMS):
+                    continue
             source_el = node.find("source")
             source = normalize_source(source_el.text if source_el is not None else "", lang)
             title = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip() if " - " in raw_title else raw_title
@@ -166,7 +184,7 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 16) -> list[
 
 
 def classify_category(text: str) -> str:
-    if any(k in text for k in ["지진", "후발지진", "화재", "대피", "해킹", "유출"]):
+    if any(k in text for k in ["지진", "후발지진", "화재", "대피"]):
         return "재난·안전"
     if any(k in text for k in ["적설", "폭설", "결항", "회항", "운휴", "공항"]):
         return "날씨·교통"
@@ -187,12 +205,12 @@ def pick_thumbnail(region: str, seed: str, used: set[str], cat: str) -> str:
 
 def pick_region_4(region: str, ko_items: list[dict], ja_items: list[dict], seen_titles: set[str], seen_clusters: set[str]) -> list[dict]:
     picked = []
-    combined = ja_items[:2] + ko_items + ja_items[2:]
+    combined = ko_items + ja_items
     for item in combined:
         if len(picked) >= 4:
             break
-        title = translate_ja_to_ko(item["title"]) if item["lang"] == "ja" else item["title"]
-        desc = translate_ja_to_ko(item["desc"]) if item["lang"] == "ja" else item["desc"]
+        title = translate_ja_to_ko(item["title"]) if (item["lang"] == "ja" or has_japanese_kana(item["title"])) else item["title"]
+        desc = translate_ja_to_ko(item["desc"]) if (item["lang"] == "ja" or has_japanese_kana(item["desc"])) else item["desc"]
         if not is_region_match(region, title, desc):
             continue
         norm = re.sub(r"[^가-힣a-zA-Z0-9]", "", title)[:18]
@@ -216,7 +234,8 @@ def summarize_with_gemini(articles: list[dict], api_key: str) -> list[dict]:
         "systemInstruction": {
             "parts": [{
                 "text": (
-                    "일본 3팀 브리핑 에디터입니다. 모든 title, summary, point를 자연스러운 한국어로만 반환하세요. "
+                    "일본 3팀 브리핑 에디터입니다. 일본어 원문이 있으면 반드시 자연스러운 한국어로 번역하고 "
+                    "모든 title, summary, point를 한국어로만 반환하세요. "
                     '[{"id":"...","title":"...","category":"재난·안전|날씨·교통|관광·수요","summary":"...","point":"..."}]'
                 )
             }]
@@ -312,12 +331,20 @@ def main() -> None:
     if gemini_key:
         new_articles = summarize_with_gemini(new_articles, gemini_key)
 
+    # 최종 가나 잔존 방지(Gemini가 실패하거나 원문을 남겼을 때 마지막 방어)
     for art in new_articles:
         for k in ("title", "summary", "point"):
             if has_japanese_kana(art.get(k, "")):
                 art[k] = translate_ja_to_ko(art[k])
         art["title"] = clean_title_text(art["title"])
 
+    # 차단 기사(도쿄전력 해킹 등)가 섞여 들어왔으면 제거
+    new_articles = [
+        a for a in new_articles
+        if not any(b.lower() in f"{a.get('title','')} {a.get('summary','')}".lower() for b in BLOCK_TERMS)
+    ]
+
+    # 기존 issues 날짜 키는 유지하고 오늘 날짜만 갱신
     issues[today_str] = {
         "issueLabel": format_issue_label(kst_today),
         "articles": new_articles,
