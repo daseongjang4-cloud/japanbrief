@@ -1,6 +1,115 @@
 {
-  "defaultDate": "2026-12-22",
+  "defaultDate": "2026-12-23",
   "issues": {
+    "2026-12-23": {
+      "issueLabel": "2026년 12월 23일 수요일",
+      "articles": [
+        {
+          "id": "tokyo-20261223-02",
+          "region": "tokyo",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "도쿄까지 전용기 7000만원…기업들이 비싼 항공료에도 전용기 타는 이유",
+          "summary": "도쿄까지 전용기 7000만원…기업들이 비싼 항공료에도 전용기 타는 이유 동아일보",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "동아일보",
+          "date": "2026-12-19",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUV1lQVi1yQW5fX0VYMVBRcC1uYWVoM3ZNWXQtZkZuXzFWMzFTQXhoc1paQy1wanZxT0o4QS14dmFJR2ljcVg2SklqZ052YjRoeHJjTnJJT1hqOFNyeGs3TVV5UUViMks2eV9DWGpkaW1pUWF5MkHSAWZBVV95cUxQSl9lRGZ3a21ramVvUXNWQmNVbERQd1dhaWJ3NXFNNUlSUUpFWWR5WVlTRWxYZnpSWW5SQXFHajRjandnMC1WRFJkd1VlSUtxTFk1ZUpjQ2VWYzlOd0VtMGNIU3BQWkE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261223-03",
+          "region": "tokyo",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "동일본 도쿄 23구 등, 적설 예보",
+          "summary": "동일본 도쿄 23구 등, 적설 예보 NHKニュース",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "NHKニュース",
+          "date": "2026-12-19",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBya2lrNXBkSTFNcW1xTnNNb0lfUEc0R2hnN1N6RkhGeHE3QWxMYW1kZWdwcGhOVE5UV1lrck5VNFlYNjdzVlpOdTdIWWpON2xTLWNRTmJYMkdQbDgtVWlWY2RQYUM?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261223-04",
+          "region": "tokyo",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "도쿄 대학 은행나무 가로수길",
+          "summary": "도쿄 대학 은행나무 가로수길 (Funliday)",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "Funliday",
+          "date": "2026-12-20",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1uaWE5dHkzenR4Y0tfRGJCSWR3VjE0N0pRdEM4Q1NzQjNUc2U3eEJBSkNJMVRmWVpRNXE4Z29kR3JKT24yMTVlcTQ5NUwzUnM0akZYeUsxNA?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261223-04",
+          "region": "tokyo",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "\"그리울 겁니다\"…日 나리타공항, 아시아나항공 마지막 비행 배웅",
+          "summary": "\"그리울 겁니다\"…日 나리타공항, 아시아나항공 마지막 비행 배웅 서울경제TV",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "서울경제TV",
+          "date": "2026-12-19",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9UQVBCazdaSlNUSGZHanJ1UGt1cWFLc1Bic0NTbGNoenhVMWRzcldaZ0dZa1BrSWZIa1I2WEJoWkZ0ZjN4TGJXaG9xNjFWd25KQWVXTnFtSUNfQ2hhSW9qbFgwYXA?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261223-02",
+          "region": "hokkaido",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "홋카이도 관광버스 화재…한국인 40여 명 긴급 대피",
+          "summary": "홋카이도 관광버스 화재…한국인 40여 명 긴급 대피 SBS 뉴스",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "SBS 뉴스",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1YZHZPTkxjbFJOajIyeXFvOVhnMzg3VlI4aTV4VlhqWEZYejl5MDRvRzkxdnZreVFSejhlbThlLVhDTThPRVZXbjFBOXNXcWdzOVVvbmJYcVZDVXdsUlA3WVlydWdEU3hZc2fSAWZBVV95cUxPanJhQVdLV1dveTY4TUlodV9jZkZONGpIcHV6U1lnUHRNdVZ6V3YxaVdTQ2p3dmd5MVB0WG95bFBCc0RsVzRlem5yVmd4OTJJYTQ2eGY3aU9JVkoyWGlSQ2czVjBCaVE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261223-03",
+          "region": "hokkaido",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "'한국 관광객 어쩌나'...홋카이도 강진에 '이것' 판매 5배 껑충",
+          "summary": "'한국 관광객 어쩌나'...홋카이도 강진에 '이것' 판매 5배 껑충 이데일리",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "이데일리",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOOTFTeGUwb2ZJeHp3NWdGWXphNWtWYkN4RW5Mb19vUGRkSWMwaWV2STlFeHpDLXY3TEUwV2pacEhNUVdRdG9qRTM1ZzFIWmxSUldpd3FvUGg2dVBta2hXdmlNVU1KT1M5RWZDeEhJaW9SaEowU2pmLUtlNEItcHVSSQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261223-04",
+          "region": "hokkaido",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "주말 나들이는 이곳으로! 홋카이도 주말 추천 겨울 이벤트 3선【2026년 12월 26일~27일】",
+          "summary": "주말 나들이는 이곳으로! 홋카이도 주말 추천 겨울 이벤트 3선【2026년 12월 26일~27일】 domingo.ne.jp",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "domingo.ne.jp",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9WMzA0a3ZiWTlNT3g2dkhsbENxbGNUcEo5bnhRZVg4U3paTG95U0ZScXZXeHVaOWNuRHptYzl1OWVKbUd4N0tVOXJKUjdVdlk?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261223-04",
+          "region": "hokkaido",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "제주도의회, 연말 일본 삿포로 3박4일 출장 ‘논란’",
+          "summary": "제주도의회, 연말 일본 삿포로 3박4일 출장 ‘논란’ 제주투데이",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "제주투데이",
+          "date": "2026-12-18",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1WTG9sM0RVNEgteWZaNHdvakNfbl9TbkVBVDZyS1hfUzMzOGVFbk8yTlRUTlFxZmtKenIxZnJlYTdISUhBUWlFLUw0TVp3d0FtRzh5NXM3T2wxYndYNWg0VEd1VmN4RjlYV2haVTBn?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    },
     "2026-12-22": {
       "issueLabel": "2026년 12월 22일 화요일",
       "articles": [
