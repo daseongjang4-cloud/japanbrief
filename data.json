@@ -5,6 +5,19 @@
       "issueLabel": "2026년 12월 22일 화요일",
       "articles": [
         {
+          "id": "tokyo-20261222-01",
+          "region": "tokyo",
+          "category": "관광·수요",
+          "lead": true,
+          "title": "하네다 공항에서 300엔의 캡슐 장난감을 돌리면…",
+          "summary": "하네다 공항에서 300엔의 캡슐 장난감을 돌리면…",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "[일본 현지] Yahoo!ニュース",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5YLVQyX212d2ptd281emYxUW8xZGNKa1l6cmlRV2pwQjZIRmluQlN2MmFZVVQ2aXdGeTNBVW9QQnloeEg2dVlQeXFJY1lOUnowVXpqUlFDeWRPdExKVHRZcTNxRmtOT2h1NWNmVS1aWm10WWhDMXFua3lGMHhyNTQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80"
+        },
+        {
           "id": "tokyo-20261222-02",
           "region": "tokyo",
           "category": "날씨·교통",
@@ -44,30 +57,17 @@
           "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"
         },
         {
-          "id": "tokyo-20261222-04",
-          "region": "tokyo",
-          "category": "관광·수요",
-          "lead": false,
-          "title": "日 여행 숙소, 사진·후기만 보고 골랐다간 큰일…‘이 번호’ 꼭 확인하세요 [핫이슈]",
-          "summary": "日 여행 숙소, 사진·후기만 보고 골랐다간 큰일…‘이 번호’ 꼭 확인하세요 [핫이슈] 서울신문",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "서울신문",
-          "date": "2026-12-22",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8yWl9NMmVwWkg2eXVJMEFyZTFTNDJBZXBmNzlPTUxzR0p0YzRqYUdaeC16T29nR01CM1Y2Qmk0Y1psMHlkam5NNWx3Rnpxbzh3Zmptb2ozUWlTQQ?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-02",
+          "id": "hokkaido-20261222-01",
           "region": "hokkaido",
-          "category": "관광·수요",
+          "category": "재난·안전",
           "lead": false,
-          "title": "눈을 맞으러 삿포로에 갔습니다",
-          "summary": "눈을 맞으러 삿포로에 갔습니다 보그 코리아 (Vogue Korea)",
+          "title": "발표중 “홋카이도·산리쿠 오키후발 지진 주의 정보”(IAT 이와테 아사히 TV)",
+          "summary": "발표중 “홋카이도·산리쿠 오키후발 지진 주의 정보”(IAT 이와테 아사히 TV) Yahoo!뉴스",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "보그 코리아 (Vogue Korea)",
-          "date": "2026-12-18",
-          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOam91TFFNV2VydGswMDkwTnJ2dGFjOTlSZnphU2hScE41TUZYVHpNb3JuWjRSRjhOb21lTWZNUDF3aFF2b3VqSWZpem1UYUFIcVNGdGhneU8wZnVabXdUUXg5YV8wd2NzYWNjQzA1cWd1VFJVSUZwTmtLcGZhRmU0WTI3NG11UGg0QzNqdjBiYTQ4NlJOeHY2QkY2eThJVGpMcEttc1g5eW5rTDFUeEJiRmtWMW5NV3ZlY1FqbmNsdldrT0h0dTNndWVRWHlQVnBXN3I5MFFSM1BjazFXdmdSRlVYYlJHUzM0Nm03Qg?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+          "source": "[일본 현지] Yahoo!ニュース",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBxdEhmYXpmMjRxYjEtN3lSbWdpcXBnRnpsVUYtQ1VkUmthbnA4ODMtSzhjSERTTWprT2ozQjlGLVhTc0hOQ2cyellTanZod1pMYkZNS28wcDNSZWFzSW9wWnR6UzBIY25JQUtGMXJ5cmNiR3ZKOTYtN1l0SkJyU3c?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "hokkaido-20261222-03",
@@ -83,30 +83,30 @@
           "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
         },
         {
-          "id": "hokkaido-20261222-03",
+          "id": "hokkaido-20261222-04",
           "region": "hokkaido",
-          "category": "재난·안전",
+          "category": "관광·수요",
           "lead": false,
-          "title": "'한국 관광객 어쩌나'...홋카이도 강진에 '이것' 판매 5배 껑충",
-          "summary": "'한국 관광객 어쩌나'...홋카이도 강진에 '이것' 판매 5배 껑충 이데일리",
+          "title": "제주도의회, 연말 일본 삿포로 3박4일 출장 ‘논란’",
+          "summary": "제주도의회, 연말 일본 삿포로 3박4일 출장 ‘논란’ 제주투데이",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "이데일리",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOOTFTeGUwb2ZJeHp3NWdGWXphNWtWYkN4RW5Mb19vUGRkSWMwaWV2STlFeHpDLXY3TEUwV2pacEhNUVdRdG9qRTM1ZzFIWmxSUldpd3FvUGg2dVBta2hXdmlNVU1KT1M5RWZDeEhJaW9SaEowU2pmLUtlNEItcHVSSQ?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
+          "source": "제주투데이",
+          "date": "2026-12-18",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1WTG9sM0RVNEgteWZaNHdvakNfbl9TbkVBVDZyS1hfUzMzOGVFbk8yTlRUTlFxZmtKenIxZnJlYTdISUhBUWlFLUw0TVp3d0FtRzh5NXM3T2wxYndYNWg0VEd1VmN4RjlYV2haVTBn?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "hokkaido-20261222-04",
           "region": "hokkaido",
           "category": "관광·수요",
           "lead": false,
-          "title": "가방 속 '시한폭탄'...하늘 집어삼킨 검은 연기 [자막뉴스]",
-          "summary": "가방 속 '시한폭탄'...하늘 집어삼킨 검은 연기 [자막뉴스] YTN",
+          "title": "베트남 하노이-호치민, ‘세계서 가장 붐비는 하늘길’ 국내선 4위…英OAG",
+          "summary": "베트남 하노이-호치민, ‘세계서 가장 붐비는 하늘길’ 국내선 4위…英OAG 인사이드비나",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "YTN",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE40QmxoaDJRNjdCWTFkY1Zrb203ck5jeThmazlCRzdjNkJJNUJVcFYwYXpmMUg1SWx3eTNjdEJIVTVPdFhySExBbmU2azhFYVBuWTM2U0Rzb00wY2tWbTZBSUxoTFBwTTNLckhaY3Q0UlJVZGJWUkE?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+          "source": "인사이드비나",
+          "date": "2026-12-18",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9xcU80R2psLWRBcU0yOVZRazZmaHpXLW4xNFlTdFBjNGNiNmVCdDFjOFdUVmwzREdnblBTSlhmYmNkc01GOVo2ZzBqOHc2QUxSeXJQR2Q3SWtHS3ltVU5kTnpKaHd4azVEME9kbw?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
         }
       ]
     }
