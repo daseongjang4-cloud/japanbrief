@@ -13,7 +13,7 @@
           "summary": "관동에서 또 눈인가…크리스마스 25일(금) 밤은 넓게 비, 26일(토)는 내륙 중심에 눈의 예상",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
           "source": "[일본 현지] Yahoo!ニュース",
-          "date": "2026-12-22",
+          "date": "2026-12-21",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBEaTNXR0lYaUYzeHB3R3FNLUdrOVhLcVUzZWVKdWN4UVdaaFFCS3V6ZC0zanltZkg0MERfQk1jOWVPUTRsYUlNaDR1WkRWcXR6bkJ2Q3pDcWxuSVdDSkJSX0JlZjRHenA5ekg1d1ZiS2J6Y3praWsyZUZMMzctRGM?oc=5",
           "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80"
         },
@@ -52,7 +52,7 @@
           "summary": "\"큰 게 온다, 즉시 대피할 준비\" 정부 경고…홋카이도서 도쿄까지 초긴장 아시아경제",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
           "source": "아시아경제",
-          "date": "2026-12-22",
+          "date": "2026-12-21",
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zS2xsMnZHM1ZNVG0ydEFIaHJ1WGFVaUYxcTNqbkgzTTJzRklvVnZYQWFuclFZMG5FUkEyblZ4aUEwd2I1UDM0c2YxOGVYTmpBMUh0dXZreUNrc0cwb0hyTQ?oc=5",
           "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"
         },
@@ -72,6 +72,19 @@
         {
           "id": "hokkaido-20261222-03",
           "region": "hokkaido",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "한국인 1~3일 해외 항공권 검색 49% 늘어…삿포로는 91% 증가",
+          "summary": "한국인 1~3일 해외 항공권 검색 49% 늘어…삿포로는 91% 증가 뉴스탭",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "뉴스탭",
+          "date": "2026-12-20",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1pUk9IaUJpVXVXTkNKYUcxQkowRkc3eTlUR2dSR2pVTFVCb1hONW9QNkcxNThzRmxTVzNsQ3dfSGhYZTZrTlFIZ1FlN0h5dnhYYlRxZ3JlTTNhRjNSVFB1bGVyRFp3NTV6M08wcA?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-04",
+          "region": "hokkaido",
           "category": "재난·안전",
           "lead": false,
           "title": "홋카이도 관광버스 화재…한국인 40여 명 긴급 대피",
@@ -85,27 +98,14 @@
         {
           "id": "hokkaido-20261222-04",
           "region": "hokkaido",
-          "category": "관광·수요",
-          "lead": false,
-          "title": "SNOW SLIDE PARK（삿포로시）| Domingo",
-          "summary": "SNOW SLIDE PARK（삿포로시）| Domingo domingo.ne.jp",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "domingo.ne.jp",
-          "date": "2026-12-19",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ZUWQtZFRRbzZiZmVVaFg4SGpfZzU2Y1RybmJxcUh2UVo1aDVRYzFTZVVIZS1FaDdkd3h5VjRrOUdaTXJ5VW41VjkzLWg?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-04",
-          "region": "hokkaido",
           "category": "재난·안전",
           "lead": false,
-          "title": "日홋카이도 관광버스 화재, 40여명 대피…한국인 확인 안돼",
-          "summary": "日홋카이도 관광버스 화재, 40여명 대피…한국인 확인 안돼 동아일보",
+          "title": "'한국 관광객 어쩌나'...홋카이도 강진에 '이것' 판매 5배 껑충",
+          "summary": "'한국 관광객 어쩌나'...홋카이도 강진에 '이것' 판매 5배 껑충 이데일리",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "동아일보",
+          "source": "이데일리",
           "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1HQmFzVktubXdyMHIwdFBkOFdURFhIUWpFMVQwTHRKbzdlQ3J5aVRZODc4VDFKZ0pORlc2VFpsMEhBTUE5bWVTV3Rnd3ZIZ290ZjY5RzVZSUprSlpSSzQxTTh2QkVGWFpodWtUU3ZmUHZnOW_SAWZBVV95cUxQWXBXQUg2QlFDWlF4cTNJTFVWNFRaV3BMcF9Jdmx4VEdodkZZNTNxQWttODdaYVJ1aThoZFloSV9QLWxkOEdOTHM5UWJTX0lyX2pObXV1SE52RmRoR0ZoNjdFcUlfN1E?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOOTFTeGUwb2ZJeHp3NWdGWXphNWtWYkN4RW5Mb19vUGRkSWMwaWV2STlFeHpDLXY3TEUwV2pacEhNUVdRdG9qRTM1ZzFIWmxSUldpd3FvUGg2dVBta2hXdmlNVU1KT1M5RWZDeEhJaW9SaEowU2pmLUtlNEItcHVSSQ?oc=5",
           "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
         }
       ]
