@@ -5,72 +5,46 @@
       "issueLabel": "2026년 12월 22일 화요일",
       "articles": [
         {
-          "id": "tokyo-20261222-01",
+          "id": "tokyo-20261222-02",
           "region": "tokyo",
           "category": "날씨·교통",
-          "lead": true,
+          "lead": false,
           "title": "\"그리울 겁니다\"…日 나리타공항, 아시아나항공 마지막 비행 배웅",
           "summary": "\"그리울 겁니다\"…日 나리타공항, 아시아나항공 마지막 비행 배웅 서울경제TV",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
           "source": "서울경제TV",
           "date": "2026-12-19",
           "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9UQVBCazdaSlNUSGZHanJ1UGt1cWFLc1Bic0NTbGNoenhVMWRzcldaZ0dZa1BrSWZIa1I2WEJoWkZ0ZjN4TGJXaG9xNjFWd25KQWVXTnFtSUNfQ2hhSW9qbFgwYXA?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80"
+          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
         },
         {
-          "id": "tokyo-20261222-02",
+          "id": "tokyo-20261222-03",
           "region": "tokyo",
-          "category": "관광·수요",
+          "category": "상품·채널",
           "lead": false,
-          "title": "도쿄까지 전용기 7000만원…기업들이 비싼 항공료에도 전용기 타는 이유",
-          "summary": "도쿄까지 전용기 7000만원…기업들이 비싼 항공료에도 전용기 타는 이유 동아일보",
+          "title": "일본 사찰 지붕이 시계로···'1차 조기 매진' 키와메 도쿄, 내년 2월 2차 사전 예약",
+          "summary": "일본 사찰 지붕이 시계로···'1차 조기 매진' 키와메 도쿄, 내년 2월 2차 사전 예약 캠페인 인사이트",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "동아일보",
-          "date": "2026-12-19",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUV1lQVi1yQW5fX0VYMVBRcC1uYWVoM3ZNWXQtZkZuXzFWMzFTQXhoc1paQy1wanZxT0o4QS14dmFJR2ljcVg2SklqZ052YjRoeHJjTnJJT1hqOFNyeGs3TVV5UUViMks2eV9DWGpkaW1pUWF5MkHSAWZBVV95cUxQSl9lRGZ3a21ramVvUXNWQmNVbERQd1dhaWJ3NXFNNUlSUUpFWWR5WVlTRWxYZnpSWW5SQXFHajRjandnMC1WRFJkd1VlSUtxTFk1ZUpjQ2VWYzlOd0VtMGNIU3BQWkE?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
+          "source": "캠페인 인사이트",
+          "date": "2026-12-20",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5MMDBkaG1XYjdabVo0WjhHSEVKeU5oNUxhYWthTklpZGtjMHFISjRPTV9lankza3hOVDFsaWFlN1RrbWlKZUFaOEFyOEc1blN5WVdSRjRrbnJPc2pWQnVJbDlyZDVacF9OUGF0TEFVblFQXzZi?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "tokyo-20261222-04",
           "region": "tokyo",
-          "category": "관광·수요",
-          "lead": false,
-          "title": "[뉴스초점] ‘색동날개’ 아시아나 38년만의 착륙···도쿄서 시작돼 도쿄로 끝난 마지막 비행",
-          "summary": "[뉴스초점] ‘색동날개’ 아시아나 38년만의 착륙···도쿄서 시작돼 도쿄로 끝난 마지막 비행 https://www.theleader.co.kr/",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "주요 언론",
-          "date": "2026-12-17",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9OQ0JneUZ6ejNNcnhLRGQycG54Sm1aeHFqZHVsQW4tRG84V3VUWWZPWTZFWGtYM3ZOUG0xcVY4SVFBT0VkSDYtN0RiVDVhMTE0LVB2Qi1qOGM0bVJEcmk2RE5HNE90emp6VkpYbnlB?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-01",
-          "region": "hokkaido",
           "category": "재난·안전",
           "lead": false,
-          "title": "홋카이도 관광버스 화재…한국인 40여 명 긴급 대피",
-          "summary": "홋카이도 관광버스 화재…한국인 40여 명 긴급 대피 SBS 뉴스",
+          "title": "\"큰 게 온다, 즉시 대피할 준비\" 정부 경고…홋카이도서 도쿄까지 초긴장",
+          "summary": "\"큰 게 온다, 즉시 대피할 준비\" 정부 경고…홋카이도서 도쿄까지 초긴장 아시아경제",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "SBS 뉴스",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1YZHZPTkxjbFJOajIyeXFvOVhnMzg3VlI4aTV4VlhqWEZYejl5MDRvRzkxdnZreVFSejhlbThlLVhDTThPRVZXbjFBOXNXcWdzOVVvbmJYcVZDVXdsUlA3WVlydWdEU3hZc2fSAWZBVV95cUxPanJhQVdLV1dveTY4TUlodV9jZkZONGpIcHV6U1lnUHRNdVZ6V3YxaVdTQ2p3dmd5MVB0WG95bFBCc0RsVzRlem5yVmd4OTJJYTQ2eGY3aU9JVkoyWGlSQ2czVjBCaVE?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
+          "source": "아시아경제",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zS2xsMnZHM1ZNVG0ydEFIaHJ1WGFVaUYxcTNqbkgzTTJzRklvVnZYQWFuclFZMG5FUkEyblZ4aUEwd2I1UDM0c2YxOGVYTmpBMUh0dXZreUNrc0cwb0hyTQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "hokkaido-20261222-02",
-          "region": "hokkaido",
-          "category": "재난·안전",
-          "lead": false,
-          "title": "'한국 관광객 어쩌나'...홋카이도 강진에 '이것' 판매 5배 껑충",
-          "summary": "'한국 관광객 어쩌나'...홋카이도 강진에 '이것' 판매 5배 껑충 이데일리",
-          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "이데일리",
-          "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOOTFTeGUwb2ZJeHp3NWdGWXphNWtWYkN4RW5Mb19vUGRkSWMwaWV2STlFeHpDLXY3TEUwV2pacEhNUVdRdG9qRTM1ZzFIWmxSUldpd3FvUGg2dVBta2hXdmlNVU1KT1M5RWZDeEhJaW9SaEowU2pmLUtlNEItcHVSSQ?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261222-03",
           "region": "hokkaido",
           "category": "관광·수요",
           "lead": false,
@@ -83,17 +57,30 @@
           "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
         },
         {
+          "id": "hokkaido-20261222-03",
+          "region": "hokkaido",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "한국인 1~3일 해외 항공권 검색 49% 늘어…삿포로는 91% 증가",
+          "summary": "한국인 1~3일 해외 항공권 검색 49% 늘어…삿포로는 91% 증가 뉴스탭",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "뉴스탭",
+          "date": "2026-12-20",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1pUk9IaUJpVXVXTkNKYUcxQkowRkc3eTlUR2dSR2pVTFVCb1hONW9QNkcxNThzRmxTVzNsQ3dfSGhYZTZrTlFIZ1FlN0h5dnhYYlRxZ3JlTTNhRjNSVFB1bGVyRFp3NTV6M08wcA?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
+        },
+        {
           "id": "hokkaido-20261222-04",
           "region": "hokkaido",
-          "category": "관광·수요",
+          "category": "재난·안전",
           "lead": false,
-          "title": "SNOW SLIDE PARK（삿포로시）| Domingo",
-          "summary": "SNOW SLIDE PARK（삿포로시）| Domingo domingo.ne.jp",
+          "title": "홋카이도 관광버스 화재…한국인 40여 명 긴급 대피",
+          "summary": "홋카이도 관광버스 화재…한국인 40여 명 긴급 대피 SBS 뉴스",
           "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
-          "source": "domingo.ne.jp",
-          "date": "2026-12-19",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ZUWQtZFRRbzZiZmVVaFg4SGpfZzU2Y1RybmJxcUh2UVo1aDVRYzFTZVVIZS1FaDdkd3h5VjRrOUdaTXJ5VW41VjkzLWg?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
+          "source": "SBS 뉴스",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1YZHZPTkxjbFJOajIyeXFvOVhnMzg3VlI4aTV4VlhqWEZYejl5MDRvRzkxdnZreVFSejhlbThlLVhDTThPRVZXbjFBOXNXcWdzOVVvbmJYcVZDVXdsUlA3WVlydWdEU3hZc2fSAWZBVV95cUxPanJhQVdLV1dveTY4TUlodV9jZkZONGpIcHV6U1lnUHRNdVZ6V3YxaVdTQ2p3dmd5MVB0WG95bFBCc0RsVzRlem5yVmd4OTJJYTQ2eGY3aU9JVkoyWGlSQ2czVjBCaVE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
         }
       ]
     }
