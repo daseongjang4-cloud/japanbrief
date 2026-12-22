@@ -27,8 +27,6 @@ THUMB_POOLS = {
         "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=900&q=80",
     ],
     "hokkaido": [
         "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80",
@@ -39,8 +37,6 @@ THUMB_POOLS = {
         "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1518182170546-07661fd94a44?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80",
     ],
     "transport": [
         "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80",
@@ -54,18 +50,19 @@ THUMB_POOLS = {
     ],
 }
 
-RSS_QUERIES = {
-    "tokyo": {
-        "ko_main": "(도쿄 OR 간토 OR 나리타 OR 하네다) (항공 OR 노선 OR 예약 OR 숙박 OR 적설 OR 결항 OR 회항 OR 운휴 OR 관광) -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -팬미팅 -성료 -기고 -여행기 -에세이 -내슈빌 -테네시 -애틀랜타 -베트남 -하노이 -호치민 when:2d",
-        "ko_disaster": "(도쿄 OR 간토 OR 난카이) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) -해킹 -유출 -기고 -여행기 when:2d",
-        "ja": "(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 観光 OR 雪 OR 運休 OR 地震 OR 津波) -ハッキング -情報漏洩 -東電 when:2d",
-    },
-    "hokkaido": {
-        "ko_main": "(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루 OR 아사히카와) (항공 OR 노선 OR 예약 OR 관광 OR 눈축제 OR 온천 OR 폭설 OR 결항) -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -기고 -여행기 -에세이 -베트남 -하노이 -호치민 when:2d",
-        "ko_disaster": "(북해도 OR 홋카이도 OR 구시로) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) -해킹 -유출 -기고 -여행기 when:2d",
-        "ja": "(北海道 OR 札幌 OR 新千歳) (観光 OR 雪まつり OR 空港 OR 運休 OR 地震 OR 津波) -ハッキング -情報漏洩 when:2d",
-    },
-}
+def build_queries(window: str) -> dict:
+    return {
+        "tokyo": {
+            "ko_main": f"(도쿄 OR 간토 OR 나리타 OR 하네다) (항공 OR 노선 OR 적설 OR 결항 OR 회항 OR 운휴 OR 입국 OR 치안 OR 정책) -호텔추천 -숙소추천 -브런치 -인터뷰 -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -팬미팅 -성료 -기고 -여행기 -에세이 -베트남 -하노이 -호치민 when:{window}",
+            "ko_disaster": f"(도쿄 OR 간토 OR 난카이) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) -해킹 -유출 -기고 -여행기 -인터뷰 when:{window}",
+            "ja": f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策) -ハッキング -情報漏洩 -東電 -インタビュー when:{window}",
+        },
+        "hokkaido": {
+            "ko_main": f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루 OR 아사히카와) (항공 OR 노선 OR 폭설 OR 결항 OR 운휴 OR 입국 OR 안전 OR 정책) -호텔추천 -숙소추천 -브런치 -인터뷰 -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -기고 -여행기 -에세이 -베트남 -하노이 -호치민 when:{window}",
+            "ko_disaster": f"(북해도 OR 홋카이도 OR 구시로) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) -해킹 -유출 -기고 -여행기 -인터뷰 when:{window}",
+            "ja": f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策) -ハッキング -情報漏洩 -インタビュー when:{window}",
+        },
+    }
 
 REGION_STRICT_TERMS = {
     "tokyo": ["도쿄", "동경", "관동", "나리타", "하네다", "요코하마", "치바", "東京", "関東", "成田", "羽田"],
@@ -73,6 +70,9 @@ REGION_STRICT_TERMS = {
 }
 
 BLOCK_TERMS = [
+    # 호텔·숙박 추천 / 블로그·인터뷰·의전성 잡음
+    "호텔 추천", "숙소 추천", "리조트 추천", "브런치", "인터뷰", "관계인구", "우호협력", "교류 방문",
+    # 기존 차단
     "부산~", "부산-", "김해~", "김해-", "영남권", "팬미팅", "토크쇼", "열애", "결혼", "김필",
     "콘서트", "버스킹", "성료", "내한", "아이돌", "팬콘", "하츠웨이브", "박형식",
     "해킹", "유출", "명단", "도쿄전력", "법률사무소", "핵물질", "ハッキング", "漏洩", "東電",
@@ -80,6 +80,8 @@ BLOCK_TERMS = [
     "내슈빌", "테네시", "애틀랜타",
     "베트남", "하노이", "호치민", "다낭", "인사이드비나", "OAG",
 ]
+
+BLOCK_DOMAINS = {"brunch.co.kr", "medium.com", "domingo.ne.jp"}
 
 DAYS_KR = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
 HEADERS = {
@@ -127,9 +129,14 @@ def has_untranslated_foreign(text: str) -> bool:
     return bool(re.search(r"[A-Za-z]{5,}", stripped))
 
 
-def is_blocked(text: str) -> bool:
+def is_blocked(text: str, url: str = "") -> bool:
     low = (text or "").lower()
-    return any(b.lower() in low for b in BLOCK_TERMS)
+    if any(b.lower() in low for b in BLOCK_TERMS):
+        return True
+    dom = extract_domain(url)
+    if dom in BLOCK_DOMAINS:
+        return True
+    return False
 
 
 def is_disaster_item(title: str, desc: str) -> bool:
@@ -196,7 +203,7 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 20) -> list[
             link = (node.findtext("link") or "").strip()
             pub_raw = (node.findtext("pubDate") or "").strip()
             desc = clean_text(node.findtext("description") or "")
-            if is_blocked(f"{raw_title} {desc}"):
+            if is_blocked(f"{raw_title} {desc}", link):
                 continue
             source_el = node.find("source")
             source = normalize_source(source_el.text if source_el is not None else "", lang)
@@ -222,7 +229,7 @@ def classify_category(text: str) -> str:
         return "날씨·교통"
     if any(k in text for k in ["예약", "가격", "할인", "패키지", "판매", "전용기"]):
         return "상품·채널"
-    if any(k in text for k in ["안보", "외교", "경보", "대사관", "규제"]):
+    if any(k in text for k in ["안보", "외교", "경보", "대사관", "규제", "정책", "치안"]):
         return "지정학·안보"
     return "관광·수요"
 
@@ -269,13 +276,11 @@ def pick_thumbnail(region: str, seed: str, used: set[str], cat: str, historical_
     all_pool = primary + THUMB_POOLS["tokyo"] + THUMB_POOLS["hokkaido"]
     idx = int(hashlib.md5(seed.encode("utf-8")).hexdigest(), 16) % len(all_pool)
 
-    # 1순위: 오늘 미사용 + 최근 3일 미사용
     for i in range(len(all_pool)):
         cand = all_pool[(idx + i) % len(all_pool)]
         if cand not in used and cand not in historical_thumbs:
             used.add(cand)
             return cand
-    # 2순위: 오늘 미사용
     for i in range(len(all_pool)):
         cand = all_pool[(idx + i) % len(all_pool)]
         if cand not in used:
@@ -366,7 +371,7 @@ def pick_region_balanced(
 
     def can_take(item: dict, prefer_new_cat: bool) -> bool:
         nonlocal disaster_cnt, ja_cnt
-        if item["url"] in seen_urls:
+        if item["url"] in seen_urls or is_blocked(f"{item['title']} {item['desc']}", item["url"]):
             return False
         if not is_region_match(region, item["title"], item["desc"]):
             return False
@@ -457,24 +462,23 @@ def main() -> None:
     seen_urls = set(past_urls)
     seen_clusters = set(past_clusters)
 
+    q2 = build_queries("2d")
+    q4 = build_queries("4d")
+
     tokyo_ko = (
-        fetch_google_rss(RSS_QUERIES["tokyo"]["ko_main"], "ko", 20)
-        + fetch_google_rss(RSS_QUERIES["tokyo"]["ko_disaster"], "ko", 10)
+        fetch_google_rss(q2["tokyo"]["ko_main"], "ko", 20)
+        + fetch_google_rss(q2["tokyo"]["ko_disaster"], "ko", 10)
     )
-    tokyo_ja = fetch_google_rss(RSS_QUERIES["tokyo"]["ja"], "ja", 15)
+    tokyo_ja = fetch_google_rss(q2["tokyo"]["ja"], "ja", 15)
 
     hokkaido_ko = (
-        fetch_google_rss(RSS_QUERIES["hokkaido"]["ko_main"], "ko", 20)
-        + fetch_google_rss(RSS_QUERIES["hokkaido"]["ko_disaster"], "ko", 10)
+        fetch_google_rss(q2["hokkaido"]["ko_main"], "ko", 20)
+        + fetch_google_rss(q2["hokkaido"]["ko_disaster"], "ko", 10)
     )
-    hokkaido_ja = fetch_google_rss(RSS_QUERIES["hokkaido"]["ja"], "ja", 15)
+    hokkaido_ja = fetch_google_rss(q2["hokkaido"]["ja"], "ja", 15)
 
     tokyo_picked = pick_region_balanced("tokyo", tokyo_ko, tokyo_ja, seen_titles, seen_urls, seen_clusters, past_domains)
     hokkaido_picked = pick_region_balanced("hokkaido", hokkaido_ko, hokkaido_ja, seen_titles, seen_urls, seen_clusters, past_domains)
-
-    if not tokyo_picked and not hokkaido_picked:
-        print("[WARN] 신규 수집 결과 없음 — 기존 데이터 유지")
-        return
 
     new_articles = []
     used_thumbs: set[str] = set()
@@ -498,7 +502,7 @@ def main() -> None:
             })
 
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if gemini_key:
+    if gemini_key and new_articles:
         new_articles = gemini_translate_and_summarize(new_articles, gemini_key)
 
     clean_articles = []
@@ -512,7 +516,7 @@ def main() -> None:
             if has_kana(art.get(k, "")):
                 art[k] = translate_ja_fallback(art[k])
         blob = f"{art.get('title', '')} {art.get('summary', '')}"
-        if is_blocked(blob) or has_untranslated_foreign(art.get("title", "")):
+        if is_blocked(blob, art.get("url", "")) or has_untranslated_foreign(art.get("title", "")):
             continue
         nt = norm_title(art.get("title", ""))
         cluster = event_cluster_key(art.get("title", ""))
@@ -535,13 +539,16 @@ def main() -> None:
     for art in clean_articles:
         by_region.setdefault(art.get("region", "tokyo"), []).append(art)
 
+    # 8건(권역별 4건) 미달 시 when:4d 풀까지 확장해 과거 중복 없이 보충
     fallback_pools = {
-        "tokyo": sorted(tokyo_ko + tokyo_ja, key=lambda x: 1 if extract_domain(x.get("url", "")) in past_domains else 0),
-        "hokkaido": sorted(hokkaido_ko + hokkaido_ja, key=lambda x: 1 if extract_domain(x.get("url", "")) in past_domains else 0),
+        "tokyo": tokyo_ko + tokyo_ja + fetch_google_rss(q4["tokyo"]["ko_main"], "ko", 20) + fetch_google_rss(q4["tokyo"]["ja"], "ja", 15),
+        "hokkaido": hokkaido_ko + hokkaido_ja + fetch_google_rss(q4["hokkaido"]["ko_main"], "ko", 20) + fetch_google_rss(q4["hokkaido"]["ja"], "ja", 15),
     }
+
     for region in ("tokyo", "hokkaido"):
         cur = by_region[region]
-        for item in fallback_pools[region]:
+        pool = sorted(fallback_pools[region], key=lambda x: 1 if extract_domain(x.get("url", "")) in past_domains else 0)
+        for item in pool:
             if len(cur) >= 4:
                 break
             if item["url"] in used_urls_final:
@@ -550,7 +557,7 @@ def main() -> None:
             desc_ko = translate_ja_fallback(item["desc"]) if has_kana(item["desc"]) else item["desc"]
             if not is_region_match(region, title_ko, desc_ko):
                 continue
-            if is_blocked(f"{title_ko} {desc_ko}") or has_untranslated_foreign(title_ko):
+            if is_blocked(f"{title_ko} {desc_ko}", item["url"]) or has_untranslated_foreign(title_ko):
                 continue
             nt = norm_title(title_ko)
             if not nt or nt in used_titles_final:
@@ -585,7 +592,7 @@ def main() -> None:
 
     final_articles = by_region["tokyo"][:4] + by_region["hokkaido"][:4]
     if not final_articles:
-        print("[WARN] 최근 3일 기사와 겹치지 않는 신규 기사가 없어 기존 데이터를 유지합니다.")
+        print("[WARN] 조건을 만족하는 신규 기사가 없어 기존 데이터를 유지합니다.")
         return
 
     issues[today_str] = {
