@@ -193,6 +193,24 @@ def pick_thumbnail(region: str, seed: str, used: set[str], cat: str) -> str:
     return pool[idx]
 
 
+def translate_ja_fallback(text: str) -> str:
+    if not text or not has_kana(text):
+        return text
+    q = urllib.parse.quote(text[:400])
+    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=ko&dt=t&q={q}"
+    try:
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        if isinstance(data, list) and data and isinstance(data[0], list):
+            out = "".join(part[0] for part in data[0] if part and part[0]).strip()
+            if out:
+                return clean_text(out)
+    except Exception:
+        pass
+    return text
+
+
 def gemini_translate_and_summarize(articles: list[dict], api_key: str) -> list[dict]:
     if not api_key or not articles:
         return articles
@@ -261,19 +279,16 @@ def pick_region_balanced(region: str, ko_pool: list[dict], ja_pool: list[dict], 
         picked.append(dict(item))
         return True
 
-    # 1) 일본어 기사 최소 1~2건 먼저 확보
     for item in ja_pool:
         if ja_cnt >= JA_MIN_PER_REGION or len(picked) >= 4:
             break
         can_take(item, prefer_new_cat=False)
 
-    # 2) 한국어 기사에서 카테고리 중복을 피하며 채우기
     for item in ko_pool:
         if len(picked) >= 4:
             break
         can_take(item, prefer_new_cat=True)
 
-    # 3) 남은 슬롯은 한국어 -> 일본어 순으로 채우기
     for item in (ko_pool + ja_pool):
         if len(picked) >= 4:
             break
@@ -352,9 +367,13 @@ def main() -> None:
     if gemini_key:
         new_articles = gemini_translate_and_summarize(new_articles, gemini_key)
 
+    # 1차 필터링 + 일본어 가나 폴백 번역
     clean_articles = []
     region_disaster_counts = {"tokyo": 0, "hokkaido": 0}
     for art in new_articles:
+        for k in ("title", "summary", "point"):
+            if has_kana(art.get(k, "")):
+                art[k] = translate_ja_fallback(art[k])
         blob = f"{art.get('title', '')} {art.get('summary', '')}"
         if is_blocked(blob):
             continue
@@ -367,20 +386,60 @@ def main() -> None:
             region_disaster_counts[reg] = region_disaster_counts.get(reg, 0) + 1
         clean_articles.append(art)
 
-    if not clean_articles:
+    # 권역별 4건 보충(사후 필터로 빠진 슬롯 채우기)
+    by_region = {"tokyo": [], "hokkaido": []}
+    for art in clean_articles:
+        by_region.setdefault(art.get("region", "tokyo"), []).append(art)
+
+    used_urls = {a.get("url") for a in clean_articles}
+    fallback_pools = {
+        "tokyo": tokyo_ko + tokyo_ja,
+        "hokkaido": hokkaido_ko + hokkaido_ja,
+    }
+    for region in ("tokyo", "hokkaido"):
+        cur = by_region[region]
+        for item in fallback_pools[region]:
+            if len(cur) >= 4:
+                break
+            if item["url"] in used_urls:
+                continue
+            title_ko = translate_ja_fallback(item["title"]) if has_kana(item["title"]) else item["title"]
+            desc_ko = translate_ja_fallback(item["desc"]) if has_kana(item["desc"]) else item["desc"]
+            if is_blocked(f"{title_ko} {desc_ko}"):
+                continue
+            if has_kana(title_ko) or has_kana(desc_ko):
+                continue
+            cat = classify_category(f"{title_ko} {desc_ko}")
+            used_urls.add(item["url"])
+            cur.append({
+                "id": f"{region}-{today_str.replace('-', '')}-{len(cur)+1:02d}",
+                "region": region,
+                "category": cat,
+                "lead": region == "tokyo" and len(cur) == 0,
+                "title": title_ko,
+                "summary": desc_ko if len(desc_ko) >= 25 else f"{title_ko} ({item['source']})",
+                "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+                "source": item["source"],
+                "date": item["date"],
+                "url": item["url"],
+                "thumbnail": pick_thumbnail(region, f"{today_str}-{region}-{title_ko}", used_thumbs, cat),
+            })
+
+    final_articles = by_region["tokyo"][:4] + by_region["hokkaido"][:4]
+    if not final_articles:
         print("[WARN] 번역/필터 통과 기사가 없어 기존 데이터를 유지합니다.")
         return
 
     issues[today_str] = {
         "issueLabel": format_issue_label(kst_today),
-        "articles": clean_articles,
+        "articles": final_articles,
     }
     sorted_dates = sorted(issues.keys(), reverse=True)[:MAX_ARCHIVE_DAYS]
     data["defaultDate"] = sorted_dates[0]
     data["issues"] = {d: issues[d] for d in sorted_dates}
 
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] {today_str} 업데이트 완료 (총 {len(clean_articles)}건)")
+    print(f"[OK] {today_str} 업데이트 완료 (총 {len(final_articles)}건)")
 
 
 if __name__ == "__main__":
