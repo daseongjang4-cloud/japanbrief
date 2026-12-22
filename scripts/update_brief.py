@@ -12,6 +12,7 @@ from pathlib import Path
 
 DATA_PATH = Path("data.json")
 MAX_ARCHIVE_DAYS = 30
+RECENT_PENALTY_DAYS = 3
 MAX_DISASTER_PER_REGION = 2
 JA_MIN_PER_REGION = 1
 JA_MAX_PER_REGION = 2
@@ -24,6 +25,10 @@ THUMB_POOLS = {
         "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=900&q=80",
     ],
     "hokkaido": [
         "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80",
@@ -32,14 +37,23 @@ THUMB_POOLS = {
         "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1518182170546-07661fd94a44?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80",
+    ],
+    "transport": [
+        "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&w=900&q=80",
     ],
     "quake": [
         "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=900&q=80",
     ],
 }
 
-# when:5d -> when:2d 로 축소하여 최신 기사만 수집
 RSS_QUERIES = {
     "tokyo": {
         "ko_main": "(도쿄 OR 간토 OR 나리타 OR 하네다) (항공 OR 노선 OR 예약 OR 숙박 OR 적설 OR 결항 OR 회항 OR 운휴 OR 관광) -부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -팬미팅 -성료 -기고 -여행기 -에세이 -내슈빌 -테네시 -애틀랜타 -베트남 -하노이 -호치민 when:2d",
@@ -92,6 +106,14 @@ def clean_text(text: str) -> str:
 
 def norm_title(title: str) -> str:
     return re.sub(r"[^가-힣a-zA-Z0-9]", "", (title or "").lower())[:18]
+
+
+def extract_domain(url: str) -> str:
+    try:
+        host = urllib.parse.urlparse(url or "").netloc.lower()
+        return host.removeprefix("www.")
+    except Exception:
+        return ""
 
 
 def has_kana(text: str) -> bool:
@@ -236,23 +258,38 @@ def fetch_og_image(article_url: str) -> str:
         return ""
 
 
-def pick_thumbnail(region: str, seed: str, used: set[str], cat: str) -> str:
-    pool = (THUMB_POOLS["quake"] if cat == "재난·안전" else THUMB_POOLS[region]) + THUMB_POOLS[region]
-    idx = int(hashlib.md5(seed.encode("utf-8")).hexdigest(), 16) % len(pool)
-    for i in range(len(pool)):
-        cand = pool[(idx + i) % len(pool)]
+def pick_thumbnail(region: str, seed: str, used: set[str], cat: str, historical_thumbs: set[str]) -> str:
+    if cat == "재난·안전":
+        primary = THUMB_POOLS["quake"] + THUMB_POOLS[region]
+    elif cat == "날씨·교통":
+        primary = THUMB_POOLS["transport"] + THUMB_POOLS[region]
+    else:
+        primary = THUMB_POOLS[region] + THUMB_POOLS["transport"]
+
+    all_pool = primary + THUMB_POOLS["tokyo"] + THUMB_POOLS["hokkaido"]
+    idx = int(hashlib.md5(seed.encode("utf-8")).hexdigest(), 16) % len(all_pool)
+
+    # 1순위: 오늘 미사용 + 최근 3일 미사용
+    for i in range(len(all_pool)):
+        cand = all_pool[(idx + i) % len(all_pool)]
+        if cand not in used and cand not in historical_thumbs:
+            used.add(cand)
+            return cand
+    # 2순위: 오늘 미사용
+    for i in range(len(all_pool)):
+        cand = all_pool[(idx + i) % len(all_pool)]
         if cand not in used:
             used.add(cand)
             return cand
-    return pool[idx]
+    return all_pool[idx]
 
 
-def resolve_thumbnail(article_url: str, region: str, seed: str, used: set[str], cat: str) -> str:
+def resolve_thumbnail(article_url: str, region: str, seed: str, used: set[str], cat: str, historical_thumbs: set[str]) -> str:
     real_img = fetch_og_image(article_url)
     if real_img and real_img not in used:
         used.add(real_img)
         return real_img
-    return pick_thumbnail(region, seed, used, cat)
+    return pick_thumbnail(region, seed, used, cat, historical_thumbs)
 
 
 def translate_ja_fallback(text: str) -> str:
@@ -314,11 +351,18 @@ def pick_region_balanced(
     seen_titles: set[str],
     seen_urls: set[str],
     seen_clusters: set[str],
+    penalized_domains: set[str],
 ) -> list[dict]:
     picked: list[dict] = []
     disaster_cnt = 0
     ja_cnt = 0
     used_cats: set[str] = set()
+
+    def sort_pool(pool: list[dict]) -> list[dict]:
+        return sorted(pool, key=lambda x: 1 if extract_domain(x.get("url", "")) in penalized_domains else 0)
+
+    ko_sorted = sort_pool(ko_pool)
+    ja_sorted = sort_pool(ja_pool)
 
     def can_take(item: dict, prefer_new_cat: bool) -> bool:
         nonlocal disaster_cnt, ja_cnt
@@ -351,17 +395,17 @@ def pick_region_balanced(
         picked.append(dict(item))
         return True
 
-    for item in ja_pool:
+    for item in ja_sorted:
         if ja_cnt >= JA_MIN_PER_REGION or len(picked) >= 4:
             break
         can_take(item, prefer_new_cat=False)
 
-    for item in ko_pool:
+    for item in ko_sorted:
         if len(picked) >= 4:
             break
         can_take(item, prefer_new_cat=True)
 
-    for item in (ko_pool + ja_pool):
+    for item in (ko_sorted + ja_sorted):
         if len(picked) >= 4:
             break
         can_take(item, prefer_new_cat=False)
@@ -386,22 +430,28 @@ def main() -> None:
     data = load_existing_data()
     issues = data["issues"]
 
-    # 과거 날짜(어제 포함) 기사들의 제목·URL·클러스터를 모두 차단 목록으로 등록
+    recent_dates = sorted([d for d in issues.keys() if d != today_str], reverse=True)[:RECENT_PENALTY_DAYS]
     past_titles: set[str] = set()
     past_urls: set[str] = set()
     past_clusters: set[str] = set()
-    for d_key, issue in issues.items():
-        if d_key == today_str:
-            continue
-        for art in issue.get("articles", []):
+    past_domains: set[str] = set()
+    historical_thumbs: set[str] = set()
+
+    for d_key in recent_dates:
+        for art in issues[d_key].get("articles", []):
             nt = norm_title(art.get("title", ""))
             if nt:
                 past_titles.add(nt)
             if art.get("url"):
                 past_urls.add(art["url"])
+                dom = extract_domain(art["url"])
+                if dom:
+                    past_domains.add(dom)
             ck = event_cluster_key(art.get("title", ""))
             if ck:
                 past_clusters.add(ck)
+            if art.get("thumbnail"):
+                historical_thumbs.add(art["thumbnail"])
 
     seen_titles = set(past_titles)
     seen_urls = set(past_urls)
@@ -419,8 +469,8 @@ def main() -> None:
     )
     hokkaido_ja = fetch_google_rss(RSS_QUERIES["hokkaido"]["ja"], "ja", 15)
 
-    tokyo_picked = pick_region_balanced("tokyo", tokyo_ko, tokyo_ja, seen_titles, seen_urls, seen_clusters)
-    hokkaido_picked = pick_region_balanced("hokkaido", hokkaido_ko, hokkaido_ja, seen_titles, seen_urls, seen_clusters)
+    tokyo_picked = pick_region_balanced("tokyo", tokyo_ko, tokyo_ja, seen_titles, seen_urls, seen_clusters, past_domains)
+    hokkaido_picked = pick_region_balanced("hokkaido", hokkaido_ko, hokkaido_ja, seen_titles, seen_urls, seen_clusters, past_domains)
 
     if not tokyo_picked and not hokkaido_picked:
         print("[WARN] 신규 수집 결과 없음 — 기존 데이터 유지")
@@ -432,7 +482,7 @@ def main() -> None:
         for idx, item in enumerate(picked, start=1):
             cat = classify_category(f"{item['title']} {item['desc']}")
             summary = item["desc"] if len(item["desc"]) >= 25 else f"{item['title']} ({item['source']})"
-            thumb = resolve_thumbnail(item["url"], region, f"{today_str}-{region}-{item['title']}", used_thumbs, cat)
+            thumb = resolve_thumbnail(item["url"], region, f"{today_str}-{region}-{item['title']}", used_thumbs, cat, historical_thumbs)
             new_articles.append({
                 "id": f"{region}-{today_str.replace('-', '')}-{idx:02d}",
                 "region": region,
@@ -486,8 +536,8 @@ def main() -> None:
         by_region.setdefault(art.get("region", "tokyo"), []).append(art)
 
     fallback_pools = {
-        "tokyo": tokyo_ko + tokyo_ja,
-        "hokkaido": hokkaido_ko + hokkaido_ja,
+        "tokyo": sorted(tokyo_ko + tokyo_ja, key=lambda x: 1 if extract_domain(x.get("url", "")) in past_domains else 0),
+        "hokkaido": sorted(hokkaido_ko + hokkaido_ja, key=lambda x: 1 if extract_domain(x.get("url", "")) in past_domains else 0),
     }
     for region in ("tokyo", "hokkaido"):
         cur = by_region[region]
@@ -518,7 +568,7 @@ def main() -> None:
                 used_clusters_final.add(cluster)
             if is_dis:
                 region_disaster_counts[region] = region_disaster_counts.get(region, 0) + 1
-            thumb = resolve_thumbnail(item["url"], region, f"{today_str}-{region}-{title_ko}", used_thumbs, cat)
+            thumb = resolve_thumbnail(item["url"], region, f"{today_str}-{region}-{title_ko}", used_thumbs, cat, historical_thumbs)
             cur.append({
                 "id": f"{region}-{today_str.replace('-', '')}-{len(cur)+1:02d}",
                 "region": region,
@@ -535,7 +585,7 @@ def main() -> None:
 
     final_articles = by_region["tokyo"][:4] + by_region["hokkaido"][:4]
     if not final_articles:
-        print("[WARN] 어제 기사와 겹치지 않는 신규 기사가 없어 기존 데이터를 유지합니다.")
+        print("[WARN] 최근 3일 기사와 겹치지 않는 신규 기사가 없어 기존 데이터를 유지합니다.")
         return
 
     issues[today_str] = {
