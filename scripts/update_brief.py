@@ -13,6 +13,8 @@ from pathlib import Path
 DATA_PATH = Path("data.json")
 MAX_ARCHIVE_DAYS = 30
 MAX_DISASTER_PER_REGION = 2
+JA_MIN_PER_REGION = 1
+JA_MAX_PER_REGION = 2
 
 THUMB_POOLS = {
     "tokyo": [
@@ -110,12 +112,10 @@ def normalize_source(source: str, lang: str) -> str:
 
 def event_cluster_key(title: str) -> str:
     t = title.lower()
+    if any(k in t for k in ["지진", "강진", "여진", "후발지진", "쓰나미", "地震", "津波", "後発地震"]):
+        return "cluster:earthquake"
     if "버스" in t and ("화재" in t or "대피" in t):
         return "cluster:hokkaido_bus_fire"
-    if "에어로케이" in t and ("교육" in t or "협약" in t):
-        return "cluster:aerok_edu"
-    if "아시아나" in t and ("교신" in t or "배웅" in t):
-        return "cluster:asiana_comm"
     toks = sorted(set(re.findall(r"[가-힣a-z0-9]{2,}", t)))[:3]
     return "tok:" + "_".join(toks) if toks else ""
 
@@ -173,8 +173,12 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 16) -> list[
 def classify_category(text: str) -> str:
     if is_disaster_item(text, ""):
         return "재난·안전"
-    if any(k in text for k in ["적설", "폭설", "결항", "회항", "운휴", "공항"]):
+    if any(k in text for k in ["적설", "폭설", "결항", "회항", "운휴", "공항", "노선", "항공"]):
         return "날씨·교통"
+    if any(k in text for k in ["예약", "가격", "할인", "패키지", "판매", "전용기"]):
+        return "상품·채널"
+    if any(k in text for k in ["안보", "외교", "경보", "대사관", "규제"]):
+        return "지정학·안보"
     return "관광·수요"
 
 
@@ -196,9 +200,9 @@ def gemini_translate_and_summarize(articles: list[dict], api_key: str) -> list[d
         "systemInstruction": {
             "parts": [{
                 "text": (
-                    "일본 3팀 브리핑 에디터입니다. 일본어 원문(히라가나/가타카나)은 반드시 자연스러운 한국어로 번역하고, "
-                    "title, summary, point에 일본어 가나를 절대 남기지 마세요. "
-                    '[{"id":"...","title":"...","category":"재난·안전|날씨·교통|관광·수요","summary":"...","point":"..."}]'
+                    "일본 3팀 브리핑 에디터입니다. 일본어 원문은 반드시 자연스러운 한국어로 번역하고, "
+                    "title, summary, point에 히라가나/가타카나를 절대 남기지 마세요. "
+                    '[{"id":"...","title":"...","category":"재난·안전|날씨·교통|관광·수요|상품·채널|지정학·안보","summary":"...","point":"..."}]'
                 )
             }]
         },
@@ -223,29 +227,58 @@ def gemini_translate_and_summarize(articles: list[dict], api_key: str) -> list[d
     return articles
 
 
-def pick_region_4(region: str, pools: list[list[dict]], seen_titles: set[str], seen_clusters: set[str]) -> list[dict]:
-    picked = []
-    ordered = (pools[0] + pools[2] + pools[1]) if len(pools) >= 3 else [x for p in pools for x in p]
-    disaster_count = 0
+def pick_region_balanced(region: str, ko_pool: list[dict], ja_pool: list[dict], seen_titles: set[str], seen_clusters: set[str]) -> list[dict]:
+    picked: list[dict] = []
+    disaster_cnt = 0
+    ja_cnt = 0
+    used_cats: set[str] = set()
 
-    for item in ordered:
-        if len(picked) >= 4:
-            break
+    def can_take(item: dict, prefer_new_cat: bool) -> bool:
+        nonlocal disaster_cnt, ja_cnt
         if not is_region_match(region, item["title"], item["desc"]):
-            continue
+            return False
+        is_ja = item["lang"] == "ja"
+        if is_ja and ja_cnt >= JA_MAX_PER_REGION:
+            return False
         is_dis = is_disaster_item(item["title"], item["desc"])
-        if is_dis and disaster_count >= MAX_DISASTER_PER_REGION:
-            continue
+        if is_dis and disaster_cnt >= MAX_DISASTER_PER_REGION:
+            return False
+        cat = classify_category(f"{item['title']} {item['desc']}")
+        if prefer_new_cat and cat in used_cats:
+            return False
         norm = re.sub(r"[^가-힣a-zA-Z0-9]", "", item["title"])[:18]
         cluster = event_cluster_key(item["title"])
         if not norm or norm in seen_titles or (cluster and cluster in seen_clusters):
-            continue
+            return False
         seen_titles.add(norm)
         if cluster:
             seen_clusters.add(cluster)
+        if is_ja:
+            ja_cnt += 1
         if is_dis:
-            disaster_count += 1
+            disaster_cnt += 1
+        used_cats.add(cat)
         picked.append(dict(item))
+        return True
+
+    # 1) 일본어 기사 최소 1~2건 먼저 확보
+    for item in ja_pool:
+        if ja_cnt >= JA_MIN_PER_REGION or len(picked) >= 4:
+            break
+        can_take(item, prefer_new_cat=False)
+
+    # 2) 한국어 기사에서 카테고리 중복을 피하며 채우기
+    for item in ko_pool:
+        if len(picked) >= 4:
+            break
+        can_take(item, prefer_new_cat=True)
+
+    # 3) 남은 슬롯은 한국어 -> 일본어 순으로 채우기
+    for item in (ko_pool + ja_pool):
+        if len(picked) >= 4:
+            break
+        can_take(item, prefer_new_cat=False)
+
     return picked
 
 
@@ -276,26 +309,20 @@ def main() -> None:
                 seen_titles.add(norm)
 
     seen_clusters: set[str] = set()
-    tokyo_picked = pick_region_4(
-        "tokyo",
-        [
-            fetch_google_rss(RSS_QUERIES["tokyo"]["ko_main"], "ko", 16),
-            fetch_google_rss(RSS_QUERIES["tokyo"]["ko_disaster"], "ko", 10),
-            fetch_google_rss(RSS_QUERIES["tokyo"]["ja"], "ja", 12),
-        ],
-        seen_titles,
-        seen_clusters,
+    tokyo_ko = (
+        fetch_google_rss(RSS_QUERIES["tokyo"]["ko_main"], "ko", 16)
+        + fetch_google_rss(RSS_QUERIES["tokyo"]["ko_disaster"], "ko", 8)
     )
-    hokkaido_picked = pick_region_4(
-        "hokkaido",
-        [
-            fetch_google_rss(RSS_QUERIES["hokkaido"]["ko_main"], "ko", 16),
-            fetch_google_rss(RSS_QUERIES["hokkaido"]["ko_disaster"], "ko", 10),
-            fetch_google_rss(RSS_QUERIES["hokkaido"]["ja"], "ja", 12),
-        ],
-        seen_titles,
-        seen_clusters,
+    tokyo_ja = fetch_google_rss(RSS_QUERIES["tokyo"]["ja"], "ja", 12)
+
+    hokkaido_ko = (
+        fetch_google_rss(RSS_QUERIES["hokkaido"]["ko_main"], "ko", 16)
+        + fetch_google_rss(RSS_QUERIES["hokkaido"]["ko_disaster"], "ko", 8)
     )
+    hokkaido_ja = fetch_google_rss(RSS_QUERIES["hokkaido"]["ja"], "ja", 12)
+
+    tokyo_picked = pick_region_balanced("tokyo", tokyo_ko, tokyo_ja, seen_titles, seen_clusters)
+    hokkaido_picked = pick_region_balanced("hokkaido", hokkaido_ko, hokkaido_ja, seen_titles, seen_clusters)
 
     if not tokyo_picked and not hokkaido_picked:
         print("[WARN] 수집 결과 없음 — 기존 데이터 유지")
