@@ -93,6 +93,11 @@ REGION_STRICT_TERMS = {
 
 MAJOR_EVENT_TERMS = ["급락", "폭락", "서킷브레이커", "전면 중단", "휴장", "대규모 정전", "비상사태"]
 
+MAJOR_DISASTER_FOLLOWUP = [
+    "후발지진", "주의정보", "거대지진", "초거대", "대규모 지진", "쓰나미", "대피 권고", "비상사태",
+    "後発地震", "注意情報", "巨大地震", "津波",
+]
+
 BLOCK_TERMS = [
     # 단순 증시/시황
     "증시", "시황", "마감", "닛케이", "사수", "상한가", "하한가", "주가", "배당", "주식", "株価",
@@ -175,6 +180,37 @@ def is_disaster_item(title: str, desc: str) -> bool:
         "지진", "강진", "여진", "후발지진", "쓰나미", "태풍", "홍수", "산사태",
         "화재", "대피", "사고", "침몰", "추락", "地震", "津波", "火災",
     ])
+
+
+def is_fresh_by_category(item_date_str: str, cat: str, title: str, desc: str, today_dt: datetime.date) -> bool:
+    """카테고리별 발행일 Freshness 검증 (파싱 실패/미래 날짜/기간 초과 차단)"""
+    try:
+        pub_dt = datetime.date.fromisoformat(item_date_str)
+    except Exception:
+        return False
+
+    age_days = (today_dt - pub_dt).days
+    if age_days < 0:
+        return False
+
+    blob = f"{title} {desc}".lower()
+
+    # 1) 날씨 예보: 당일 or 전날(0~1일)
+    if any(k in blob for k in ["예보", "적설", "강설", "폭설", "눈이", "눈의 가능성", "날씨", "기온", "警報", "雪"]):
+        return age_days <= 1
+
+    # 2) 재해·사건·사고: 당일 or 전날(0~1일), 단 대규모 후속 보도는 예외
+    if cat == "재난·안전" or is_disaster_item(title, desc):
+        if any(k.lower() in blob for k in MAJOR_DISASTER_FOLLOWUP):
+            return True
+        return age_days <= 1
+
+    # 3) 여행 특집·상품 소개: 최대 7일 이내
+    if cat == "상품·채널":
+        return age_days <= 7
+
+    # 4) 일반 이슈·토픽 (지정학·안보, 관광·수요, 교통 등): 2~3일 이내
+    return age_days <= 3
 
 
 def normalize_source(source: str, lang: str) -> str:
@@ -398,6 +434,7 @@ def pick_region_balanced(
     seen_urls: set[str],
     seen_clusters: set[str],
     penalized_domains: set[str],
+    today_dt: datetime.date,
 ) -> list[dict]:
     picked: list[dict] = []
     disaster_cnt = 0
@@ -412,6 +449,9 @@ def pick_region_balanced(
 
     def can_take(item: dict, prefer_new_cat: bool) -> bool:
         nonlocal disaster_cnt, ja_cnt
+        cat = classify_category(f"{item['title']} {item['desc']}")
+        if not is_fresh_by_category(item["date"], cat, item["title"], item["desc"], today_dt):
+            return False
         if item["url"] in seen_urls or is_blocked(f"{item['title']} {item['desc']}", item["url"]):
             return False
         if not is_region_match(region, item["title"], item["desc"]):
@@ -422,7 +462,6 @@ def pick_region_balanced(
         is_dis = is_disaster_item(item["title"], item["desc"])
         if is_dis and disaster_cnt >= MAX_DISASTER_PER_REGION:
             return False
-        cat = classify_category(f"{item['title']} {item['desc']}")
         if prefer_new_cat and cat in used_cats:
             return False
         nt = norm_title(item["title"])
@@ -518,8 +557,8 @@ def main() -> None:
     )
     hokkaido_ja = fetch_google_rss(q2["hokkaido"]["ja"], "ja", 15)
 
-    tokyo_picked = pick_region_balanced("tokyo", tokyo_ko, tokyo_ja, seen_titles, seen_urls, seen_clusters, past_domains)
-    hokkaido_picked = pick_region_balanced("hokkaido", hokkaido_ko, hokkaido_ja, seen_titles, seen_urls, seen_clusters, past_domains)
+    tokyo_picked = pick_region_balanced("tokyo", tokyo_ko, tokyo_ja, seen_titles, seen_urls, seen_clusters, past_domains, kst_today)
+    hokkaido_picked = pick_region_balanced("hokkaido", hokkaido_ko, hokkaido_ja, seen_titles, seen_urls, seen_clusters, past_domains, kst_today)
 
     new_articles = []
     used_thumbs: set[str] = set()
@@ -595,6 +634,9 @@ def main() -> None:
                 continue
             title_ko = translate_ja_fallback(item["title"]) if has_kana(item["title"]) else item["title"]
             desc_ko = translate_ja_fallback(item["desc"]) if has_kana(item["desc"]) else item["desc"]
+            cat = classify_category(f"{title_ko} {desc_ko}")
+            if not is_fresh_by_category(item["date"], cat, title_ko, desc_ko, kst_today):
+                continue
             if not is_region_match(region, title_ko, desc_ko):
                 continue
             if is_blocked(f"{title_ko} {desc_ko}", item["url"]) or has_untranslated_foreign(title_ko):
@@ -608,7 +650,6 @@ def main() -> None:
             is_dis = is_disaster_item(title_ko, desc_ko)
             if is_dis and region_disaster_counts.get(region, 0) >= MAX_DISASTER_PER_REGION:
                 continue
-            cat = classify_category(f"{title_ko} {desc_ko}")
             used_urls_final.add(item["url"])
             used_titles_final.add(nt)
             if cluster:
