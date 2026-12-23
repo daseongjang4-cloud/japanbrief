@@ -10,30 +10,16 @@
           "lang": "ja",
           "category": "재난·안전",
           "lead": true,
-          "title": "게이세이 오시아게선에서 열차가 탈선 나리타 공항과 하네다 공항으로 연결되는 노선으로 오시아게선은 전선 운전 맞추기 4명 부상",
-          "summary": "게이세이 오시아게선에서 열차가 탈선 나리타 공항과 하네다 공항으로 이어지는 노선으로 오시아게선은 전선 운전 맞추기 4명 부상 Yahoo! 뉴스",
+          "title": "京成押上線で列車が脱線 成田空港と羽田空港につながる路線で 押上線は全線運転見合わせ 4人けが",
+          "summary": "京成押上線で列車が脱線 成田空港と羽田空港につながる路線で 押上線は全線運転見合わせ 4人けが Yahoo!ニュース",
           "point": "현지 기상·재난 속보와 대피 동선을 확인해 출발 전·체류 중 안전 안내에 반영하세요.",
           "source": "[일본 현지] Yahoo!",
           "date": "2026-12-23",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5EVlJJQkRCZ0dHSU9EWVFBYVRyZmwxQ29SNTUwZmVuZDdZOTdVMG5EUnkySmkzS1d0R3pUR0pHTkVKWEFLMmtuSFBOeGFMd2ZMOC11M3dtWTFDSF9qeV9wMGs3TlkxRm00VldTUWt0R2QxTjJRRnIxU0YwLVQ1REk?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=900&q=80"
+          "thumbnail": "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "tokyo-20261223-02",
-          "region": "tokyo",
-          "lang": "ja",
-          "category": "관광·수요",
-          "lead": false,
-          "title": "나리타 공항 토지 수용 진행 기능 강화를 사설",
-          "summary": "나리타 공항 토지 수용 진행 기능 강화를 사설 산케이 뉴스",
-          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
-          "source": "[일본 현지] 産経",
-          "date": "2026-12-23",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9EdXBEY18tSVF6cWdQM1BEeUdwa1Q3c3dTNzM4ZzVWTDRmVmFIa040SVg0ckJsMjEwZFBFT1o5WTAzM1MyZDJuT3lzMmxLSGljSy1TeFBRX2NTeG1NMWIxbUo0d1ZmTmdlQl9feTY5WnlZSFlSa3c?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "tokyo-20261223-03",
           "region": "tokyo",
           "lang": "ko",
           "category": "상품·채널",
@@ -47,18 +33,32 @@
           "thumbnail": "https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80"
         },
         {
+          "id": "tokyo-20261223-03",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "【東京首都圏でまた雪か】26日（土）東京都心やさいたま市、横浜市、千葉市でも雪の可能性【関東甲信の雪シミュレーション27日（日）まで】気象庁 東京・埼玉・神奈川・千葉・群馬・茨城・栃木（MBC南日本放送）",
+          "summary": "【東京首都圏でまた雪か】26日（土）東京都心やさいたま市、横浜市、千葉市でも雪の可能性【関東甲信の雪シミュレーション27日（日）まで】気象庁 東京・埼玉・神奈川・千葉・群馬・茨城・栃木（MBC南日本放送） Yahoo!ニュース",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] Yahoo!",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAzcFJFaTdpLWFNbFlhVUNyZXRfMXZ1U0NTM2ZvQmtfM0ExTHd2bURmMWxYMjYxRVRhVkFtQXJleGVKWU9DRE1HNU1TZWVkd0Y0bDRvcC1ibEZJcEs2TjdDS3hYb0p3V21tUnIybk5LRkJNM0xLSS14TDNZcHJmQlk?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80"
+        },
+        {
           "id": "tokyo-20261223-04",
           "region": "tokyo",
           "lang": "ko",
-          "category": "관광·수요",
+          "category": "재난·안전",
           "lead": false,
-          "title": "아시아나와의 마지막 7월｜나리타 T1 스타얼라이언스 라운지 & 아시아나 단거리 맥주 부활 Polestar 4",
-          "summary": "아시아나와의 마지막 7월｜나리타 T1 스타얼라이언스 라운지 & 아시아나 단거리 맥주 부활 Polestar 4 Fathom Journal",
-          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
-          "source": "Fathom Journal",
+          "title": "\"큰 게 온다, 즉시 대피할 준비\" 정부 경고…홋카이도서 도쿄까지 초긴장",
+          "summary": "\"큰 게 온다, 즉시 대피할 준비\" 정부 경고…홋카이도서 도쿄까지 초긴장 아시아경제",
+          "point": "현지 기상·재난 속보와 대피 동선을 확인해 출발 전·체류 중 안전 안내에 반영하세요.",
+          "source": "아시아경제",
           "date": "2026-12-21",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBnNjZZQS1VU2tkTWh4YUtuX2tDUVV3SGRUaE91bE1SNTBWRkRlYkt4TGNzemhsUjJqTVUwc2lWZkpMT1NrY2xucjA0ekpDZllpdy1rVkgtMkgxQ2N1?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80"
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zS2xsMnZHM1ZNVG0ydEFIaHJ1WGFVaUYxcTNqbkgzTTJzRklvVnZYQWFuclFZMG5FUkEyblZ4aUEwd2I1UDM0c2YxOGVYTmpBMUh0dXZreUNrc0cwb0hyTQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "hokkaido-20261223-01",
@@ -78,20 +78,6 @@
           "id": "hokkaido-20261223-02",
           "region": "hokkaido",
           "lang": "ko",
-          "category": "상품·채널",
-          "lead": false,
-          "title": "삿포로 겨울여행의 인기, 동남아 예약 비중은 하락…설경과 온천의 경쟁력",
-          "summary": "삿포로 겨울여행의 인기, 동남아 예약 비중은 하락…설경과 온천의 경쟁력 여행레저신문",
-          "point": "노선·예약 수요 변화와 현지 프로모션 동향을 상품 운영에 참고하세요.",
-          "source": "여행레저신문",
-          "date": "2026-12-16",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQS25sLVc4aFdCdzhZOG5JczdoQ0NLTm9qY3Z6MUtCREswVWVzS0dpYU5PSE8zZDI2aF9RSmhTekN0bnJJMTRfMzFkN05QdGRITVhIOU5MWjJTTjBmWlQ5OTR2cXA4VWR2cExMMjhrT1RtNjhWVnRhUHdFdUJ3WE0zcGU3Vk84UWRtT3ZWOFlR?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261223-03",
-          "region": "hokkaido",
-          "lang": "ko",
           "category": "관광·수요",
           "lead": false,
           "title": "[초점] 홋카이도 출장 순연한 제주도의회…이제 우박 피해 농가와 민생부터 챙겨야",
@@ -103,18 +89,32 @@
           "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
         },
         {
+          "id": "hokkaido-20261223-03",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "상품·채널",
+          "lead": false,
+          "title": "삿포로 겨울여행의 인기, 동남아 예약 비중은 하락…설경과 온천의 경쟁력",
+          "summary": "삿포로 겨울여행의 인기, 동남아 예약 비중은 하락…설경과 온천의 경쟁력 여행레저신문",
+          "point": "노선·예약 수요 변화와 현지 프로모션 동향을 상품 운영에 참고하세요.",
+          "source": "여행레저신문",
+          "date": "2026-12-16",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQS25sLVc4aFdCdzhZOG5JczdoQ0NLTm9qY3Z6MUtCREswVWVzS0dpYU5PSE8zZDI2aF9RSmhTekN0bnJJMTRfMzFkN05QdGRITVhIOU5MWjJTTjBmWlQ5OTR2cXA4VWR2cExMMjhrT1RtNjhWVnRhUHdFdUJ3WE0zcGU3Vk84UWRtT3ZWOFlR?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
           "id": "hokkaido-20261223-04",
           "region": "hokkaido",
           "lang": "ja",
           "category": "관광·수요",
           "lead": false,
-          "title": "연말연시는 “눈에 주의” 홋카이도~산인의 일본해측이나 나가노·군마·기후에서는 강설량 “꽤 많아질 가능성”",
-          "summary": "연말연시는 “눈에 주의” 홋카이도~산인의 일본해측이나 나가노·군마·기후에서는 강설량 “꽤 많아질 가능성”",
+          "title": "ユナイテッド航空創立100周年と千歳空港開港100周年に、札幌－サンフランシスコ線就航！米国本土と初の直行便",
+          "summary": "ユナイテッド航空創立100周年と千歳空港開港100周年に、札幌－サンフランシスコ線就航！米国本土と初の直行便 Risvel",
           "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
-          "source": "[일본 현지] TBS NEWS DIG",
+          "source": "[일본 현지] Risvel",
           "date": "2026-12-23",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5WcU5INE1vM0lUa2xNd20xSjBEMG1BT2RVZ000S093R2RZRDRYS2U5TDAxb2lWMGJCeXVYWVFJUE1VR0FqbVM2Mlp1Nm5MV0dha0ROS2EyeVRLWWVTX0Rr?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5xWjJFOGNkcldYTzhiZndNbUJ6eUZtdU93UDVncEs5YzlZSHdKMEhDVHB1RlpKOHZjcWJZVVZrMEhVYjZ6VnBN?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1548777123-e216912df7d5?auto=format&fit=crop&w=900&q=80"
         }
       ]
     }
