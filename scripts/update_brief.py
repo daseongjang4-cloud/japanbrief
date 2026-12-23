@@ -69,7 +69,7 @@ def build_queries(window: str) -> dict:
             ),
             "ja": (
                 f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策 OR 脱線) "
-                f"-ハッキング -情報漏洩 -東電 -インタビュー -株式 -株価 -ふるさと納税 -ツアー when:{window}"
+                f"-ハッキング -情報漏洩 -東電 -インタビュー -株式 -株価 -ふるさと納税 -ツアー -米国本土 -サンフランシスコ when:{window}"
             ),
         },
         "hokkaido": {
@@ -86,7 +86,7 @@ def build_queries(window: str) -> dict:
             ),
             "ja": (
                 f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策 OR 脱線) "
-                f"-ハッキング -情報漏洩 -インタビュー -株式 -株価 -ふるさと納税 -ツアー when:{window}"
+                f"-ハッキング -情報漏洩 -インタビュー -株式 -株価 -ふるさと納税 -ツアー -米国本土 -サンフランシスコ when:{window}"
             ),
         },
     }
@@ -107,6 +107,7 @@ MAJOR_DISASTER_FOLLOWUP = [
 HARD_BLOCK_TERMS = [
     "부산", "김해", "부산시", "부산관광공사", "영남권", "하츠웨이브", "쇼케이스", "팬콘",
     "아시아나", "스타얼라이언스", "라운지", "단거리", "맥주", "폴스타", "polestar", "fathom",
+    "미국본토", "미국 본토", "米国本土", "サンフランシスコ", "샌프란시스코", "유나이티드항공", "ユナイテッド航空",
 ]
 
 BLOCK_TERMS = [
@@ -114,7 +115,7 @@ BLOCK_TERMS = [
     "증시", "시황", "마감", "닛케이", "사수", "상한가", "하한가", "주가", "배당", "주식", "株価",
     "공동연구", "국제공동연구", "연구협약", "논문", "학술", "양자", "양자내성암호", "백신", "감염병 연구", "임상",
     "호텔 추천", "숙소 추천", "리조트 추천", "브런치", "인터뷰", "관계인구", "우호협력", "교류 방문",
-    "고향 납세", "고향납세", "반례품", "하토 버스", "기내식 포함 투어", "샌프란시스코", "미국 본토", "북미 노선",
+    "고향 납세", "고향납세", "반례품", "하토 버스", "기내식 포함 투어", "북미 노선",
     "팬미팅", "토크쇼", "열애", "결혼", "김필", "콘서트", "버스킹", "성료", "내한", "아이돌", "접수했다",
     "해킹", "유출", "명단", "도쿄전력", "법률사무소", "핵물질", "ハッキング", "漏洩", "東電",
     "독자 기고", "독자기고", "기고", "여행기", "수필", "에세이", "칼럼",
@@ -164,7 +165,7 @@ def has_kana(text: str) -> bool:
 
 def is_blocked(text: str, url: str = "") -> bool:
     low = (text or "").lower()
-    if any(k in low for k in HARD_BLOCK_TERMS):
+    if any(k.lower() in low for k in HARD_BLOCK_TERMS):
         return True
     if any(k in low for k in MAJOR_EVENT_TERMS):
         return False
@@ -187,18 +188,18 @@ def is_fresh_by_category(item_date_str: str, cat: str, title: str, desc: str, to
     except Exception:
         return False
     age_days = (today_dt - pub_dt).days
-    if age_days < 0 or age_days > 7:
+    if age_days < 0 or age_days > 5:
         return False
     blob = f"{title} {desc}".lower()
     if any(k in blob for k in ["예보", "적설", "강설", "폭설", "눈이", "눈의 가능성", "날씨", "기온", "警報", "雪"]):
         return age_days <= 1
     if cat == "재난·안전" or is_disaster_item(title, desc):
         if any(k.lower() in blob for k in MAJOR_DISASTER_FOLLOWUP):
-            return True
+            return age_days <= 3
         return age_days <= 1
     if cat == "상품·채널":
-        return age_days <= 7
-    return age_days <= 3
+        return age_days <= 5
+    return age_days <= 2
 
 
 def normalize_source(source: str, lang: str) -> str:
@@ -302,35 +303,6 @@ def default_point_by_category(cat: str) -> str:
     }.get(cat, "관련 현지 동향을 확인해 업무에 참고하세요.")
 
 
-def fetch_og_image(article_url: str) -> str:
-    try:
-        req = urllib.request.Request(article_url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            final_url = resp.geturl()
-            html_text = resp.read(200_000).decode("utf-8", errors="ignore")
-        m = re.search(
-            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-            html_text, re.I,
-        ) or re.search(
-            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-            html_text, re.I,
-        )
-        if not m:
-            return ""
-        img_url = html.unescape(m.group(1).strip())
-        if img_url.startswith("//"):
-            img_url = "https:" + img_url
-        elif img_url.startswith("/"):
-            img_url = urllib.parse.urljoin(final_url, img_url)
-        if not img_url.startswith("http"):
-            return ""
-        if any(x in img_url.lower() for x in ["google", "favicon", "logo", "default", "noimage", "1x1"]):
-            return ""
-        return img_url
-    except Exception:
-        return ""
-
-
 def pick_thumbnail(region: str, seed: str, used: set[str], cat: str, historical_thumbs: set[str]) -> str:
     if cat == "재난·안전":
         primary = THUMB_POOLS["quake"] + THUMB_POOLS[region]
@@ -351,14 +323,6 @@ def pick_thumbnail(region: str, seed: str, used: set[str], cat: str, historical_
             used.add(cand)
             return cand
     return all_pool[idx]
-
-
-def resolve_thumbnail(article_url: str, region: str, seed: str, used: set[str], cat: str, historical_thumbs: set[str]) -> str:
-    real_img = fetch_og_image(article_url)
-    if real_img and real_img not in used:
-        used.add(real_img)
-        return real_img
-    return pick_thumbnail(region, seed, used, cat, historical_thumbs)
 
 
 def translate_ja_fallback(text: str) -> str:
@@ -417,7 +381,7 @@ def score_priority(item: dict, today_str: str) -> int:
     blob = f"{item['title']} {item['desc']}".lower()
     score = 0
     if item.get("date") == today_str:
-        score += 20
+        score += 30
     if any(k in blob for k in ["지진", "강진", "후발지진", "쓰나미", "탈선", "결항", "운휴", "폭설", "대피"]):
         score += 10
     if item.get("lang") == "ko":
@@ -463,25 +427,20 @@ def main() -> None:
     q1 = build_queries("1d")
     q2 = build_queries("2d")
     q4 = build_queries("4d")
-    q7 = build_queries("7d")
     pools = {
         "tokyo": (
             fetch_google_rss(q1["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ko_disaster"], "ko", 12)
-            + fetch_google_rss(q4["tokyo"]["ko_main"], "ko", 25)
-            + fetch_google_rss(q7["tokyo"]["ko_main"], "ko", 25)
+            + fetch_google_rss(q4["tokyo"]["ko_main"], "ko", 20)
             + fetch_google_rss(q2["tokyo"]["ja"], "ja", 15)
-            + fetch_google_rss(q4["tokyo"]["ja"], "ja", 15)
         ),
         "hokkaido": (
             fetch_google_rss(q1["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["hokkaido"]["ko_disaster"], "ko", 12)
-            + fetch_google_rss(q4["hokkaido"]["ko_main"], "ko", 25)
-            + fetch_google_rss(q7["hokkaido"]["ko_main"], "ko", 25)
+            + fetch_google_rss(q4["hokkaido"]["ko_main"], "ko", 20)
             + fetch_google_rss(q2["hokkaido"]["ja"], "ja", 15)
-            + fetch_google_rss(q4["hokkaido"]["ja"], "ja", 15)
         ),
     }
 
@@ -500,7 +459,7 @@ def main() -> None:
         try:
             pub_dt = datetime.date.fromisoformat(item["date"])
             age_days = (kst_today - pub_dt).days
-            if age_days > 7 or age_days < 0:
+            if age_days > 5 or age_days < 0:
                 return False
         except Exception:
             return False
@@ -511,7 +470,7 @@ def main() -> None:
             return False
         title_ko = translate_ja_fallback(item["title"]) if has_kana(item["title"]) else item["title"]
         desc_ko = translate_ja_fallback(item["desc"]) if has_kana(item["desc"]) else item["desc"]
-        if is_blocked(f"{title_ko} {desc_ko}", item["url"]):
+        if is_blocked(f"{item['title']} {item['desc']} {title_ko} {desc_ko}", item["url"]):
             return False
         if check_region and not is_region_match(region, title_ko, desc_ko):
             return False
@@ -560,25 +519,13 @@ def main() -> None:
                 break
             try_add(region, item, True, False, True, True, True)
 
-    for region in ("tokyo", "hokkaido"):
-        for item in sorted(pools[region], key=lambda x: (-score_priority(x, today_str), 1 if x["lang"] == "ja" else 0)):
-            if len(picked_by_region[region]) >= TARGET_PER_REGION:
-                break
-            try_add(region, item, False, False, False, True, False)
-
-    for region in ("tokyo", "hokkaido"):
-        for item in pools["tokyo"] + pools["hokkaido"]:
-            if len(picked_by_region[region]) >= TARGET_PER_REGION:
-                break
-            try_add(region, item, False, False, False, False, False)
-
     new_articles = []
     used_thumbs = set()
     for region in ("tokyo", "hokkaido"):
         for idx, item in enumerate(picked_by_region[region][:TARGET_PER_REGION], start=1):
             cat = item["cat"]
             summary = item["desc_ko"] if len(item["desc_ko"]) >= 25 else f"{item['title_ko']} ({item['source']})"
-            thumb = resolve_thumbnail(item["url"], region, f"{today_str}-{region}-{item['title_ko']}", used_thumbs, cat, historical_thumbs)
+            thumb = pick_thumbnail(region, f"{today_str}-{region}-{item['title_ko']}", used_thumbs, cat, historical_thumbs)
             new_articles.append({
                 "id": f"{region}-{today_str.replace('-', '')}-{idx:02d}",
                 "region": region,
