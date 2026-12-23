@@ -10,13 +10,13 @@
           "lang": "ja",
           "category": "재난·안전",
           "lead": true,
-          "title": "게이세이 오시아게선에서 열차가 탈선 나리타 공항과 하네다 공항으로 연결되는 노선으로 오시아게선은 전선 운전 맞추기 4명 부상",
-          "summary": "게이세이 오시아게선에서 열차가 탈선 나리타 공항과 하네다 공항으로 이어지는 노선으로 오시아게선은 전선 운전 예상 4명 부상 Yahoo! 뉴스",
+          "title": "게이세이 오시아게선에서 열차가 탈선 나리타공항과 하네다공항으로 연결되는 노선으로 오시아게선은 전선운전 4인 부상",
+          "summary": "게이세이 오시아게선에서 열차가 탈선 나리타 공항과 하네다 공항으로 이어지는 노선으로 오시아게선은 전선 운전 맞추기 4명 부상 Yahoo! 뉴스",
           "point": "현지 기상·재난 속보와 대피 동선을 확인해 출발 전·체류 중 안전 안내에 반영하세요.",
           "source": "[일본 현지] Yahoo!",
           "date": "2026-12-23",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5EVlJJQkRCZ0dHSU9EWVFBYVRyZmwxQ29SNTUwZmVuZDdZOTdVMG5EUnkySmkzS1d0R3pUR0pHTkVKWEFLMmtuSFBOeGFMd2ZMOC11M3dtWTFDSF9qeV9wMGs3TlkxRm00VldTUWt0R2QxTjJRRnIxU0YwLVQ1REk?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=900&q=80"
+          "thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80"
         },
         {
           "id": "tokyo-20261223-02",
@@ -39,7 +39,7 @@
           "category": "관광·수요",
           "lead": false,
           "title": "나리타 공항 토지 수용 진행 기능 강화를 사설",
-          "summary": "＜주장＞ 나리타공항 토지수용 진행 기능 강화를 사설 산케이 뉴스",
+          "summary": "나리타 공항 토지 수용 진행 기능 강화를 사설 산케이 뉴스",
           "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
           "source": "[일본 현지] 産経",
           "date": "2026-12-22",
@@ -92,20 +92,6 @@
           "id": "hokkaido-20261223-03",
           "region": "hokkaido",
           "lang": "ko",
-          "category": "날씨·교통",
-          "lead": false,
-          "title": "\"화장실도 마음대로 못 가\"·\"면세품 회수\"...이스타항공 삿포로 결항에 승객들 '분통'",
-          "summary": "\"화장실도 마음대로 못 가\"·\"면세품 회수\"...이스타항공 삿포로 결항에 승객들 '분통' 월요신문",
-          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
-          "source": "월요신문",
-          "date": "2026-11-05",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAyai04SFNJdGQ5VXdrUkpaWlk2ODIwWU5Db1pSei1QaHh3QllEU0ZmZ0M2d2pZSFVxVW9KWGF1N1UxR2pXV3F6aHJSRU9SQ0xlN3dFY3dtQ2F5aWotVHFCWVNBb2E4RXIxX1E?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "id": "hokkaido-20261223-04",
-          "region": "hokkaido",
-          "lang": "ko",
           "category": "재난·안전",
           "lead": false,
           "title": "日 홋카이도 7.4 강진…일주일 내 규모 8급 거대 지진 가능성에 긴장",
@@ -114,7 +100,21 @@
           "source": "주간조선",
           "date": "2026-12-19",
           "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9yY3V0Ynh2bEtlVzgxUzJqeURYbnVwQ0FPam1jVDE0bFVlbEhyY21paENWSVdUQ2hlall2bTczSzVIM1I0YjlTM1hOZENHTloyRmU1Mmd3ZklndFhqR09UMGtQMXEzMTdVby1r?oc=5",
-          "thumbnail": "https://images.unsplash.com/photo-1518182170546-07661fd94a44?auto=format&fit=crop&w=900&q=80"
+          "thumbnail": "https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261223-04",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "제주도의회, 일본 홋카이도 방문 잠정 순연…후발지진 주의정보에 안전 우선",
+          "summary": "제주도의회, 일본 홋카이도 방문 잠정 순연…후발지진 주의정보에 안전 우선 제주뉴스",
+          "point": "현지 기상·재난 속보와 대피 동선을 확인해 출발 전·체류 중 안전 안내에 반영하세요.",
+          "source": "제주뉴스",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9xNWlFS2V3bGZId3h4UndpbGNJMTBXQ0ZsMWh4LUI0WnU2ZGVSRXBFYkJ2a3N3R0VUZlBmenZHWDRyNm1kNXZodnNkaldlVm4xNTNkNi1uRWM4UDRHeE5aOEZ1YzNGTzAwcXfSAW5BVV95cUxQZGdEZjZnVWZDZmkwVTFkRUt5N3VJeDlILW5mVFJlQjVTMFJ3c2RNWEpUMnBMMDRpR3dORlZuMm9hUUN1dWJFU1BXRm1NbXlSbE15Z281c1c0enkyZDBaaC1qcEFib3dpc0RVMnFQQQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=900&q=80"
         }
       ]
     },
