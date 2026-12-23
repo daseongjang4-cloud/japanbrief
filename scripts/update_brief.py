@@ -244,6 +244,7 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 25) -> list[
     )
     req = urllib.request.Request(url, headers=HEADERS)
     items = []
+    kst_tz = datetime.timezone(datetime.timedelta(hours=9))
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             root = ET.fromstring(resp.read())
@@ -258,7 +259,7 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 25) -> list[
             source = normalize_source(source_el.text if source_el is not None else "", lang)
             title = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip() if " - " in raw_title else raw_title
             try:
-                pub_date = parsedate_to_datetime(pub_raw).strftime("%Y-%m-%d")
+                pub_date = parsedate_to_datetime(pub_raw).astimezone(kst_tz).strftime("%Y-%m-%d")
             except Exception:
                 pub_date = now_kst().strftime("%Y-%m-%d")
             if title and link:
@@ -407,9 +408,11 @@ def gemini_translate_and_summarize(articles: list[dict], api_key: str) -> list[d
     return articles
 
 
-def score_priority(item: dict) -> int:
+def score_priority(item: dict, today_str: str) -> int:
     blob = f"{item['title']} {item['desc']}".lower()
     score = 0
+    if item.get("date") == today_str:
+        score += 20
     if any(k in blob for k in ["지진", "강진", "후발지진", "쓰나미", "탈선", "결항", "운휴", "폭설", "대피"]):
         score += 10
     if item.get("lang") == "ko":
@@ -452,12 +455,14 @@ def main() -> None:
             if art.get("thumbnail"):
                 historical_thumbs.add(art["thumbnail"])
 
+    q1 = build_queries("1d")
     q2 = build_queries("2d")
     q4 = build_queries("4d")
     q7 = build_queries("7d")
     pools = {
         "tokyo": (
-            fetch_google_rss(q2["tokyo"]["ko_main"], "ko", 25)
+            fetch_google_rss(q1["tokyo"]["ko_main"], "ko", 25)
+            + fetch_google_rss(q2["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ko_disaster"], "ko", 12)
             + fetch_google_rss(q4["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q7["tokyo"]["ko_main"], "ko", 25)
@@ -465,7 +470,8 @@ def main() -> None:
             + fetch_google_rss(q4["tokyo"]["ja"], "ja", 15)
         ),
         "hokkaido": (
-            fetch_google_rss(q2["hokkaido"]["ko_main"], "ko", 25)
+            fetch_google_rss(q1["hokkaido"]["ko_main"], "ko", 25)
+            + fetch_google_rss(q2["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["hokkaido"]["ko_disaster"], "ko", 12)
             + fetch_google_rss(q4["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q7["hokkaido"]["ko_main"], "ko", 25)
@@ -486,7 +492,6 @@ def main() -> None:
         nonlocal ja_total
         if len(picked_by_region[region]) >= TARGET_PER_REGION:
             return False
-        # 7일 초과(일주일 전 이전) 및 미래 날짜는 어떤 단계에서도 절대 차단
         try:
             pub_dt = datetime.date.fromisoformat(item["date"])
             age_days = (kst_today - pub_dt).days
@@ -534,24 +539,24 @@ def main() -> None:
     for region in ("tokyo", "hokkaido"):
         if ja_total >= JA_TOTAL_MIN:
             break
-        for item in sorted(pools[region], key=lambda x: (-score_priority(x), 1 if extract_domain(x["url"]) in past_domains else 0)):
+        for item in sorted(pools[region], key=lambda x: (-score_priority(x, today_str), 1 if extract_domain(x["url"]) in past_domains else 0)):
             if item["lang"] == "ja" and try_add(region, item, True, True, True, True, True):
                 break
 
     for region in ("tokyo", "hokkaido"):
-        for item in sorted(pools[region], key=lambda x: (-score_priority(x), 1 if x["lang"] == "ja" else 0, 1 if extract_domain(x["url"]) in past_domains else 0)):
+        for item in sorted(pools[region], key=lambda x: (-score_priority(x, today_str), 1 if x["lang"] == "ja" else 0, 1 if extract_domain(x["url"]) in past_domains else 0)):
             if len(picked_by_region[region]) >= TARGET_PER_REGION:
                 break
             try_add(region, item, True, True, True, True, True)
 
     for region in ("tokyo", "hokkaido"):
-        for item in sorted(pools[region], key=lambda x: (-score_priority(x), 1 if x["lang"] == "ja" else 0)):
+        for item in sorted(pools[region], key=lambda x: (-score_priority(x, today_str), 1 if x["lang"] == "ja" else 0)):
             if len(picked_by_region[region]) >= TARGET_PER_REGION:
                 break
             try_add(region, item, True, False, True, True, True)
 
     for region in ("tokyo", "hokkaido"):
-        for item in sorted(pools[region], key=lambda x: (-score_priority(x), 1 if x["lang"] == "ja" else 0)):
+        for item in sorted(pools[region], key=lambda x: (-score_priority(x, today_str), 1 if x["lang"] == "ja" else 0)):
             if len(picked_by_region[region]) >= TARGET_PER_REGION:
                 break
             try_add(region, item, False, False, False, True, False)
