@@ -1,6 +1,123 @@
 {
-  "defaultDate": "2026-12-23",
+  "defaultDate": "2026-12-24",
   "issues": {
+    "2026-12-24": {
+      "issueLabel": "2026년 12월 24일 목요일",
+      "articles": [
+        {
+          "id": "tokyo-20261224-01",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": true,
+          "title": "나리타 공항의 연말 연시, 국제선 1.5% 증가 103만명 예측 국내선은 3.0% 증가",
+          "summary": "나리타 공항의 연말 연시, 국제선 1.5% 증가 103만명 예측 국내선은 3.0% 증가 Aviation Wire",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] Aviation Wire",
+          "date": "2026-12-24",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1Fc1Rfd1pqRFdfdzBJdUtYZkZxQjN1c1EzbjdVQi10TkUzalRhaWJSRnZPMjNYMW5aSjJ4bE5uY2JfdldJdEFsNk5uTm1KVmFRb2FRaHFn?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261224-02",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "서울 도시농업 배우는 도쿄…고독감 완화·치유농업 주목",
+          "summary": "서울 도시농업 배우는 도쿄…고독감 완화·치유농업 주목 연합뉴스 한민족센터",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "연합뉴스 한민족센터",
+          "date": "2026-12-24",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5qa1NwZXhEMjc5SGpkLV9pZEdYS1hkdHNpS3ROV1VORnVtNm5Qb21RdV82R1YyNTlzRzZ4SFFna1h2Rmk4MWtqT0RRaGVuaXl1NHZOelRyd2Z5RXh0MUVlRWF2UEVoLUlaTGlyY0VMSk9iYVdz?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261224-03",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "에어 타히티 누이, 오는 2027년 7월~11월 나리타~파페에테 노선 한시 운휴",
+          "summary": "에어 타히티 누이, 오는 2027년 7월~11월 나리타~파페에테 노선 한시 운휴 디스커버리뉴스(DISCOVERYNEWS)",
+          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+          "source": "디스커버리뉴스(DISCOVERYNEWS)",
+          "date": "2026-12-23",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9BM3BHdnN4dVREblBNZHpKdGhEYktDQXRaUUlKTEZ0QTNNTWpGa0kzYnpnZlNBWjNQNTlFNkw2alM4ckdQdUoxX3ZidzJFdk9icHM5SjNWZE1PeTRLX1dZcVVSNGd5eU1xajNtX0ljYk16QQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261224-04",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "[현장영상] 사고 잘 안 나는 일본 지하철…도쿄 통근 열차 탈선에 '발칵'",
+          "summary": "[현장영상] 사고 잘 안 나는 일본 지하철…도쿄 통근 열차 탈선에 '발칵' news.sbs.co.kr",
+          "point": "현지 기상·재난 속보와 대피 동선을 확인해 출발 전·체류 중 안전 안내에 반영하세요.",
+          "source": "news.sbs.co.kr",
+          "date": "2026-12-23",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPTWwzOFRXMWZVVFB6ZUtZb1BNS3UzRGFoZy1zTmhjRVQ1X1k2ZHN6cGR0YnlvMjJSVG1vQW9yZDBDYTRSM1dZYlFwNFFHY2psNnd5WU1yTExlcWFxWlFiVzlSd3NZSDEydC1aUzVpN29GaEhGcGQ2LTdhOE9XTWZxTEpCOTZXXzIwaVc4Ml9R?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261224-01",
+          "region": "hokkaido",
+          "lang": "ja",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "【대설 정보】홋카이도【스가이씨의 일기 예보 23일(수)】주말은 수년만의 대한파…26일(토)는 삿포로·오타루 주변에서 폭설에 경계 레벨! 교통 · 물류가 혼란의 우려",
+          "summary": "【대설 정보】홋카이도【스가이씨의 일기 예보 23일(수)】주말은 수년만의 대한파…26일(토)는 삿포로·오타루 주변에서 폭설에 경계 레벨! 교통 · 물류가 혼란의 우려 Yahoo! 뉴스",
+          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+          "source": "[일본 현지] Yahoo",
+          "date": "2026-12-23",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1ISURfREc4MG9WTmdPQTQycnNiZjBxNUFmV28tbTM1aWN3MGNfZzBKa09MSFlxMm9xZkN4WnVYMlJ6X2p0LVNPZTJja3o4XzE3VTJ3bm5pd3FFc25kTHVtSmo0S2Rodm5ZT0pCRUZYTnQ1X2NLQi0xVXE2cThPWXc?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261224-02",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "“열차에서 내려 바다를 봐요”…홋카이도 기타하마역 유빙 여행",
+          "summary": "“열차에서 내려 바다를 봐요”…홋카이도 기타하마역 유빙 여행 비건뉴스",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "비건뉴스",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBsUHMwLVdtZWFQNzlwS1FzODRLQnY4b0xDYy1LYmFhYkpfeUdaOVJoMjV6YlJHOTdETjBHWVVjcVFNYkExb2pwdW9XeEtlcTBzT1lOX2sxRVN1NlJOVGd0SngwZTRGdw?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261224-03",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "한국인 1~3일 해외 항공권 검색 49% 늘어…삿포로는 91% 증가",
+          "summary": "한국인 1~3일 해외 항공권 검색 49% 늘어…삿포로는 91% 증가 뉴스탭",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "뉴스탭",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1pUk9IaUJpVXVXTkNKYUcxQkowRkc3eTlUR2dSR2pVTFVCb1hONW9QNkcxNThzRmxTVzNsQ3dfSGhYZTZrTlFIZ1FlN0h5dnhYYlRxZ3JlTTNhRjNSVFB1bGVyRFp3NTV6M08wcA?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261224-04",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "시로이 코이비토 50주년 애니버서리 이벤트 in 신치토세 공항",
+          "summary": "시로이 코이비토 50주년 애니버서리 이벤트 in 신치토세 공항 domingo.ne.jp",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "domingo.ne.jp",
+          "date": "2026-12-23",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5jRkhJRzhfNndtaThzWkVfMVFxLWlDQ0xCQ1hwR1ljRlpfak8xVi1iZ0MwaGNOc1hucWhSWEprSmdBTVloOXhqWnZ6Vmc?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    },
     "2026-12-23": {
       "issueLabel": "2026년 12월 23일 수요일",
       "articles": [
