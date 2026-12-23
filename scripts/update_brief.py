@@ -182,7 +182,7 @@ def is_fresh_by_category(item_date_str: str, cat: str, title: str, desc: str, to
     except Exception:
         return False
     age_days = (today_dt - pub_dt).days
-    if age_days < 0:
+    if age_days < 0 or age_days > 7:
         return False
     blob = f"{title} {desc}".lower()
     if any(k in blob for k in ["예보", "적설", "강설", "폭설", "눈이", "눈의 가능성", "날씨", "기온", "警報", "雪"]):
@@ -454,13 +454,13 @@ def main() -> None:
 
     q2 = build_queries("2d")
     q4 = build_queries("4d")
-    q14 = build_queries("14d")
+    q7 = build_queries("7d")
     pools = {
         "tokyo": (
             fetch_google_rss(q2["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ko_disaster"], "ko", 12)
             + fetch_google_rss(q4["tokyo"]["ko_main"], "ko", 25)
-            + fetch_google_rss(q14["tokyo"]["ko_main"], "ko", 25)
+            + fetch_google_rss(q7["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ja"], "ja", 15)
             + fetch_google_rss(q4["tokyo"]["ja"], "ja", 15)
         ),
@@ -468,7 +468,7 @@ def main() -> None:
             fetch_google_rss(q2["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["hokkaido"]["ko_disaster"], "ko", 12)
             + fetch_google_rss(q4["hokkaido"]["ko_main"], "ko", 25)
-            + fetch_google_rss(q14["hokkaido"]["ko_main"], "ko", 25)
+            + fetch_google_rss(q7["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["hokkaido"]["ja"], "ja", 15)
             + fetch_google_rss(q4["hokkaido"]["ja"], "ja", 15)
         ),
@@ -485,6 +485,14 @@ def main() -> None:
     def try_add(region: str, item: dict, check_fresh: bool, check_cat_cap: bool, check_ja_cap: bool, check_region: bool, check_cluster: bool) -> bool:
         nonlocal ja_total
         if len(picked_by_region[region]) >= TARGET_PER_REGION:
+            return False
+        # 7일 초과(일주일 전 이전) 및 미래 날짜는 어떤 단계에서도 절대 차단
+        try:
+            pub_dt = datetime.date.fromisoformat(item["date"])
+            age_days = (kst_today - pub_dt).days
+            if age_days > 7 or age_days < 0:
+                return False
+        except Exception:
             return False
         if item["url"] in seen_urls or is_blocked(f"{item['title']} {item['desc']}", item["url"]):
             return False
@@ -523,7 +531,6 @@ def main() -> None:
         picked_by_region[region].append({**item, "title_ko": title_ko, "desc_ko": desc_ko, "cat": cat})
         return True
 
-    # 1단계: 전체 일본 현지 기사 최소 1건 확보
     for region in ("tokyo", "hokkaido"):
         if ja_total >= JA_TOTAL_MIN:
             break
@@ -531,28 +538,24 @@ def main() -> None:
             if item["lang"] == "ja" and try_add(region, item, True, True, True, True, True):
                 break
 
-    # 2단계: 권역별 4건 (신선도·카테고리상한·일본현지상한·클러스터중복 엄격 적용)
     for region in ("tokyo", "hokkaido"):
         for item in sorted(pools[region], key=lambda x: (-score_priority(x), 1 if x["lang"] == "ja" else 0, 1 if extract_domain(x["url"]) in past_domains else 0)):
             if len(picked_by_region[region]) >= TARGET_PER_REGION:
                 break
             try_add(region, item, True, True, True, True, True)
 
-    # 3단계: 4건 미달 시 카테고리 상한만 완화
     for region in ("tokyo", "hokkaido"):
         for item in sorted(pools[region], key=lambda x: (-score_priority(x), 1 if x["lang"] == "ja" else 0)):
             if len(picked_by_region[region]) >= TARGET_PER_REGION:
                 break
             try_add(region, item, True, False, True, True, True)
 
-    # 4단계: 그래도 4건 미달 시 신선도·클러스터 완화(차단어/URL/제목 중복은 유지)
     for region in ("tokyo", "hokkaido"):
         for item in sorted(pools[region], key=lambda x: (-score_priority(x), 1 if x["lang"] == "ja" else 0)):
             if len(picked_by_region[region]) >= TARGET_PER_REGION:
                 break
             try_add(region, item, False, False, False, True, False)
 
-    # 5단계: 최후 보충(권역 키워드 완화, 차단어/URL/제목 중복 유지)
     for region in ("tokyo", "hokkaido"):
         for item in pools["tokyo"] + pools["hokkaido"]:
             if len(picked_by_region[region]) >= TARGET_PER_REGION:
