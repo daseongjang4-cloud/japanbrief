@@ -188,7 +188,7 @@ def is_fresh_by_category(item_date_str: str, cat: str, title: str, desc: str, to
     except Exception:
         return False
     age_days = (today_dt - pub_dt).days
-    if age_days < 0 or age_days > 5:
+    if age_days < 0 or age_days > 3:
         return False
     blob = f"{title} {desc}".lower()
     if any(k in blob for k in ["예보", "적설", "강설", "폭설", "눈이", "눈의 가능성", "날씨", "기온", "警報", "雪"]):
@@ -198,7 +198,7 @@ def is_fresh_by_category(item_date_str: str, cat: str, title: str, desc: str, to
             return age_days <= 3
         return age_days <= 1
     if cat == "상품·채널":
-        return age_days <= 5
+        return age_days <= 2
     return age_days <= 2
 
 
@@ -459,7 +459,7 @@ def main() -> None:
         try:
             pub_dt = datetime.date.fromisoformat(item["date"])
             age_days = (kst_today - pub_dt).days
-            if age_days > 5 or age_days < 0:
+            if age_days > 3 or age_days < 0:
                 return False
         except Exception:
             return False
