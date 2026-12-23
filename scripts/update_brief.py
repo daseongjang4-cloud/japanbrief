@@ -57,30 +57,32 @@ def build_queries(window: str) -> dict:
             "ko_main": (
                 f"(도쿄 OR 간토 OR 나리타 OR 하네다) (항공 OR 노선 OR 적설 OR 결항 OR 회항 OR 운휴 OR 입국 OR 치안 OR 정책) "
                 f"-호텔추천 -숙소추천 -브런치 -인터뷰 -증시 -마감 -코스피 -닛케이 -공동연구 -연구협약 -양자 "
+                f"-고향납세 -반례품 -투어 -하토버스 -샌프란시스코 -미국본토 -북미노선 "
                 f"-부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -팬미팅 -성료 -기고 -여행기 -에세이 -베트남 -하노이 -호치민 when:{window}"
             ),
             "ko_disaster": (
-                f"(도쿄 OR 간토 OR 난카이) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) "
+                f"(도쿄 OR 간토 OR 난카이) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고 OR 탈선) "
                 f"-해킹 -유출 -기고 -여행기 -인터뷰 when:{window}"
             ),
             "ja": (
-                f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策) "
-                f"-ハッキング -情報漏洩 -東電 -インタビュー -株式 -株価 when:{window}"
+                f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策 OR 脱線) "
+                f"-ハッキング -情報漏洩 -東電 -インタビュー -株式 -株価 -ふるさと納税 -ツアー when:{window}"
             ),
         },
         "hokkaido": {
             "ko_main": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루 OR 아사히카와) (항공 OR 노선 OR 폭설 OR 결항 OR 운휴 OR 입국 OR 안전 OR 정책) "
                 f"-호텔추천 -숙소추천 -브런치 -인터뷰 -증시 -마감 -코스피 -닛케이 -공동연구 -연구협약 -양자 "
+                f"-고향납세 -반례품 -투어 -샌프란시스코 -미국본토 -북미노선 "
                 f"-부산 -김해 -영남권 -해킹 -유출 -콘서트 -버스킹 -기고 -여행기 -에세이 -베트남 -하노이 -호치민 when:{window}"
             ),
             "ko_disaster": (
-                f"(북해도 OR 홋카이도 OR 구시로) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고) "
+                f"(북해도 OR 홋카이도 OR 구시로) (지진 OR 후발지진 OR 주의정보 OR 쓰나미 OR 화재 OR 사고 OR 탈선) "
                 f"-해킹 -유출 -기고 -여행기 -인터뷰 when:{window}"
             ),
             "ja": (
-                f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策) "
-                f"-ハッキング -情報漏洩 -インタビュー -株式 -株価 when:{window}"
+                f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 津波 OR 政策 OR 脱線) "
+                f"-ハッキング -情報漏洩 -インタビュー -株式 -株価 -ふるさと納税 -ツアー when:{window}"
             ),
         },
     }
@@ -103,8 +105,9 @@ BLOCK_TERMS = [
     "증시", "시황", "마감", "닛케이", "사수", "상한가", "하한가", "주가", "배당", "주식", "株価",
     # 과학·연구·학술 성과
     "공동연구", "국제공동연구", "연구협약", "논문", "학술", "양자", "양자내성암호", "백신", "감염병 연구", "임상",
-    # 호텔·숙박 추천 / 블로그·인터뷰·의전성 잡음
+    # 호텔·숙박 추천 / 체험·고향납세·장거리 노선 잡음
     "호텔 추천", "숙소 추천", "리조트 추천", "브런치", "인터뷰", "관계인구", "우호협력", "교류 방문",
+    "고향 납세", "고향납세", "반례품", "하토 버스", "기내식 포함 투어", "샌프란시스코", "미국 본토", "북미 노선",
     # 기존 차단
     "부산~", "부산-", "김해~", "김해-", "영남권", "팬미팅", "토크쇼", "열애", "결혼", "김필",
     "콘서트", "버스킹", "성료", "내한", "아이돌", "팬콘", "하츠웨이브", "박형식",
@@ -158,7 +161,7 @@ def has_kana(text: str) -> bool:
 def has_untranslated_foreign(text: str) -> bool:
     if has_kana(text):
         return True
-    stripped = re.sub(r"\b(?:NHK|JR|AI|KTX|LCC|JCB|SNS|ETF|USD|JPY|KRW|TV|SBS|KBS|MBC)\b", "", text or "", flags=re.I)
+    stripped = re.sub(r"\b(?:NHK|JR|AI|KTX|LCC|JCB|SNS|ETF|USD|JPY|KRW|TV|SBS|KBS|MBC|JAL)\b", "", text or "", flags=re.I)
     return bool(re.search(r"[A-Za-z]{5,}", stripped))
 
 
@@ -178,43 +181,33 @@ def is_disaster_item(title: str, desc: str) -> bool:
     blob = f"{title} {desc}".lower()
     return any(k in blob for k in [
         "지진", "강진", "여진", "후발지진", "쓰나미", "태풍", "홍수", "산사태",
-        "화재", "대피", "사고", "침몰", "추락", "地震", "津波", "火災",
+        "화재", "대피", "사고", "침몰", "추락", "탈선", "地震", "津波", "火災", "脱線",
     ])
 
 
 def is_fresh_by_category(item_date_str: str, cat: str, title: str, desc: str, today_dt: datetime.date) -> bool:
-    """카테고리별 발행일 Freshness 검증 (파싱 실패/미래 날짜/기간 초과 차단)"""
     try:
         pub_dt = datetime.date.fromisoformat(item_date_str)
     except Exception:
         return False
-
     age_days = (today_dt - pub_dt).days
     if age_days < 0:
         return False
-
     blob = f"{title} {desc}".lower()
-
-    # 1) 날씨 예보: 당일 or 전날(0~1일)
     if any(k in blob for k in ["예보", "적설", "강설", "폭설", "눈이", "눈의 가능성", "날씨", "기온", "警報", "雪"]):
         return age_days <= 1
-
-    # 2) 재해·사건·사고: 당일 or 전날(0~1일), 단 대규모 후속 보도는 예외
     if cat == "재난·안전" or is_disaster_item(title, desc):
         if any(k.lower() in blob for k in MAJOR_DISASTER_FOLLOWUP):
             return True
         return age_days <= 1
-
-    # 3) 여행 특집·상품 소개: 최대 7일 이내
     if cat == "상품·채널":
         return age_days <= 7
-
-    # 4) 일반 이슈·토픽 (지정학·안보, 관광·수요, 교통 등): 2~3일 이내
     return age_days <= 3
 
 
 def normalize_source(source: str, lang: str) -> str:
     src = clean_text(source)
+    src = re.sub(r"[\u3040-\u30ff]+", "", src).strip()
     if not src or src.startswith("http"):
         src = "일본 언론" if lang == "ja" else "주요 언론"
     if lang == "ja" and "[일본 현지]" not in src:
@@ -247,7 +240,7 @@ def is_region_match(region: str, title: str, desc: str) -> bool:
     other_hits = sum(1 for k in REGION_STRICT_TERMS[other] if k.lower() in blob.lower())
     if own_hits == 0:
         return False
-    if other_hits > own_hits and ("강진" in blob or "화재" in blob):
+    if other_hits > own_hits and ("강진" in blob or "화재" in blob or "탈선" in blob):
         return False
     return True
 
@@ -292,7 +285,10 @@ def classify_category(text: str) -> str:
     low = (text or "").lower()
     if is_disaster_item(text, ""):
         return "재난·안전"
-    if any(k in low for k in ["적설", "폭설", "결항", "회항", "운휴", "공항", "노선", "항공"]):
+    # 투어/라운지/체험은 교통/날씨가 아니라 관광·수요/상품·채널로 분류
+    if any(k in low for k in ["투어", "라운지", "반례품", "고향납세", "체험"]):
+        return "상품·채널" if any(k in low for k in ["예약", "가격", "할인", "패키지", "판매", "반례품"]) else "관광·수요"
+    if any(k in low for k in ["적설", "폭설", "결항", "회항", "운휴", "지연", "공항 폐쇄", "노선 변동"]):
         return "날씨·교통"
     if any(k in low for k in ["예약", "가격", "할인", "패키지", "판매", "전용기"]):
         return "상품·채널"
@@ -570,6 +566,7 @@ def main() -> None:
             new_articles.append({
                 "id": f"{region}-{today_str.replace('-', '')}-{idx:02d}",
                 "region": region,
+                "lang": item["lang"],
                 "category": cat,
                 "lead": region == "tokyo" and idx == 1,
                 "title": item["title"],
@@ -620,56 +617,75 @@ def main() -> None:
         by_region.setdefault(art.get("region", "tokyo"), []).append(art)
 
     fallback_pools = {
-        "tokyo": tokyo_ko + tokyo_ja + fetch_google_rss(q4["tokyo"]["ko_main"], "ko", 20) + fetch_google_rss(q4["tokyo"]["ja"], "ja", 15),
-        "hokkaido": hokkaido_ko + hokkaido_ja + fetch_google_rss(q4["hokkaido"]["ko_main"], "ko", 20) + fetch_google_rss(q4["hokkaido"]["ja"], "ja", 15),
+        "tokyo": (
+            fetch_google_rss(q4["tokyo"]["ko_main"], "ko", 20)
+            + tokyo_ko
+            + fetch_google_rss(q4["tokyo"]["ja"], "ja", 15)
+            + tokyo_ja
+        ),
+        "hokkaido": (
+            fetch_google_rss(q4["hokkaido"]["ko_main"], "ko", 20)
+            + hokkaido_ko
+            + fetch_google_rss(q4["hokkaido"]["ja"], "ja", 15)
+            + hokkaido_ja
+        ),
     }
 
     for region in ("tokyo", "hokkaido"):
         cur = by_region[region]
-        pool = sorted(fallback_pools[region], key=lambda x: 1 if extract_domain(x.get("url", "")) in past_domains else 0)
-        for item in pool:
-            if len(cur) >= 4:
-                break
-            if item["url"] in used_urls_final:
-                continue
-            title_ko = translate_ja_fallback(item["title"]) if has_kana(item["title"]) else item["title"]
-            desc_ko = translate_ja_fallback(item["desc"]) if has_kana(item["desc"]) else item["desc"]
-            cat = classify_category(f"{title_ko} {desc_ko}")
-            if not is_fresh_by_category(item["date"], cat, title_ko, desc_ko, kst_today):
-                continue
-            if not is_region_match(region, title_ko, desc_ko):
-                continue
-            if is_blocked(f"{title_ko} {desc_ko}", item["url"]) or has_untranslated_foreign(title_ko):
-                continue
-            nt = norm_title(title_ko)
-            if not nt or nt in used_titles_final:
-                continue
-            cluster = event_cluster_key(title_ko)
-            if cluster and cluster in used_clusters_final:
-                continue
-            is_dis = is_disaster_item(title_ko, desc_ko)
-            if is_dis and region_disaster_counts.get(region, 0) >= MAX_DISASTER_PER_REGION:
-                continue
-            used_urls_final.add(item["url"])
-            used_titles_final.add(nt)
-            if cluster:
-                used_clusters_final.add(cluster)
-            if is_dis:
-                region_disaster_counts[region] = region_disaster_counts.get(region, 0) + 1
-            thumb = resolve_thumbnail(item["url"], region, f"{today_str}-{region}-{title_ko}", used_thumbs, cat, historical_thumbs)
-            cur.append({
-                "id": f"{region}-{today_str.replace('-', '')}-{len(cur)+1:02d}",
-                "region": region,
-                "category": cat,
-                "lead": region == "tokyo" and len(cur) == 0,
-                "title": title_ko,
-                "summary": desc_ko if len(desc_ko) >= 25 else f"{title_ko} ({item['source']})",
-                "point": default_point_by_category(cat),
-                "source": item["source"],
-                "date": item["date"],
-                "url": item["url"],
-                "thumbnail": thumb,
-            })
+        ja_used = sum(1 for a in cur if a.get("lang") == "ja" or "[일본 현지]" in a.get("source", ""))
+        pool = sorted(fallback_pools[region], key=lambda x: (0 if x["lang"] == "ko" else 1, 1 if extract_domain(x.get("url", "")) in past_domains else 0))
+
+        for pass_idx in (0, 1):
+            for item in pool:
+                if len(cur) >= 4:
+                    break
+                if item["url"] in used_urls_final:
+                    continue
+                is_ja = item["lang"] == "ja"
+                if pass_idx == 0 and is_ja and ja_used >= JA_MAX_PER_REGION:
+                    continue
+                title_ko = translate_ja_fallback(item["title"]) if has_kana(item["title"]) else item["title"]
+                desc_ko = translate_ja_fallback(item["desc"]) if has_kana(item["desc"]) else item["desc"]
+                cat = classify_category(f"{title_ko} {desc_ko}")
+                if pass_idx == 0 and not is_fresh_by_category(item["date"], cat, title_ko, desc_ko, kst_today):
+                    continue
+                if not is_region_match(region, title_ko, desc_ko):
+                    continue
+                if is_blocked(f"{title_ko} {desc_ko}", item["url"]) or has_untranslated_foreign(title_ko):
+                    continue
+                nt = norm_title(title_ko)
+                if not nt or nt in used_titles_final:
+                    continue
+                cluster = event_cluster_key(title_ko)
+                if cluster and cluster in used_clusters_final:
+                    continue
+                is_dis = is_disaster_item(title_ko, desc_ko)
+                if is_dis and region_disaster_counts.get(region, 0) >= MAX_DISASTER_PER_REGION:
+                    continue
+                used_urls_final.add(item["url"])
+                used_titles_final.add(nt)
+                if cluster:
+                    used_clusters_final.add(cluster)
+                if is_dis:
+                    region_disaster_counts[region] = region_disaster_counts.get(region, 0) + 1
+                if is_ja:
+                    ja_used += 1
+                thumb = resolve_thumbnail(item["url"], region, f"{today_str}-{region}-{title_ko}", used_thumbs, cat, historical_thumbs)
+                cur.append({
+                    "id": f"{region}-{today_str.replace('-', '')}-{len(cur)+1:02d}",
+                    "region": region,
+                    "lang": item["lang"],
+                    "category": cat,
+                    "lead": region == "tokyo" and len(cur) == 0,
+                    "title": title_ko,
+                    "summary": desc_ko if len(desc_ko) >= 25 else f"{title_ko} ({item['source']})",
+                    "point": default_point_by_category(cat),
+                    "source": item["source"],
+                    "date": item["date"],
+                    "url": item["url"],
+                    "thumbnail": thumb,
+                })
 
     final_articles = by_region["tokyo"][:4] + by_region["hokkaido"][:4]
     if not final_articles:
