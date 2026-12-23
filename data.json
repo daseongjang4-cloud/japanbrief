@@ -4,6 +4,109 @@
     "2026-12-23": {
       "issueLabel": "2026년 12월 23일 수요일",
       "articles": []
-    }
-  }
-}
+    },
+    "2026-12-22": {
+      "issueLabel": "2026년 12월 22일 화요일",
+      "articles": [
+        {
+          "id": "tokyo-20261222-01",
+          "region": "tokyo",
+          "category": "관광·수요",
+          "lead": true,
+          "title": "【도쿄 수도권】 주말 또 눈인가…",
+          "summary": "【도쿄 수도권】 주말 또 눈인가…",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "[일본 현지] TBS NEWS DIG",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1hOHRGTlhsR3lKNG5UMnZtOEVrcmU0b1ZYYjU0Z0JBRmdrZG40VkpucE9ubHR0X2VXVGh1QmdIbWNiR2pDdmNlNE1waWNBTks1NnV2MkRfTQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261222-02",
+          "region": "tokyo",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "\"그리울 겁니다\"…日 나리타공항, 아시아나항공 마지막 비행 배웅",
+          "summary": "\"그리울 겁니다\"…日 나리타공항, 아시아나항공 마지막 비행 배웅 서울경제TV",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "서울경제TV",
+          "date": "2026-12-19",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9UQVBCazdaSlNUSGZHanJ1UGt1cWFLc1Bic0NTbGNoenhVMWRzcldaZ0dZa1BrSWZIa1I2WEJoWkZ0ZjN4TGJXaG9xNjFWd25KQWVXTnFtSUNfQ2hhSW9qbFgwYXA?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261222-03",
+          "region": "tokyo",
+          "category": "상품·채널",
+          "lead": false,
+          "title": "일본 사찰 지붕이 시계로···'1차 조기 매진' 키와메 도쿄, 내년 2월 2차 사전 예약",
+          "summary": "일본 사찰 지붕이 시계로···'1차 조기 매진' 키와메 도쿄, 내년 2월 2차 사전 예약 캠페인 인사이트",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "캠페인 인사이트",
+          "date": "2026-12-20",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5MMDBkaG1XYjdabVo0WjhHSEVKeU5oNUxhYWthTklpZGtjMHFISjRPTV9lankza3hOVDFsaWFlN1RrbWlKZUFaOEFyOEc1blN5WVdSRjRrbnJPc2pWQnVJbDlyZDVacF9OUGF0TEFVblFQXzZi?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261222-04",
+          "region": "tokyo",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "오세훈 “스크린도어 과감한 투자 효과”…도쿄 사고에 서울 정책 재조명",
+          "summary": "오세훈 “스크린도어 과감한 투자 효과”…도쿄 사고에 서울 정책 재조명 이투데이",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "이투데이",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9XZXgweENYNHA2YVgza3lEM2FCVXJDNFBWVWNqcjhDTWpWNG9BOWhGUmhhQ2dHeHZ0NU9XX1NsRnFJbDJBYVNmOEV4MnRqZEZIV2xMNQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-01",
+          "region": "hokkaido",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "발표중 “홋카이도·산리쿠 오키후발 지진 주의 정보”(IAT 이와테 아사히 TV)",
+          "summary": "발표중 “홋카이도·산리쿠 오키후발 지진 주의 정보”(IAT 이와테 아사히 TV) Yahoo!뉴스",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "[일본 현지] Yahoo!ニュース",
+          "date": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBxdEhmYXpmMjRxYjEtN3lSbWdpcXBnRnpsVUYtQ1VkUmthbnA4ODMtSzhjSERTTWprT2ozQjlGLVhTc0hOQ2cyellTanZod1pMYkZNS28wcDNSZWFzSW9wWnR6UzBIY25JQUtGMXJ5cmNiR3ZKOTYtN1l0SkJyU3c?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-02",
+          "region": "hokkaido",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "눈을 맞으러 삿포로에 갔습니다",
+          "summary": "눈을 맞으러 삿포로에 갔습니다 보그 코리아 (Vogue Korea)",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "보그 코리아 (Vogue Korea)",
+          "date": "2026-12-18",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOam91TFFNV2VydGswMDkwTnJ2dGFjOTlSZnphU2hScE41TUZYVHpNb3JuWjRSRjhOb21lTWZNUDF3aFF2b3VqSWZpem1UYUFIcVNGdGhneU8wZnVabXdUUXg5YV8wd2NzYWNjQzA1cWd1VFJVSUZwTmtLcGZhRmU0WTI3NG11UGg0QzNqdjBiYTQ4NlJOeHY2QkY2eThJVGpMcEttc1g5eW5rTDFUeEJiRmtWMW5NV3ZlY1FqbmNsdldrT0h0dTNndWVRWHlQVnBXN3I5MFFSM1BjazFXdmdSRlVYYlJHUzM0Nm03Qg?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-03",
+          "region": "hokkaido",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "日홋카이도 관광버스 화재, 40여명 대피…한국인 확인 안돼",
+          "summary": "日홋카이도 관광버스 화재, 40여명 대피…한국인 확인 안돼 동아일보",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "동아일보",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1HQmFzVktubXdyMHIwdFBkOFdURFhIUWpFMVQwTHRKbzdlQ3J5aVRZODc4VDFKZ0pORlc2VFpsMEhBTUE5bWVTV3Rnd3ZIZ290ZjY5RzVZSUprSlpSSzQxTTh2QkVGWFpodWtUU3ZmUHZnOW_SAWZBVV95cUxQWXBXQUg2QlFDWlF4cTNJTFVWNFRaV3BMcF9Jdmx4VEdodkZZNTNxQWttODdaYVJ1aThoZFloSV9QLWxkOEdOTHM5UWJTX0lyX2pObXV1SE52RmRoR0ZoNjdFcUlfN1E?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261222-04",
+          "region": "hokkaido",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "이번 주말 삿포로 나들이는 여기! 추천 주말 이벤트 BEST 3【2026년 12월 26일~27일】",
+          "summary": "이번 주말 삿포로 나들이는 여기! 추천 주말 이벤트 BEST 3【2026년 12월 26일~27일】 domingo.ne.jp",
+          "point": "후속 경보·대피 동선 및 항공/노선 변동을 출발 전 안내에 반영하세요.",
+          "source": "domingo.ne.jp",
+          "date": "2026-12-19",
+          "url": "
