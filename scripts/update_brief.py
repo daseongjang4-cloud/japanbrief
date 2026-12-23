@@ -4,6 +4,7 @@ import html
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -188,18 +189,18 @@ def is_fresh_by_category(item_date_str: str, cat: str, title: str, desc: str, to
     except Exception:
         return False
     age_days = (today_dt - pub_dt).days
-    if age_days < 0 or age_days > 3:
+    if age_days < 0 or age_days > 7:
         return False
     blob = f"{title} {desc}".lower()
     if any(k in blob for k in ["예보", "적설", "강설", "폭설", "눈이", "눈의 가능성", "날씨", "기온", "警報", "雪"]):
         return age_days <= 1
     if cat == "재난·안전" or is_disaster_item(title, desc):
         if any(k.lower() in blob for k in MAJOR_DISASTER_FOLLOWUP):
-            return age_days <= 3
+            return True
         return age_days <= 1
     if cat == "상품·채널":
-        return age_days <= 2
-    return age_days <= 2
+        return age_days <= 7
+    return age_days <= 3
 
 
 def normalize_source(source: str, lang: str) -> str:
@@ -330,16 +331,17 @@ def translate_ja_fallback(text: str) -> str:
         return text
     q = urllib.parse.quote(text[:400])
     url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=ko&dt=t&q={q}"
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        if isinstance(data, list) and data and isinstance(data[0], list):
-            out = "".join(part[0] for part in data[0] if part and part[0]).strip()
-            if out:
-                return clean_text(out)
-    except Exception:
-        pass
+    for _ in range(2):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            if isinstance(data, list) and data and isinstance(data[0], list):
+                out = "".join(part[0] for part in data[0] if part and part[0]).strip()
+                if out:
+                    return clean_text(out)
+        except Exception:
+            time.sleep(0.5)
     return text
 
 
@@ -359,21 +361,29 @@ def gemini_translate_and_summarize(articles: list[dict], api_key: str) -> list[d
         "contents": [{"parts": [{"text": json.dumps(articles, ensure_ascii=False)}]}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            res = json.loads(resp.read().decode("utf-8"))
-        enriched = json.loads(res["candidates"][0]["content"]["parts"][0]["text"])
-        by_id = {e["id"]: e for e in enriched if isinstance(e, dict) and "id" in e}
-        for a in articles:
-            e = by_id.get(a["id"])
-            if e:
-                for k in ("title", "category", "summary", "point"):
-                    if e.get(k):
-                        a[k] = clean_text(e[k])
-    except Exception as exc:
-        print(f"[WARN] Gemini 호출 실패: {type(exc).__name__}")
+    models = ("gemini-2.5-flash", "gemini-2.0-flash")
+    for model in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+            enriched = json.loads(res["candidates"][0]["content"]["parts"][0]["text"])
+            by_id = {e["id"]: e for e in enriched if isinstance(e, dict) and "id" in e}
+            for a in articles:
+                e = by_id.get(a["id"])
+                if e:
+                    for k in ("title", "category", "summary", "point"):
+                        if e.get(k):
+                            a[k] = clean_text(e[k])
+            return articles
+        except Exception as exc:
+            print(f"[WARN] Gemini 호출 실패 ({model}): {type(exc).__name__}")
     return articles
 
 
@@ -381,7 +391,7 @@ def score_priority(item: dict, today_str: str) -> int:
     blob = f"{item['title']} {item['desc']}".lower()
     score = 0
     if item.get("date") == today_str:
-        score += 30
+        score += 20
     if any(k in blob for k in ["지진", "강진", "후발지진", "쓰나미", "탈선", "결항", "운휴", "폭설", "대피"]):
         score += 10
     if item.get("lang") == "ko":
@@ -427,20 +437,25 @@ def main() -> None:
     q1 = build_queries("1d")
     q2 = build_queries("2d")
     q4 = build_queries("4d")
+    q7 = build_queries("7d")
     pools = {
         "tokyo": (
             fetch_google_rss(q1["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ko_disaster"], "ko", 12)
-            + fetch_google_rss(q4["tokyo"]["ko_main"], "ko", 20)
+            + fetch_google_rss(q4["tokyo"]["ko_main"], "ko", 25)
+            + fetch_google_rss(q7["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ja"], "ja", 15)
+            + fetch_google_rss(q4["tokyo"]["ja"], "ja", 15)
         ),
         "hokkaido": (
             fetch_google_rss(q1["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["hokkaido"]["ko_disaster"], "ko", 12)
-            + fetch_google_rss(q4["hokkaido"]["ko_main"], "ko", 20)
+            + fetch_google_rss(q4["hokkaido"]["ko_main"], "ko", 25)
+            + fetch_google_rss(q7["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["hokkaido"]["ja"], "ja", 15)
+            + fetch_google_rss(q4["hokkaido"]["ja"], "ja", 15)
         ),
     }
 
@@ -459,7 +474,7 @@ def main() -> None:
         try:
             pub_dt = datetime.date.fromisoformat(item["date"])
             age_days = (kst_today - pub_dt).days
-            if age_days > 3 or age_days < 0:
+            if age_days > 7 or age_days < 0:
                 return False
         except Exception:
             return False
@@ -519,6 +534,18 @@ def main() -> None:
                 break
             try_add(region, item, True, False, True, True, True)
 
+    for region in ("tokyo", "hokkaido"):
+        for item in sorted(pools[region], key=lambda x: (-score_priority(x, today_str), 1 if x["lang"] == "ja" else 0)):
+            if len(picked_by_region[region]) >= TARGET_PER_REGION:
+                break
+            try_add(region, item, False, False, False, True, False)
+
+    for region in ("tokyo", "hokkaido"):
+        for item in pools["tokyo"] + pools["hokkaido"]:
+            if len(picked_by_region[region]) >= TARGET_PER_REGION:
+                break
+            try_add(region, item, False, False, False, False, False)
+
     new_articles = []
     used_thumbs = set()
     for region in ("tokyo", "hokkaido"):
@@ -545,6 +572,10 @@ def main() -> None:
     if gemini_key and new_articles:
         new_articles = gemini_translate_and_summarize(new_articles, gemini_key)
         for a in new_articles:
+            if has_kana(a.get("title", "")):
+                a["title"] = translate_ja_fallback(a["title"])
+            if has_kana(a.get("summary", "")):
+                a["summary"] = translate_ja_fallback(a["summary"])
             if is_blocked(f"{a.get('title', '')} {a.get('summary', '')}", a.get("url", "")):
                 a["title"] = re.sub(r"(하츠웨이브|부산|김해|쇼케이스)", "일본 현지", a.get("title", ""))
                 a["category"] = "관광·수요"
