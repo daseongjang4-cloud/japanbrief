@@ -60,11 +60,11 @@ def build_queries(window: str) -> dict:
         "tokyo": {
             "ko_main": (
                 f"(도쿄 OR 관동 OR 나리타 OR 하네다) (항공 OR 노선 OR 관광 OR 여행 OR 결항 OR 운휴 OR 입국 OR 정책 OR 폭설) "
-                f"-부산 -김해 -증시 -닛케이 -콘서트 -아시아나 when:{window}"
+                f"-부산 -김해 -증시 -닛케이 -콘서트 -아시아나 -화천 -산천어 -가상자산 -파생상품 -토큰포스트 when:{window}"
             ),
             "ko_disaster": (
                 f"(도쿄 OR 관동 OR 난카이) (지진 OR 쓰나미 OR 화재 OR 사고 OR 탈선 OR 경보) "
-                f"-부산 -김해 -해킹 when:{window}"
+                f"-부산 -김해 -해킹 -화천 -가상자산 when:{window}"
             ),
             "ja": (
                 f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 観光 OR 脱線) "
@@ -74,11 +74,11 @@ def build_queries(window: str) -> dict:
         "hokkaido": {
             "ko_main": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루) (항공 OR 노선 OR 관광 OR 여행 OR 폭설 OR 결항 OR 운휴 OR 숙박) "
-                f"-부산 -김해 -증시 -콘서트 -아시아나 -제주도의회 when:{window}"
+                f"-부산 -김해 -증시 -콘서트 -아시아나 -제주도의회 -화천 -산천어 -가상자산 when:{window}"
             ),
             "ko_disaster": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 구시로) (지진 OR 후발지진 OR 쓰나미 OR 화재 OR 폭설 OR 사고) "
-                f"-부산 -김해 -제주도의회 when:{window}"
+                f"-부산 -김해 -제주도의회 -화천 when:{window}"
             ),
             "ja": (
                 f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 大雪 OR 地震 OR 観光 OR 脱線) "
@@ -105,6 +105,8 @@ HARD_BLOCK_TERMS = [
     "아시아나", "스타얼라이언스", "라운지", "단거리", "맥주", "폴스타", "polestar", "fathom",
     "미국본토", "미국 본토", "米国本土", "サンフランシスコ", "샌프란시스코", "유나이티드항공", "ユナイテッド航空",
     "제주도의회", "우박 피해", "도의회", "시의회",
+    "화천", "산천어", "전광판", "reporternside",
+    "가상자산", "파생상품", "토큰포스트", "금융거래소",
 ]
 
 BLOCK_TERMS = [
@@ -119,7 +121,7 @@ BLOCK_TERMS = [
     "내슈빌", "테네시", "애틀랜타", "베트남", "하노이", "호치민", "다낭", "인사이드비나", "OAG",
 ]
 
-BLOCK_DOMAINS = {"brunch.co.kr", "medium.com", "domingo.ne.jp", "fathomjournal.com"}
+BLOCK_DOMAINS = {"brunch.co.kr", "medium.com", "domingo.ne.jp", "fathomjournal.com", "reporternside.com"}
 
 TOKEN_STOPWORDS = {
     "일본", "도쿄", "동경", "관동", "간토", "나리타", "하네다", "홋카이도", "북해도", "삿포로", "신치토세",
@@ -416,7 +418,6 @@ def translate_ja_to_ko(text: str, api_key: str = "") -> str:
 
     q = urllib.parse.quote(src)
 
-    # 1. Google clients5 endpoint
     try:
         url = f"https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=ja&tl=ko&q={q}"
         req = urllib.request.Request(url, headers=HEADERS)
@@ -435,7 +436,6 @@ def translate_ja_to_ko(text: str, api_key: str = "") -> str:
     except Exception:
         pass
 
-    # 2. Google translate gtx endpoint
     try:
         url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=ko&dt=t&q={q}"
         req = urllib.request.Request(url, headers=HEADERS)
@@ -449,7 +449,6 @@ def translate_ja_to_ko(text: str, api_key: str = "") -> str:
     except Exception:
         pass
 
-    # 3. MyMemory independent free translation API
     try:
         url = f"https://api.mymemory.translated.net/get?q={q}&langpair=ja|ko"
         req = urllib.request.Request(url, headers=HEADERS)
@@ -462,7 +461,6 @@ def translate_ja_to_ko(text: str, api_key: str = "") -> str:
     except Exception:
         pass
 
-    # 4. Gemini single-item fallback
     if api_key:
         out = gemini_translate_single(src, api_key)
         if out and not has_kana(out):
@@ -618,14 +616,13 @@ def main() -> None:
         if check_ja_cap and is_ja and ja_total >= JA_TOTAL_MAX:
             return False
 
-        # 번역 전 1차 권역 체크 (API 낭비 및 429 방지)
         if check_region and not is_region_match(region, item["title"], item["desc"]):
             return False
 
         if is_ja:
             title_ko = translate_ja_to_ko(item["title"], gemini_key)
             if has_kana(title_ko):
-                return False  # 번역 실패한 일본어 원문은 절대 노출 금지
+                return False
             desc_ko = translate_ja_to_ko(item["desc"], gemini_key)
             if has_kana(desc_ko):
                 desc_ko = title_ko
@@ -671,7 +668,6 @@ def main() -> None:
         picked_by_region[region].append({**item, "title_ko": title_ko, "desc_ko": desc_ko, "cat": cat})
         return True
 
-    # 1. 일본 현지 번역 기사 우선 1건 확보
     for region in ("tokyo", "hokkaido"):
         if ja_total >= JA_TOTAL_MIN:
             break
@@ -679,21 +675,18 @@ def main() -> None:
             if item["lang"] == "ja" and try_add(region, item, True, True, True, True):
                 break
 
-    # 2. 엄격 기준 채우기 (최신 + 카테고리 분산 + 중복 차단)
     for region in ("tokyo", "hokkaido"):
         for item in sorted(pools[region], key=lambda x: (-score_priority(x, today_str), 1 if x["lang"] == "ja" else 0, 1 if extract_domain(x["url"]) in past_domains else 0)):
             if len(picked_by_region[region]) >= TARGET_PER_REGION:
                 break
             try_add(region, item, True, True, True, True)
 
-    # 3. 카테고리 상한만 완화 (중복·일본어 차단 유지)
     for region in ("tokyo", "hokkaido"):
         for item in sorted(pools[region], key=lambda x: (-score_priority(x, today_str), 1 if x["lang"] == "ja" else 0)):
             if len(picked_by_region[region]) >= TARGET_PER_REGION:
                 break
             try_add(region, item, True, False, True, True)
 
-    # 4. 날짜 기준 완화 (7일 내, 중복·권역·일본어 차단 유지)
     for region in ("tokyo", "hokkaido"):
         for item in sorted(pools[region], key=lambda x: (-score_priority(x, today_str), 1 if x["lang"] == "ja" else 0)):
             if len(picked_by_region[region]) >= TARGET_PER_REGION:
@@ -725,13 +718,14 @@ def main() -> None:
     if gemini_key and new_articles:
         new_articles = gemini_translate_and_summarize(new_articles, gemini_key)
 
-    # 최종 한국어·안전 검증
     clean_articles = []
     for a in new_articles:
         if has_kana(a.get("title", "")):
             a["title"] = translate_ja_to_ko(a["title"], gemini_key)
         if has_kana(a.get("summary", "")):
             a["summary"] = translate_ja_to_ko(a["summary"], gemini_key)
+        if is_blocked(f"{a.get('title', '')} {a.get('summary', '')}", a.get("url", "")):
+            continue
         if has_kana(a.get("title", "")):
             continue
         if has_kana(a.get("summary", "")):
