@@ -206,10 +206,17 @@
       background: #eae8e1;
     }
     .lead-body { padding: 20px 22px 22px; }
-    .badge-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 8px; }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
     .badge-region { font-weight: 700; color: var(--accent); letter-spacing: -0.01em; }
     .badge-cat { color: var(--ink-sub); border-left: 1px solid var(--line); padding-left: 8px; font-weight: 500; }
-    .badge-date { color: var(--ink-muted); margin-left: auto; font-size: 12px; }
+    .badge-date { color: var(--ink-muted); margin-left: auto; font-size: 11px; white-space: nowrap; }
     .lead-title {
       font-family: "Noto Serif KR", Georgia, serif;
       font-size: clamp(22px, 2.4vw, 29px);
@@ -436,6 +443,13 @@
     const regionName = (r) => r === "tokyo" ? "동경·관동" : "북해도";
     const imgErrAttr = (r) => `onerror="this.onerror=null; this.src='${FALLBACK_IMG[r] || FALLBACK_IMG.tokyo}';"`;
 
+    function dateBadgeHtml(item) {
+      const pub = item.date || "";
+      const issueTag = state.query && item._issueDate ? ` · 이슈 ${item._issueDate}` : "";
+      if (!pub && !issueTag) return "";
+      return `<span class="badge-date">${pub}${issueTag}</span>`;
+    }
+
     function wmoToKr(code) {
       if (code === 0) return "맑음";
       if (code <= 2) return "구름 조금";
@@ -560,7 +574,7 @@
         if (state.region !== "all" && a.region !== state.region) return false;
         if (state.category !== "all" && a.category !== state.category) return false;
         if (state.query) {
-          const blob = `${a.title} ${a.summary} ${a.point || ""} ${a.source}`.toLowerCase();
+          const blob = `${a.title} ${a.summary} ${a.point || ""} ${a.source} ${a.date || ""} ${a._issueDate || ""}`.toLowerCase();
           if (!blob.includes(state.query)) return false;
         }
         return true;
@@ -575,6 +589,7 @@
             <div class="badge-row">
               <span class="badge-region">${regionName(item.region)}</span>
               <span class="badge-cat">${item.category}</span>
+              ${dateBadgeHtml(item)}
             </div>
             <div class="card-title">${item.title}</div>
             <div class="card-summary">${item.summary}</div>
@@ -623,7 +638,7 @@
               <div class="badge-row">
                 <span class="badge-region">${regionName(lead.region)}</span>
                 <span class="badge-cat">${lead.category}</span>
-                <span class="badge-date">${lead.date}</span>
+                ${dateBadgeHtml(lead)}
               </div>
               <h2 class="lead-title">${lead.title}</h2>
               <p class="lead-summary">${lead.summary}</p>
@@ -642,6 +657,7 @@
                   <div class="badge-row" style="margin-bottom:2px;">
                     <span class="badge-region">${regionName(item.region)}</span>
                     <span class="badge-cat">${item.category}</span>
+                    ${dateBadgeHtml(item)}
                   </div>
                   <div class="side-title">${item.title}</div>
                   <div class="side-summary">${item.summary}</div>
