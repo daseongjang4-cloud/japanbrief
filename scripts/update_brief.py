@@ -60,11 +60,12 @@ def build_queries(window: str) -> dict:
         "tokyo": {
             "ko_main": (
                 f"(도쿄 OR 관동 OR 나리타 OR 하네다) (항공 OR 노선 OR 관광 OR 여행 OR 결항 OR 운휴 OR 입국 OR 정책 OR 폭설) "
-                f"-부산 -김해 -증시 -닛케이 -콘서트 -아시아나 -화천 -산천어 -가상자산 -파생상품 -토큰포스트 when:{window}"
+                f"-부산 -김해 -증시 -닛케이 -콘서트 -아시아나 -화천 -산천어 -가상자산 -파생상품 -토큰포스트 "
+                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 when:{window}"
             ),
             "ko_disaster": (
                 f"(도쿄 OR 관동 OR 난카이) (지진 OR 쓰나미 OR 화재 OR 사고 OR 탈선 OR 경보) "
-                f"-부산 -김해 -해킹 -화천 -가상자산 when:{window}"
+                f"-부산 -김해 -해킹 -화천 -가상자산 -타히티 -파페에테 -고독사 -도시농업 -서울시 when:{window}"
             ),
             "ja": (
                 f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 観光 OR 脱線) "
@@ -74,11 +75,12 @@ def build_queries(window: str) -> dict:
         "hokkaido": {
             "ko_main": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루) (항공 OR 노선 OR 관광 OR 여행 OR 폭설 OR 결항 OR 운휴 OR 숙박) "
-                f"-부산 -김해 -증시 -콘서트 -아시아나 -제주도의회 -화천 -산천어 -가상자산 when:{window}"
+                f"-부산 -김해 -증시 -콘서트 -아시아나 -제주도의회 -화천 -산천어 -가상자산 "
+                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 when:{window}"
             ),
             "ko_disaster": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 구시로) (지진 OR 후발지진 OR 쓰나미 OR 화재 OR 폭설 OR 사고) "
-                f"-부산 -김해 -제주도의회 -화천 when:{window}"
+                f"-부산 -김해 -제주도의회 -화천 -타히티 -파페에테 -고독사 -도시농업 -서울시 when:{window}"
             ),
             "ja": (
                 f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 大雪 OR 地震 OR 観光 OR 脱線) "
@@ -107,6 +109,7 @@ HARD_BLOCK_TERMS = [
     "제주도의회", "우박 피해", "도의회", "시의회",
     "화천", "산천어", "전광판", "reporternside",
     "가상자산", "파생상품", "토큰포스트", "금융거래소",
+    "타히티", "파페에테", "고독사", "고독감", "도시농업", "치유농업", "서울시",
 ]
 
 BLOCK_TERMS = [
