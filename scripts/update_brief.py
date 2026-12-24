@@ -255,6 +255,8 @@ def event_cluster_key(title: str) -> str:
         "대피" in t and ("초긴장" in t or "큰 게 온다" in t)
     ):
         return "cluster:earthquake"
+    if ("열차" in t or "지하철" in t or "전철" in t) and ("탈선" in t or "脱線" in t):
+        return "cluster:tokyo_train_derailment"
     if ("오시아게" in t or "게이세이" in t or "京成" in t) and ("탈선" in t or "脱線" in t):
         return "cluster:keisei_derailment"
     if ("수도권" in t or "도쿄" in t or "首都圏" in t) and ("눈" in t or "적설" in t or "폭설" in t or "雪" in t):
