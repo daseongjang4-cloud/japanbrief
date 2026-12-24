@@ -13,7 +13,7 @@ from pathlib import Path
 
 DATA_PATH = Path("data.json")
 MAX_ARCHIVE_DAYS = 30
-RECENT_PENALTY_DAYS = 3
+RECENT_PENALTY_DAYS = 5
 TARGET_PER_REGION = 4
 MAX_DISASTER_PER_REGION = 2
 MAX_PER_CATEGORY_TOTAL = 2
@@ -61,7 +61,7 @@ def build_queries(window: str) -> dict:
             "ko_main": (
                 f"(도쿄 OR 관동 OR 나리타 OR 하네다) (항공 OR 노선 OR 관광 OR 여행 OR 결항 OR 운휴 OR 입국 OR 정책 OR 폭설) "
                 f"-부산 -김해 -증시 -닛케이 -콘서트 -아시아나 -화천 -산천어 -가상자산 -파생상품 -토큰포스트 "
-                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 when:{window}"
+                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 when:{window}"
             ),
             "ko_disaster": (
                 f"(도쿄 OR 관동 OR 난카이) (지진 OR 쓰나미 OR 화재 OR 사고 OR 탈선 OR 경보) "
@@ -69,14 +69,14 @@ def build_queries(window: str) -> dict:
             ),
             "ja": (
                 f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 観光 OR 脱線) "
-                f"-株価 -ハッキング -東電 -米国本土 when:{window}"
+                f"-株価 -ハッキング -東電 -米国本土 -学会 -受賞 when:{window}"
             ),
         },
         "hokkaido": {
             "ko_main": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루) (항공 OR 노선 OR 관광 OR 여행 OR 폭설 OR 결항 OR 운휴 OR 숙박) "
                 f"-부산 -김해 -증시 -콘서트 -아시아나 -제주도의회 -화천 -산천어 -가상자산 "
-                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 when:{window}"
+                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 when:{window}"
             ),
             "ko_disaster": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 구시로) (지진 OR 후발지진 OR 쓰나미 OR 화재 OR 폭설 OR 사고) "
@@ -84,7 +84,7 @@ def build_queries(window: str) -> dict:
             ),
             "ja": (
                 f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 大雪 OR 地震 OR 観光 OR 脱線) "
-                f"-株価 -ハッキング -米国本土 -サンフランシスコ when:{window}"
+                f"-株価 -ハッキング -米国本土 -サンフランシスコ -学会 -受賞 when:{window}"
             ),
         },
     }
@@ -110,6 +110,7 @@ HARD_BLOCK_TERMS = [
     "화천", "산천어", "전광판", "reporternside",
     "가상자산", "파생상품", "토큰포스트", "금융거래소",
     "타히티", "파페에테", "고독사", "고독감", "도시농업", "치유농업", "서울시",
+    "수상", "표창", "발표상", "석사", "수산 증식", "학회", "대학원", "国立大学法人", "구두 발표",
 ]
 
 BLOCK_TERMS = [
@@ -159,12 +160,14 @@ def clean_text(text: str) -> str:
 
 
 def norm_title(title: str) -> str:
-    return re.sub(r"[^가-힣a-zA-Z0-9]", "", (title or "").lower())[:18]
+    t = re.sub(r"^[日\s]+", "", (title or "").lower())
+    return re.sub(r"[^가-힣a-zA-Z0-9]", "", t)[:18]
 
 
 def extract_content_tokens(title: str) -> set[str]:
-    toks = re.findall(r"[가-힣]{2,}|[a-z0-9]{3,}", (title or "").lower())
-    return {t for t in toks if t not in TOKEN_STOPWORDS}
+    t = re.sub(r"^[日\s]+", "", (title or "").lower())
+    toks = re.findall(r"[가-힣]{2,}|[a-z0-9]{3,}", t)
+    return {tok for tok in toks if tok not in TOKEN_STOPWORDS}
 
 
 def is_similar_title(title: str, existing_token_sets: list[set[str]]) -> bool:
@@ -245,7 +248,7 @@ def normalize_source(source: str, lang: str) -> str:
 
 
 def event_cluster_key(title: str) -> str:
-    t = (title or "").lower()
+    t = re.sub(r"^[日\s]+", "", (title or "").lower())
     if ("버스" in t or "관광버스" in t) and ("화재" in t or "대피" in t or "불" in t):
         return "cluster:hokkaido_bus_fire"
     if any(k in t for k in ["지진", "강진", "여진", "후발지진", "거대지진", "쓰나미", "地震", "津波", "後発地震"]) or (
