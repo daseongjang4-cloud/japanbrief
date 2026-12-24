@@ -1,6 +1,123 @@
 {
-  "defaultDate": "2026-12-24",
+  "defaultDate": "2026-12-25",
   "issues": {
+    "2026-12-25": {
+      "issueLabel": "2026년 12월 25일 금요일",
+      "articles": [
+        {
+          "id": "tokyo-20261225-01",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": true,
+          "title": "나리타공항 11월 국제화물편 3%증가의 3021회 태평양선 등 늘어난다 | 항공 | 뉴스",
+          "summary": "나리타공항 11월 국제화물편 3%증가의 3021회 태평양선 등 늘어난다 | 항공 | 뉴스 Daily Cargo 전자판",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] Daily Cargo電子版",
+          "date": "2026-12-25",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9hMUJiNklHU205VmF6UUhMUDlTcmRGd05GZnR5aUdNaU1aZGF1encwc3FVaXpqMGxBbVFYd0pIbHljY1JOT0JkRzNfMVpTQ2FrOFo4ZDI0S2RWSkZqdnI1REdPWmtUckJJ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261225-02",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "게이세이 전철의 역별 승강 인원 랭킹【2025년도】오시아게 23만명 초과, 닛포리·나리타 공항·신쓰다누마는? 신형 유료 특급 3900형의 동향도 정리",
+          "summary": "게이세이 전철의 역별 승강 인원 랭킹【2025년도】오시아게 23만명 초과, 닛포리·나리타 공항·신쓰다누마는? 신형 유료 특급 3900형의 동향도 정리 여행과 외출 철도 채널",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] 旅 鉄道",
+          "date": "2026-12-25",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5rbmNvSGc1M0dybF9Wb0NWQ2dNTjFlT3JiTlVjMi1XN1k3cElINkxUYkcxYk1udWozOVRaSzgyWm9laVZGOXBXLXduVHQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261225-03",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "상품·채널",
+          "lead": false,
+          "title": "도쿄 아파트 가격이 사상 최저 수준으로 급격히 하락했습니다.",
+          "summary": "도쿄 아파트 가격이 사상 최저 수준으로 급격히 하락했습니다. Vietnam.vn",
+          "point": "노선·예약 수요 변화와 현지 프로모션 동향을 상품 운영에 참고하세요.",
+          "source": "Vietnam.vn",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFByLVV4UXUtY09iUTc0bW9vMl9Xd1pzYVdtdHRiRVdIdFdza1ltdU9zUVRaSHNONXh1dFJhV1ptTzl2YjBmbVdRbVB4LUd2bW1PcXNJcUNlTFk4cHdWeFZyeFgzNDg1U2hobnRhQlV0SUF6Y2dPRFpZ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261225-04",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "“도쿄메트로에 물건 두고 내렸다면”…날짜별로 달라지는 보관처",
+          "summary": "“도쿄메트로에 물건 두고 내렸다면”…날짜별로 달라지는 보관처 비건뉴스",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "비건뉴스",
+          "date": "2026-12-24",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBGYWhqRWVpcGgtMFU3Tm9CazFPeG5DMWFrZGROejd6Wm5rSzZnQlNSSm1uY3BzUl9jaXlvVFBiVEVPZjMwSE5aT1VYblpOYTVOZWYxUUR2d0Y5TlRxOF9FbUJSQVZ2Zw?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261225-01",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "에어 캐나다(TSX:AC)의 새로운 삿포로 노선이 주주들에게 어떤 의미를 갖는가",
+          "summary": "에어 캐나다(TSX:AC)의 새로운 삿포로 노선이 주주들에게 어떤 의미를 갖는가 Simply Wall St",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "Simply Wall St",
+          "date": "2026-12-24",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPOGI0OUN3bDljZEYwRE45VG1FZGpHaU5oaTdJZF8tZF9PUVBjb3BZbHVOMTJBd3JSUUtVRm4xd3RRM3lEdklOWGFXRnJDSGRYSVVENTY5MXY4RlNyODFxVG9pWEQ2bFc2MUtQdmhlTDEzSkROanJwbUd6SWdVd0RMX0V0VkJ5QU0xSU14bi1YYmlQWXptN1R6elBHcjDSAaIBQVVfeXFMTXh2ck9VbEVvOHNtQUtYTGNKemg4cldPVVhHRXBIOXo5S1pwbzZnUlFQS1ZUTGFmaFhjRm8zM1pZelMybUx6YnltblpaSjFKUW42VVFQejQ2VGh0c1hXaGN2RG1FSFhENTR5QXZ4YWJyZzgzUDZKeklfRnFZYllyYmszTENscjUwc3VmYmFIZnlSNV9vWVJ4YUh0dDJVQTRfRlNn?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261225-02",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "홋카이도 시카리베쓰호 얼음 마을 2027년 1월 28일 개장",
+          "summary": "홋카이도 시카리베쓰호 얼음 마을 2027년 1월 28일 개장 비건뉴스",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "비건뉴스",
+          "date": "2026-12-24",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5SMEtZQWxZbkpaRllySWVaY3A0cGRUYTIwOWdpam80QmtnVENRMEdMS1hzMlJQTHJseG9PSWltcFFCSm1SMURUX0JXVFFmcW1PRzhWUmdESk5uZGRSSlNtaE1HcTkxQQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261225-03",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "러시아 구속 홋카이도 신문기자와 세 번째 영사 면회, 건강에 문제 없어",
+          "summary": "러시아 구속 북카이도 신문기자와 세번째 영사 면회, 건강에 문제 없어",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "NHK",
+          "date": "2026-12-24",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1jN3BydVgxTHRaQVpRdjhHLS1mRVBXQ1JIamR5U082X3AxdHd1SW1XeEJpNnpRRHMxV3puTS1ZT2dpdTlUbTNLeUlVVkZNUlg1OGhmb0tLNHotR0tITnBIaXlvZTFZX00?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261225-04",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "日홋카이도 관광버스 화재, 40여명 대피…한국인 확인 안돼",
+          "summary": "日홋카이도 관광버스 화재, 40여명 대피…한국인 확인 안돼 동아일보",
+          "point": "현지 기상·재난 속보와 대피 동선을 확인해 출발 전·체류 중 안전 안내에 반영하세요.",
+          "source": "동아일보",
+          "date": "2026-12-21",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1HQmFzVktubXdyMHIwdFBkOFdURFhIUWpFMVQwTHRKbzdlQ3J5aVRZODc4VDFKZ0pORlc2VFpsMEhBTUE5bWVTV3Rnd3ZIZ290ZjY5RzVZSUprSlpSSzQxTTh2QkVGWFpodWtUU3ZmUHZnOW_SAWZBVV95cUxQWXBXQUg2QlFDWlF4cTNJTFVWNFRaV3BMcF9Jdmx4VEdodkZZNTNxQWttODdaYVJ1aThoZFloSV9QLWxkOEdOTHM5UWJTX0lyX2pObXV1SE52RmRoR0ZoNjdFcUlfN1E?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    },
     "2026-12-24": {
       "issueLabel": "2026년 12월 24일 목요일",
       "articles": [
