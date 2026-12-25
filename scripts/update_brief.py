@@ -20,7 +20,6 @@ MAX_PER_CATEGORY_TOTAL = 2
 JA_TOTAL_MIN = 1
 JA_TOTAL_MAX = 2
 
-# 과거 반복 노출된 특정 기사만 핀포인트 차단 (새로 발생하는 별도 사고는 정상 수집)
 BLOCKED_URLS: set[str] = set()
 BLOCKED_TITLE_KEYS: set[str] = {
     "홋카이도관광버스화재40여명대피한국인확인안돼",
