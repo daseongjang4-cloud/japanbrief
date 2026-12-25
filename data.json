@@ -1,6 +1,95 @@
 {
-  "defaultDate": "2026-12-25",
+  "defaultDate": "2026-12-26",
   "issues": {
+    "2026-12-26": {
+      "issueLabel": "2026년 12월 26일 토요일",
+      "articles": [
+        {
+          "id": "tokyo-20261226-01",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": true,
+          "title": "26일 오후에는 도쿄도심에서도 눈의 가능성",
+          "summary": "26일 오후에는 도쿄도심에서도 눈의 가능성 ([일본 현지] Yahoo)",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] Yahoo",
+          "date": "2026-12-25",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9jRDBDSU9VLVNfNmZXX2FfR2pMYm9yNEFKUjc0VFNEZzZ5Vmt5NUdHZ3FYNkhkY05HellZUTdwUWlkUGxlMHhtTjBOd0xCM05TOTYwaGZuR1Y1bVcwTlloU1YwUVFIT3lGY0hIUUJULUpHZEd6N3lyQ2N6NzBpQUE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261226-02",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "도쿄환시｜달러·엔 162엔 턱밑…월가 전망 147엔 대 164엔",
+          "summary": "도쿄환시｜달러·엔 162엔 턱밑…월가 전망 147엔 대 164엔 OBC 뉴스",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "OBC 뉴스",
+          "date": "2026-12-25",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9STlM2NDllNjY1X2pjQzQyOENIdnNON25IZ0tGLWR5UzBmc1o2ZDdVVVV2X0o4VFUyUmduU0E3VmFNSktDSThRN3VGaFg0U3loalZlV1JnLUVxY0ViaVdBaHdvZzhCN2JJS1E?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261226-03",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "[도쿄 14-2] 도쿄 간에이지와 기요미즈 관음당 — 에도에 옮겨 온 교토",
+          "summary": "[도쿄 14-2] 도쿄 간에이지와 기요미즈 관음당 — 에도에 옮겨 온 교토 네이버 프리미엄콘텐츠",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "네이버 프리미엄콘텐츠",
+          "date": "2026-12-25",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNeEF0b2xXNGx5NWlUZGpRUGQ3SC1XbWVyLWROZFUydzU5N2Q0bFdLZHhMaVdRZy04U182Vll3ak1KNDBuX01YWjJoSUxZUTBreGxqWS1LVk9DZEEyWXdQNEFTX0JMVUstY1Mtei0wNldOeHkxZE5QaGZ3UEY0dklXTThR?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261226-04",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "동백나무의 개화 “메지로 추심”(꽃 고요미 12/25호)",
+          "summary": "동백나무의 개화 “메지로 추심”(꽃 고요미 12/25호) 도쿄즈넷",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "주요 언론",
+          "date": "2026-12-25",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9jaDhiTGtPWUp4YTExM25SWW95N1pVcHo4SEozNTVrdGgzTnBKRTRERHUwZEVwUnJQTUc0WXJjdlZ4Z3hZWkwxMFdLYzhxYnFJSFpBTXFDcDdBd19SVzVfb0g1SDg5aFJWV0hyVnFB?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261226-01",
+          "region": "hokkaido",
+          "lang": "ja",
+          "category": "지정학·안보",
+          "lead": false,
+          "title": "폭설 경보 발령에 따른 정보",
+          "summary": "폭설 경보 발령에 따른 정보 ([일본 현지] 일본 언론)",
+          "point": "출입국·외교·안전 공지 변동을 확인해 현지 운영 리스크에 참고하세요.",
+          "source": "[일본 현지] 일본 언론",
+          "date": "2026-12-25",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFByd21TVkFNSFFyN05jZ2VqUmVJUExWOFQtNkR2aG5QMnQ3b2IyemlteExhQ3p3bU1SZWZvQjJkeFB2aG4zejJUNGFfSEZCcS1wdmtldzRnZw?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261226-02",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "【쓰카구치】 파티스리 세쿠부부레, 일본산 딸기와 홋카이도산 생크림을 사용한 쇼트케이크가 인기",
+          "summary": "【쓰카구치】파티스리 세쿠부부레, 일본산 딸기와 홋카이도산 생크림을 사용한 쇼트케이크가 인기 Kiss PRESS(키스 프레스)",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "Kiss PRESS",
+          "date": "2026-12-25",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9DdmlDOTVJYTBDVEYtQUUzaDJ1Y3VRcDcwR1lyS1g1WGtEUDYxemdVNE9TWjVQbFFvT2VJcDZzcWhneGJDM2JER19iODM0Z20z?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    },
     "2026-12-25": {
       "issueLabel": "2026년 12월 25일 금요일",
       "articles": [
