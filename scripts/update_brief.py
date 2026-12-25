@@ -20,6 +20,12 @@ MAX_PER_CATEGORY_TOTAL = 2
 JA_TOTAL_MIN = 1
 JA_TOTAL_MAX = 2
 
+# 과거 반복 노출된 특정 기사만 핀포인트 차단 (새로 발생하는 별도 사고는 정상 수집)
+BLOCKED_URLS: set[str] = set()
+BLOCKED_TITLE_KEYS: set[str] = {
+    "홋카이도관광버스화재40여명대피한국인확인안돼",
+}
+
 THUMB_POOLS = {
     "tokyo": [
         "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80",
@@ -59,28 +65,30 @@ def build_queries(window: str) -> dict:
     return {
         "tokyo": {
             "ko_main": (
-                f"(도쿄 OR 관동 OR 나리타 OR 하네다) (항공 OR 노선 OR 관광 OR 여행 OR 결항 OR 운휴 OR 입국 OR 정책 OR 폭설) "
-                f"-부산 -김해 -증시 -닛케이 -콘서트 -아시아나 -화천 -산천어 -가상자산 -파생상품 -토큰포스트 "
-                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 -아파트 -주주 -보관처 when:{window}"
+                f"(도쿄 OR 관동 OR 나리타 OR 하네다) (항공 OR 노선 OR 관광 OR 여행 OR 결항 OR 운휴 OR 입국 OR 정책 OR 폭설 OR 공연 OR 돔투어) "
+                f"-부산 -김해 -증시 -닛케이 -아시아나 -화천 -산천어 -가상자산 -파생상품 -토큰포스트 "
+                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 -아파트 -주주 -보관처 "
+                f"-엔하이픈 -스타뉴스 -팸타임스 -데이트 -화과자 -말차 -러시아구속 -영사면회 when:{window}"
             ),
             "ko_disaster": (
                 f"(도쿄 OR 관동 OR 난카이) (지진 OR 쓰나미 OR 화재 OR 사고 OR 탈선 OR 경보) "
-                f"-부산 -김해 -해킹 -화천 -가상자산 -타히티 -파페에테 -고독사 -도시농업 -서울시 when:{window}"
+                f"-부산 -김해 -해킹 -화천 -가상자산 -타히티 -파페에테 -고독사 -도시농업 -서울시 -엔하이픈 -스타뉴스 when:{window}"
             ),
             "ja": (
-                f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 観光 OR 脱線) "
+                f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 観光 OR 脱線 OR 公演) "
                 f"-株価 -ハッキング -東電 -米国本土 -学会 -受賞 when:{window}"
             ),
         },
         "hokkaido": {
             "ko_main": (
-                f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루) (항공 OR 노선 OR 관광 OR 여행 OR 폭설 OR 결항 OR 운휴 OR 숙박) "
-                f"-부산 -김해 -증시 -콘서트 -아시아나 -제주도의회 -화천 -산천어 -가상자산 "
-                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 -주주 when:{window}"
+                f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루) (항공 OR 노선 OR 관광 OR 여행 OR 폭설 OR 결항 OR 운휴 OR 숙박 OR 공연 OR 페스티벌) "
+                f"-부산 -김해 -증시 -아시아나 -제주도의회 -화천 -산천어 -가상자산 "
+                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 -주주 "
+                f"-엔하이픈 -스타뉴스 -팸타임스 -데이트 -러시아구속 -영사면회 when:{window}"
             ),
             "ko_disaster": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 구시로) (지진 OR 후발지진 OR 쓰나미 OR 화재 OR 폭설 OR 사고) "
-                f"-부산 -김해 -제주도의회 -화천 -타히티 -파페에테 -고독사 -도시농업 -서울시 when:{window}"
+                f"-부산 -김해 -제주도의회 -화천 -타히티 -파페에테 -고독사 -도시농업 -서울시 -러시아구속 when:{window}"
             ),
             "ja": (
                 f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 大雪 OR 地震 OR 観光 OR 脱線) "
@@ -112,6 +120,8 @@ HARD_BLOCK_TERMS = [
     "타히티", "파페에테", "고독사", "고독감", "도시농업", "치유농업", "서울시",
     "수상", "표창", "발표상", "석사", "수산 증식", "학회", "대학원", "国立大学法人", "구두 발표",
     "아파트", "부동산", "주주", "tsx:", "simply wall", "보관처", "분실물",
+    "엔하이픈", "스타뉴스", "팸타임스", "데이트", "화과자", "말차",
+    "러시아 구속", "영사 면회", "신문기자", "북방영토",
 ]
 
 BLOCK_TERMS = [
@@ -120,7 +130,7 @@ BLOCK_TERMS = [
     "공동연구", "국제공동연구", "연구협약", "논문", "학술", "양자", "양자내성암호", "백신", "감염병 연구", "임상",
     "호텔 추천", "숙소 추천", "리조트 추천", "브런치", "인터뷰", "관계인구", "우호협력", "교류 방문",
     "고향 납세", "고향납세", "반례품", "하토 버스", "기내식 포함 투어", "북미 노선",
-    "팬미팅", "토크쇼", "열애", "결혼", "김필", "콘서트", "버스킹", "성료", "내한", "아이돌", "접수했다",
+    "팬미팅", "토크쇼", "열애", "결혼", "김필", "버스킹", "화보", "가십", "예능", "드라마",
     "해킹", "유출", "명단", "도쿄전력", "법률사무소", "핵물질", "ハッキング", "漏洩", "東電",
     "독자 기고", "독자기고", "기고", "여행기", "수필", "에세이", "칼럼",
     "내슈빌", "테네시", "애틀랜타", "베트남", "하노이", "호치민", "다낭", "인사이드비나", "OAG",
@@ -134,6 +144,8 @@ BLOCK_DOMAINS = {
     "reporternside.com",
     "vietnam.vn",
     "simplywall.st",
+    "starnewskorea.com",
+    "famtimes.co.kr",
 }
 
 TOKEN_STOPWORDS = {
@@ -168,9 +180,13 @@ def clean_text(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def norm_title(title: str) -> str:
+def full_title_key(title: str) -> str:
     t = re.sub(r"^[日\s]+", "", (title or "").lower())
-    return re.sub(r"[^가-힣a-zA-Z0-9]", "", t)[:18]
+    return re.sub(r"[^가-힣a-zA-Z0-9]", "", t)
+
+
+def norm_title(title: str) -> str:
+    return full_title_key(title)[:18]
 
 
 def extract_content_tokens(title: str) -> set[str]:
@@ -208,6 +224,8 @@ def has_kana(text: str) -> bool:
 
 
 def is_blocked(text: str, url: str = "") -> bool:
+    if url and url in BLOCKED_URLS:
+        return True
     low = (text or "").lower()
     if any(k.lower() in low for k in HARD_BLOCK_TERMS):
         return True
@@ -260,8 +278,6 @@ def normalize_source(source: str, lang: str) -> str:
 
 def event_cluster_key(title: str) -> str:
     t = re.sub(r"^[日\s]+", "", (title or "").lower())
-    if ("버스" in t or "관광버스" in t) and ("화재" in t or "대피" in t or "불" in t):
-        return "cluster:hokkaido_bus_fire"
     if any(k in t for k in ["지진", "강진", "여진", "후발지진", "거대지진", "쓰나미", "地震", "津波", "後発地震"]) or (
         "대피" in t and ("초긴장" in t or "큰 게 온다" in t)
     ):
@@ -312,11 +328,13 @@ def fetch_google_rss(query: str, lang: str = "ko", max_items: int = 25) -> list[
             link = (node.findtext("link") or "").strip()
             pub_raw = (node.findtext("pubDate") or "").strip()
             desc = clean_text(node.findtext("description") or "")
+            title = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip() if " - " in raw_title else raw_title
+            if full_title_key(title) in BLOCKED_TITLE_KEYS:
+                continue
             if is_blocked(f"{raw_title} {desc}", link):
                 continue
             source_el = node.find("source")
             source = normalize_source(source_el.text if source_el is not None else "", lang)
-            title = re.sub(r"\s*-\s*[^-]+$", "", raw_title).strip() if " - " in raw_title else raw_title
             try:
                 pub_date = parsedate_to_datetime(pub_raw).astimezone(kst_tz).strftime("%Y-%m-%d")
             except Exception:
@@ -335,10 +353,10 @@ def classify_category(text: str) -> str:
     low = (text or "").lower()
     if is_disaster_item(text, ""):
         return "재난·안전"
-    if any(k in low for k in ["구속", "영사", "면회", "안보", "외교", "경보", "대사관", "치안", "제재"]):
-        return "지정학·안보"
-    if any(k in low for k in ["적설", "폭설", "결항", "회항", "운휴", "지연", "공항 폐쇄", "노선 변동", "탈선", "운행 중단"]):
+    if any(k in low for k in ["대설", "기상 경보", "적설", "폭설", "결항", "회항", "운휴", "지연", "공항 폐쇄", "노선 변동", "탈선", "운행 중단"]):
         return "날씨·교통"
+    if any(k in low for k in ["안보", "외교", "대사관", "치안", "제재"]):
+        return "지정학·안보"
     if any(k in low for k in ["예약", "할인", "패키지", "프로모션", "특가", "모객"]):
         return "상품·채널"
     return "관광·수요"
@@ -557,15 +575,12 @@ def load_existing_data() -> dict:
 
 
 def main() -> None:
-    real_today = now_kst().date()
-    # 주말(토·일)에는 새 이슈를 발행하지 않고 직전 평일 기준으로만 교체
-    if real_today.weekday() >= 5:
-        days_back = real_today.weekday() - 4  # 토(5)->1, 일(6)->2
-        kst_today = real_today - datetime.timedelta(days=days_back)
-    else:
-        kst_today = real_today
-    today_str = kst_today.strftime("%Y-%m-%d")
+    kst_today = now_kst().date()
+    if kst_today.weekday() >= 5:
+        print("[SKIP] 주말에는 발행하지 않습니다.")
+        return
 
+    today_str = kst_today.strftime("%Y-%m-%d")
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     data = load_existing_data()
     issues = data["issues"]
@@ -614,7 +629,7 @@ def main() -> None:
     }
 
     seen_titles = set(past_titles)
-    seen_urls = set(past_urls)
+    seen_urls = set(past_urls) | set(BLOCKED_URLS)
     seen_clusters = set(past_clusters)
     seen_token_sets = list(past_token_sets)
     cat_counts = {}
@@ -632,6 +647,8 @@ def main() -> None:
             if age_days > 5 or age_days < 0:
                 return False
         except Exception:
+            return False
+        if full_title_key(item["title"]) in BLOCKED_TITLE_KEYS:
             return False
         if item["url"] in seen_urls or is_blocked(f"{item['title']} {item['desc']}", item["url"]):
             return False
@@ -653,6 +670,8 @@ def main() -> None:
             title_ko = item["title"]
             desc_ko = item["desc"]
 
+        if full_title_key(title_ko) in BLOCKED_TITLE_KEYS:
+            return False
         if is_blocked(f"{item['title']} {item['desc']} {title_ko} {desc_ko}", item["url"]):
             return False
         if check_region and not is_region_match(region, f"{item['title']} {title_ko}", f"{item['desc']} {desc_ko}"):
@@ -747,6 +766,8 @@ def main() -> None:
             a["title"] = translate_ja_to_ko(a["title"], gemini_key)
         if has_kana(a.get("summary", "")):
             a["summary"] = translate_ja_to_ko(a["summary"], gemini_key)
+        if full_title_key(a.get("title", "")) in BLOCKED_TITLE_KEYS:
+            continue
         if is_blocked(f"{a.get('title', '')} {a.get('summary', '')}", a.get("url", "")):
             continue
         if has_kana(a.get("title", "")):
@@ -766,7 +787,7 @@ def main() -> None:
         "articles": clean_articles,
     }
     sorted_dates = sorted(issues.keys(), reverse=True)[:MAX_ARCHIVE_DAYS]
-    data["defaultDate"] = today_str
+    data["defaultDate"] = sorted_dates[0]
     data["issues"] = {d: issues[d] for d in sorted_dates}
 
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
