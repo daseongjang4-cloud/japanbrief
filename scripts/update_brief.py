@@ -557,8 +557,15 @@ def load_existing_data() -> dict:
 
 
 def main() -> None:
-    kst_today = now_kst().date()
+    real_today = now_kst().date()
+    # 주말(토·일)에는 새 이슈를 발행하지 않고 직전 평일 기준으로만 교체
+    if real_today.weekday() >= 5:
+        days_back = real_today.weekday() - 4  # 토(5)->1, 일(6)->2
+        kst_today = real_today - datetime.timedelta(days=days_back)
+    else:
+        kst_today = real_today
     today_str = kst_today.strftime("%Y-%m-%d")
+
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     data = load_existing_data()
     issues = data["issues"]
@@ -759,7 +766,7 @@ def main() -> None:
         "articles": clean_articles,
     }
     sorted_dates = sorted(issues.keys(), reverse=True)[:MAX_ARCHIVE_DAYS]
-    data["defaultDate"] = sorted_dates[0]
+    data["defaultDate"] = today_str
     data["issues"] = {d: issues[d] for d in sorted_dates}
 
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
