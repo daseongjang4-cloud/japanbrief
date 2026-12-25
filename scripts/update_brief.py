@@ -13,7 +13,7 @@ from pathlib import Path
 
 DATA_PATH = Path("data.json")
 MAX_ARCHIVE_DAYS = 30
-RECENT_PENALTY_DAYS = 5
+RECENT_PENALTY_DAYS = 7
 TARGET_PER_REGION = 4
 MAX_DISASTER_PER_REGION = 2
 MAX_PER_CATEGORY_TOTAL = 2
@@ -61,7 +61,7 @@ def build_queries(window: str) -> dict:
             "ko_main": (
                 f"(도쿄 OR 관동 OR 나리타 OR 하네다) (항공 OR 노선 OR 관광 OR 여행 OR 결항 OR 운휴 OR 입국 OR 정책 OR 폭설) "
                 f"-부산 -김해 -증시 -닛케이 -콘서트 -아시아나 -화천 -산천어 -가상자산 -파생상품 -토큰포스트 "
-                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 when:{window}"
+                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 -아파트 -주주 -보관처 when:{window}"
             ),
             "ko_disaster": (
                 f"(도쿄 OR 관동 OR 난카이) (지진 OR 쓰나미 OR 화재 OR 사고 OR 탈선 OR 경보) "
@@ -76,7 +76,7 @@ def build_queries(window: str) -> dict:
             "ko_main": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루) (항공 OR 노선 OR 관광 OR 여행 OR 폭설 OR 결항 OR 운휴 OR 숙박) "
                 f"-부산 -김해 -증시 -콘서트 -아시아나 -제주도의회 -화천 -산천어 -가상자산 "
-                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 when:{window}"
+                f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 -주주 when:{window}"
             ),
             "ko_disaster": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 구시로) (지진 OR 후발지진 OR 쓰나미 OR 화재 OR 폭설 OR 사고) "
@@ -111,6 +111,7 @@ HARD_BLOCK_TERMS = [
     "가상자산", "파생상품", "토큰포스트", "금융거래소",
     "타히티", "파페에테", "고독사", "고독감", "도시농업", "치유농업", "서울시",
     "수상", "표창", "발표상", "석사", "수산 증식", "학회", "대학원", "国立大学法人", "구두 발표",
+    "아파트", "부동산", "주주", "tsx:", "simply wall", "보관처", "분실물",
 ]
 
 BLOCK_TERMS = [
@@ -125,7 +126,15 @@ BLOCK_TERMS = [
     "내슈빌", "테네시", "애틀랜타", "베트남", "하노이", "호치민", "다낭", "인사이드비나", "OAG",
 ]
 
-BLOCK_DOMAINS = {"brunch.co.kr", "medium.com", "domingo.ne.jp", "fathomjournal.com", "reporternside.com"}
+BLOCK_DOMAINS = {
+    "brunch.co.kr",
+    "medium.com",
+    "domingo.ne.jp",
+    "fathomjournal.com",
+    "reporternside.com",
+    "vietnam.vn",
+    "simplywall.st",
+}
 
 TOKEN_STOPWORDS = {
     "일본", "도쿄", "동경", "관동", "간토", "나리타", "하네다", "홋카이도", "북해도", "삿포로", "신치토세",
@@ -206,7 +215,8 @@ def is_blocked(text: str, url: str = "") -> bool:
         return False
     if any(b.lower() in low for b in BLOCK_TERMS):
         return True
-    return extract_domain(url) in BLOCK_DOMAINS
+    dom = extract_domain(url)
+    return any(dom == bd or dom.endswith("." + bd) for bd in BLOCK_DOMAINS)
 
 
 def is_disaster_item(title: str, desc: str) -> bool:
@@ -223,23 +233,24 @@ def is_fresh_by_category(item_date_str: str, cat: str, title: str, desc: str, to
     except Exception:
         return False
     age_days = (today_dt - pub_dt).days
-    if age_days < 0 or age_days > 7:
+    if age_days < 0 or age_days > 5:
         return False
     blob = f"{title} {desc}".lower()
     if any(k in blob for k in ["예보", "적설", "강설", "폭설", "눈이", "눈의 가능성", "날씨", "기온", "警報", "雪"]):
         return age_days <= 1
     if cat == "재난·안전" or is_disaster_item(title, desc):
         if any(k.lower() in blob for k in MAJOR_DISASTER_FOLLOWUP):
-            return age_days <= 4
+            return age_days <= 3
         return age_days <= 1
     if cat == "상품·채널":
-        return age_days <= 7
+        return age_days <= 4
     return age_days <= 3
 
 
 def normalize_source(source: str, lang: str) -> str:
-    src = re.sub(r"[\u3040-\u30ff]+", "", clean_text(source)).strip()
+    src = re.sub(r"[\u3040-\u30ff\u4e00-\u9fff]+", " ", clean_text(source)).strip()
     src = re.sub(r"[!！]+$", "", src).strip()
+    src = re.sub(r"\s+", " ", src)
     if not src or src.startswith("http"):
         src = "일본 언론" if lang == "ja" else "주요 언론"
     if lang == "ja" and "[일본 현지]" not in src:
@@ -324,12 +335,12 @@ def classify_category(text: str) -> str:
     low = (text or "").lower()
     if is_disaster_item(text, ""):
         return "재난·안전"
+    if any(k in low for k in ["구속", "영사", "면회", "안보", "외교", "경보", "대사관", "치안", "제재"]):
+        return "지정학·안보"
     if any(k in low for k in ["적설", "폭설", "결항", "회항", "운휴", "지연", "공항 폐쇄", "노선 변동", "탈선", "운행 중단"]):
         return "날씨·교통"
-    if any(k in low for k in ["예약", "가격", "할인", "패키지", "판매", "전용기", "프로모션"]):
+    if any(k in low for k in ["예약", "할인", "패키지", "프로모션", "특가", "모객"]):
         return "상품·채널"
-    if any(k in low for k in ["안보", "외교", "경보", "대사관", "치안"]) and "증시" not in low and "마감" not in low:
-        return "지정학·안보"
     return "관광·수요"
 
 
@@ -526,7 +537,7 @@ def score_priority(item: dict, today_str: str) -> int:
     blob = f"{item['title']} {item['desc']}".lower()
     score = 0
     if item.get("date") == today_str:
-        score += 25
+        score += 30
     if any(k in blob for k in ["지진", "강진", "후발지진", "쓰나미", "탈선", "결항", "운휴", "폭설", "대피", "脱線", "欠航", "大雪"]):
         score += 10
     if item.get("lang") == "ko":
@@ -578,14 +589,12 @@ def main() -> None:
     q1 = build_queries("1d")
     q2 = build_queries("2d")
     q5 = build_queries("5d")
-    q7 = build_queries("7d")
     pools = {
         "tokyo": (
             fetch_google_rss(q1["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ko_disaster"], "ko", 12)
             + fetch_google_rss(q5["tokyo"]["ko_main"], "ko", 25)
-            + fetch_google_rss(q7["tokyo"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["tokyo"]["ja"], "ja", 12)
         ),
         "hokkaido": (
@@ -593,7 +602,6 @@ def main() -> None:
             + fetch_google_rss(q2["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["hokkaido"]["ko_disaster"], "ko", 12)
             + fetch_google_rss(q5["hokkaido"]["ko_main"], "ko", 25)
-            + fetch_google_rss(q7["hokkaido"]["ko_main"], "ko", 25)
             + fetch_google_rss(q2["hokkaido"]["ja"], "ja", 12)
         ),
     }
@@ -614,7 +622,7 @@ def main() -> None:
         try:
             pub_dt = datetime.date.fromisoformat(item["date"])
             age_days = (kst_today - pub_dt).days
-            if age_days > 7 or age_days < 0:
+            if age_days > 5 or age_days < 0:
                 return False
         except Exception:
             return False
@@ -738,6 +746,7 @@ def main() -> None:
             continue
         if has_kana(a.get("summary", "")):
             a["summary"] = a["title"]
+        a["source"] = normalize_source(a.get("source", ""), a.get("lang", "ko"))
         clean_articles.append(a)
 
     if not clean_articles:
