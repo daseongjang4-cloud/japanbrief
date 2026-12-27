@@ -1,6 +1,123 @@
 {
-  "defaultDate": "2026-12-25",
+  "defaultDate": "2026-12-28",
   "issues": {
+    "2026-12-28": {
+      "issueLabel": "2026년 12월 28일 월요일",
+      "articles": [
+        {
+          "id": "tokyo-20261228-01",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": true,
+          "title": "나리타공항 강제수용 주변주민 5단체, 반대서명 3003필 제출",
+          "summary": "나리타공항 강제수용 주변 주민 5단체, 반대 서명 3003필 제출 매일 신문",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] 일본 언론",
+          "date": "2026-12-28",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE03enhLTkN2cnI2eUlEN1V0NlF3WDAwMloxVkhQNmRwbEhMTFBSNmdWTW0xRktvZ1REQW16dVNDMGJ6MjE4amNIQ2RKQ1hRamt2b2JWcVYtMk5MUk5IS2VNMks3ZGdUWjY5?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261228-02",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "다이몬 커뮤니티 게시 - 시부야 공연도 너무 잘 끝났습니다 다 몬스",
+          "summary": "다이몬 커뮤니티 게시물 - 시부야 공연도 너무 잘 끝났습니다 다 몬스 Weverse",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "Weverse",
+          "date": "2026-12-28",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA5V2x5VW1mLWdCZ1g5T2NHMWxWSzU1S1VCWnFSZTNqMEd0SnFCaU5rWUlUcHhSS3RJUFVQcm1IV283ZXluRmNfd2pyenZ4dktOaDBMemwxNUFOLXI4VHc?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261228-03",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "하네다 공항 국내선 터미널에 JR 홋카이도의 발매기가 설치된다",
+          "summary": "하네다 공항 국내선 터미널에 JR 홋카이도의 발매기가 설치되는 철도 팬 railf.jp",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] railf.jp",
+          "date": "2026-12-28",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFByQTB4RGVxbEk4UEdxWHN2YTBjU1NQdkM0d0w2TjV6Ykk2OUVKNUtTY2lEeFQtZmYwbjNMeGJWOU51M1JBNjVPclpXajA1MHlPVHdoSmZOOA?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261228-04",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "도쿄(東京)에서 한일 합동 공연 「씨앗」",
+          "summary": "도쿄(東京)에서 한일 합동 공연 「씨앗」 在日本大韓民国民団",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "주요 언론",
+          "date": "2026-12-25",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVEQydkNtT2Q4UTFFUWg2T1lxbGNwcHBjakxUMmRTdy1Eekg2YThfQURhSk5pQTJLdzhnOUduU0VobVItVUtSNXhvM3NQZU9nN0tFdTZHaEhTN01XVDQ0UG5MaWNlVHJfczd3WVRHUC1qOEotcDV0RTZtU0xDbmU0T3VNQWU?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261228-01",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "일본 상공 덮쳤다, 영하 39도 최강 냉기…110㎝ 폭설 홋카이도",
+          "summary": "일본 상공 덮쳤다, 영하 39도 최강 냉기…110㎝ 폭설 홋카이도 한겨레",
+          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+          "source": "한겨레",
+          "date": "2026-12-28",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNWVaYTdtZGZ5VnYySG5YWnhpeTVEX2V4dC0xdlRpVkFuSXZId3FnblBoX2JVTC10dGp2S2ZUcHE4NnY4TS1HbjlXVy1lOTZUMElVcTIyOEpUa0dDYWhKZ2s0OGkxOHk4eHp6ZHZFXzlaSUV6c3J4bDNUSmk4eHpZVl93?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261228-02",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "일본: 폭설로 홋카이도 공항에 승객 3,900명이 밤새 발이 묶였습니다.",
+          "summary": "일본: 폭설로 홋카이도 공항에 승객 3,900명이 밤새 발이 묶였습니다. Vietnam.vn",
+          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+          "source": "Vietnam.vn",
+          "date": "2026-12-28",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOamVqN2NHU1I2SWdwdWs0NGlSUkpnNVVqQVBKYmFwZ1pyaXNIaDdIdkVFSjl4LXc3TkpJOHRlRU5KSnRnRU44T3VJTnhWWVp1RmU2Skx5VklwOWJiNVE0VkxmNVA1ajFRMF9KeUdieE50aVF3QkZaLTl2TFRaSTdSaXlUdTFMU0ljSXZEeHVKWDZnSDRBNmdGZVBCcTliQU11MkVtNy1XZlFacXpjVHdOR3hmWQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261228-03",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "한국인 몰리는 日 홋카이도 '폭설'‥항공 무더기 결항",
+          "summary": "한국인 몰리는 日 홋카이도 '폭설'‥항공 무더기 결항 MBC 뉴스",
+          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+          "source": "MBC 뉴스",
+          "date": "2026-12-27",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBmRWJSSWFOdjcxQzV5YVB2RnhiZ0pjT2U3cVlDOE5XOTFTMkV1SFNNbnVjYUtNNWZ4cDhwM2plMU9ZOWZUcGlqTTdlNjFaNWhuRmw0UTY5Q1MwWmlDYWxvMWpjalhaZDZxeEwyVldvbktaTWIydVNxZFNB0gF6QVVfeXFMT3VJUEpIbThndFY3bXhHQzdlNjMtU0M4bzBDMTRndTktVUY2aFg1dXJVN01PWndWWVJKU3FmTzN3UXRfVS1fUVRpdWVSTEhDZkZiWnl2bkU2MDhlSVVRT1pUNEZ1X3IxTG5tMGRxNFdDT2NkN0tCODJTVlE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261228-04",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "홋카이도, 폭설에 공항 마비...비행기·열차도 얼었다",
+          "summary": "홋카이도, 폭설에 공항 마비...비행기·열차도 얼었다 YTN",
+          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+          "source": "YTN",
+          "date": "2026-12-27",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5QZ1FKVU9GUi1BZkVnX2pZd3czOENxNFdvV09oSkQ4T1NzS3hTZWVKcHlsY1BjR09yOWg1RE16X0pnWDBSbEJfT1UxdFNIdktiM3dDMko2VjFKMUxJaHc?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    },
     "2026-12-26": {
       "issueLabel": "2026년 12월 26일 토요일",
       "articles": [
