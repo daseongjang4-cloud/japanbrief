@@ -25,6 +25,21 @@ BLOCKED_TITLE_KEYS: set[str] = {
     "홋카이도관광버스화재40여명대피한국인확인안돼",
 }
 
+MEGA_EVENT_ALLOW_TERMS = (
+    "도쿄돔",
+    "삿포로돔",
+    "국립경기장",
+    "돔투어",
+    "페스티벌",
+    "급락",
+    "폭락",
+    "서킷브레이커",
+    "전면 중단",
+    "휴장",
+    "대규모 정전",
+    "비상사태",
+)
+
 THUMB_POOLS = {
     "tokyo": [
         "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=900&q=80",
@@ -64,30 +79,34 @@ def build_queries(window: str) -> dict:
     return {
         "tokyo": {
             "ko_main": (
-                f"(도쿄 OR 관동 OR 나리타 OR 하네다) (항공 OR 노선 OR 관광 OR 여행 OR 결항 OR 운휴 OR 입국 OR 정책 OR 폭설 OR 공연 OR 돔투어) "
+                f"(도쿄 OR 관동 OR 나리타 OR 하네다) (항공 OR 노선 OR 관광 OR 여행 OR 결항 OR 운휴 OR 입국 OR 정책 OR 폭설 OR 돔투어 OR 페스티벌) "
                 f"-부산 -김해 -증시 -닛케이 -아시아나 -화천 -산천어 -가상자산 -파생상품 -토큰포스트 "
                 f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 -아파트 -주주 -보관처 "
-                f"-엔하이픈 -스타뉴스 -팸타임스 -데이트 -화과자 -말차 -러시아구속 -영사면회 when:{window}"
+                f"-엔하이픈 -스타뉴스 -팸타임스 -데이트 -화과자 -말차 -러시아구속 -영사면회 "
+                f"-다이몬 -다몬스 -위버스 -weverse -단독공연 -임나영 when:{window}"
             ),
             "ko_disaster": (
                 f"(도쿄 OR 관동 OR 난카이) (지진 OR 쓰나미 OR 화재 OR 사고 OR 탈선 OR 경보) "
-                f"-부산 -김해 -해킹 -화천 -가상자산 -타히티 -파페에테 -고독사 -도시농업 -서울시 -엔하이픈 -스타뉴스 when:{window}"
+                f"-부산 -김해 -해킹 -화천 -가상자산 -타히티 -파페에테 -고독사 -도시농업 -서울시 "
+                f"-엔하이픈 -스타뉴스 -다이몬 -다몬스 -위버스 -weverse when:{window}"
             ),
             "ja": (
-                f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 観光 OR 脱線 OR 公演) "
+                f"(東京 OR 関東 OR 成田 OR 羽田) (空港 OR 運休 OR 欠航 OR 雪 OR 地震 OR 観光 OR 脱線) "
                 f"-株価 -ハッキング -東電 -米国本土 -学会 -受賞 when:{window}"
             ),
         },
         "hokkaido": {
             "ko_main": (
-                f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루) (항공 OR 노선 OR 관광 OR 여행 OR 폭설 OR 결항 OR 운휴 OR 숙박 OR 공연 OR 페스티벌) "
+                f"(북해도 OR 홋카이도 OR 삿포로 OR 신치토세 OR 오타루) (항공 OR 노선 OR 관광 OR 여행 OR 폭설 OR 결항 OR 운휴 OR 숙박 OR 페스티벌) "
                 f"-부산 -김해 -증시 -아시아나 -제주도의회 -화천 -산천어 -가상자산 "
                 f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 -주주 "
-                f"-엔하이픈 -스타뉴스 -팸타임스 -데이트 -러시아구속 -영사면회 when:{window}"
+                f"-엔하이픈 -스타뉴스 -팸타임스 -데이트 -러시아구속 -영사면회 "
+                f"-다이몬 -다몬스 -위버스 -weverse -단독공연 -임나영 when:{window}"
             ),
             "ko_disaster": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 구시로) (지진 OR 후발지진 OR 쓰나미 OR 화재 OR 폭설 OR 사고) "
-                f"-부산 -김해 -제주도의회 -화천 -타히티 -파페에테 -고독사 -도시농업 -서울시 -러시아구속 when:{window}"
+                f"-부산 -김해 -제주도의회 -화천 -타히티 -파페에테 -고독사 -도시농업 -서울시 "
+                f"-러시아구속 -다이몬 -다몬스 -위버스 -weverse when:{window}"
             ),
             "ja": (
                 f"(北海道 OR 札幌 OR 新千歳) (空港 OR 運休 OR 欠航 OR 大雪 OR 地震 OR 観光 OR 脱線) "
@@ -102,15 +121,15 @@ REGION_STRICT_TERMS = {
     "hokkaido": ["북해도", "홋카이도", "삿포로", "신치토세", "오타루", "구시로", "네무로", "아사히카와", "니세코", "하코다테", "北海道", "札幌", "新千歳", "釧路", "根室"],
 }
 
-MAJOR_EVENT_TERMS = ["급락", "폭락", "서킷브레이커", "전면 중단", "휴장", "대규모 정전", "비상사태"]
-
 MAJOR_DISASTER_FOLLOWUP = [
     "후발지진", "주의정보", "거대지진", "초거대", "대규모 지진", "쓰나미", "대피 권고", "비상사태",
     "後発地震", "注意情報", "巨大地震", "津波",
 ]
 
 HARD_BLOCK_TERMS = [
-    "부산", "김해", "부산시", "부산관광공사", "영남권", "하츠웨이브", "쇼케이스", "팬콘",
+    "부산", "김해", "부산시", "부산관광공사", "영남권", "하츠웨이브", "쇼케이스", "팬콘", "팬콘서트",
+    "단독 공연", "단독공연", "임나영", "다이몬", "dxmon", "다몬스", "위버스", "weverse",
+    "커뮤니티 포스트", "커뮤니티 게시",
     "아시아나", "스타얼라이언스", "라운지", "단거리", "맥주", "폴스타", "polestar", "fathom",
     "미국본토", "미국 본토", "米国本土", "サンフランシスコ", "샌프란시스코", "유나이티드항공", "ユナイテッド航空",
     "제주도의회", "우박 피해", "도의회", "시의회",
@@ -145,6 +164,7 @@ BLOCK_DOMAINS = {
     "simplywall.st",
     "starnewskorea.com",
     "famtimes.co.kr",
+    "weverse.io",
 }
 
 TOKEN_STOPWORDS = {
@@ -228,12 +248,12 @@ def is_blocked(text: str, url: str = "") -> bool:
     low = (text or "").lower()
     if any(k.lower() in low for k in HARD_BLOCK_TERMS):
         return True
-    if any(k in low for k in MAJOR_EVENT_TERMS):
-        return False
-    if any(b.lower() in low for b in BLOCK_TERMS):
-        return True
     dom = extract_domain(url)
-    return any(dom == bd or dom.endswith("." + bd) for bd in BLOCK_DOMAINS)
+    if any(dom == bd or dom.endswith("." + bd) for bd in BLOCK_DOMAINS):
+        return True
+    if any(k.lower() in low for k in MEGA_EVENT_ALLOW_TERMS):
+        return False
+    return any(b.lower() in low for b in BLOCK_TERMS)
 
 
 def is_disaster_item(title: str, desc: str) -> bool:
@@ -649,6 +669,11 @@ def main() -> None:
             return False
         if full_title_key(item["title"]) in BLOCKED_TITLE_KEYS:
             return False
+        raw_blob = f"{item['title']} {item['desc']}".lower()
+        if ("단독 공연" in raw_blob or "단독공연" in raw_blob) and not any(
+            k in raw_blob for k in ("도쿄돔", "삿포로돔", "국립경기장", "돔투어", "페스티벌")
+        ):
+            return False
         if item["url"] in seen_urls or is_blocked(f"{item['title']} {item['desc']}", item["url"]):
             return False
         is_ja = item["lang"] == "ja"
@@ -766,6 +791,11 @@ def main() -> None:
         if has_kana(a.get("summary", "")):
             a["summary"] = translate_ja_to_ko(a["summary"], gemini_key)
         if full_title_key(a.get("title", "")) in BLOCKED_TITLE_KEYS:
+            continue
+        blob = f"{a.get('title', '')} {a.get('summary', '')}".lower()
+        if ("단독 공연" in blob or "단독공연" in blob) and not any(
+            k in blob for k in ("도쿄돔", "삿포로돔", "국립경기장", "돔투어", "페스티벌")
+        ):
             continue
         if is_blocked(f"{a.get('title', '')} {a.get('summary', '')}", a.get("url", "")):
             continue
