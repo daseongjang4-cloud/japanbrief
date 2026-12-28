@@ -1,6 +1,95 @@
 {
-  "defaultDate": "2026-12-28",
+  "defaultDate": "2026-12-29",
   "issues": {
+    "2026-12-29": {
+      "issueLabel": "2026년 12월 29일 화요일",
+      "articles": [
+        {
+          "id": "tokyo-20261229-01",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": true,
+          "title": "임나영, 7년 만에 단독 공연···도쿄·서울 개최",
+          "summary": "임나영, 7년 만에 단독 공연···도쿄·서울 개최 뉴시스",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "뉴시스",
+          "date": "2026-12-29",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA4cVNXc3NkcFhCVDFMR3JmU0xfUGIxRUQyNG1aYXpxZ2w0TTFGbkNUOVZLRTVoUHFFb19EVmpRSDZRUy1DX0trVFowcTRmdzBMOGNzUDJ6QzB5UDlzakFhZtIBeEFVX3lxTE5CN1BnVzE5X0ZSbFVnb1JsZEZrOFE5LXRvd1pTZG9BMEVxS3c2R0FxeXRqVGI1TlB6Q0VsdC0zaW51dG93LUJVMzVwS3ZCb1RRYkxqWGhTaXcyeGdSQUYtbnRHTGRMVV9pWjNrVGlZejVjWUo2R1g0SA?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261229-02",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "트와이스 미사모, 내년 일본서 도쿄 돔 등 8회 투어",
+          "summary": "트와이스 미사모, 내년 일본서 도쿄 돔 등 8회 투어 미주한국일보",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "미주한국일보",
+          "date": "2026-12-25",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fdlVjS09kUllkV25sMGgwZVBiWjdQR2FVNVRrNFBIOEl0cnVISmhaeVc1Y1Z2TG5pRDNaY1FrQm43Tm1YeFYwc0sxb0hMRnFDNi1pNHh3?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261229-01",
+          "region": "hokkaido",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "신 치토세 공항에서 제설 훈련 활주로 폐쇄, 프로덕션",
+          "summary": "신 치토세 공항에서 제설 훈련 활주로 폐쇄, 프로덕션 ([일본 현지] 일본 언론)",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] 일본 언론",
+          "date": "2026-12-29",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9HSExzVjZmWHJYOGN1OVBIanBROExEakQ0aWV0c3R1WF9yZmNKb29NR0Y4OHJURmE3aXExUWFZMGY1ZlowR0pESDNiVzY0ckI5dllnY0lLWUxxMXc0?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261229-02",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "폭설·추위에 결항까지…연말 일본 삿포로 여행 괜찮을까?",
+          "summary": "폭설·추위에 결항까지…연말 일본 삿포로 여행 괜찮을까? 이투데이",
+          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+          "source": "이투데이",
+          "date": "2026-12-29",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBiUUlHUU5TYjN3WHJhaVdmOVluRGp4M1FSVVI2ZDhibmR2RGRwT2JxUEZ1R3lTTjZMQWRiLVROa1BNempLdVA0ZUNOR0FTSjhNd2JZbQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261229-03",
+          "region": "hokkaido",
+          "lang": "ja",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "신치토세 공항 150편 초결항 약 3900명 공항에서 하룻밤 폭설이 귀성 직격 도로에서는 슬립 속출(TV 아사히계(ANN))",
+          "summary": "신치토세 공항 150편 초결항 약 3900명 공항에서 하룻밤 폭설이 귀성 직격 도로에서는 슬립 속출(TV 아사히계(ANN)) Yahoo!뉴스",
+          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+          "source": "[일본 현지] Yahoo",
+          "date": "2026-12-28",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAtRE1wV3BGWkZJSVc3cE13U2JmNFpVZm9YRFVJdG1iMGF3bERWYVhNZmV3azJyaVY5MWlvMXZaYll1SDNicjJjWkVHMEFDZ2hvNXQ4Z204LWw2UDZvR191ZTI1ZXA3dmF4akh1VTJVSURCZUxyUjQ3ZGp5SFF5X0E?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261229-04",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "[오늘 일본은] 홋카이도서 눈보라 속 대형 화재…주택 등 건물 6채 불타",
+          "summary": "[오늘 일본은] 홋카이도서 눈보라 속 대형 화재…주택 등 건물 6채 불타 포인트경제",
+          "point": "현지 기상·재난 속보와 대피 동선을 확인해 출발 전·체류 중 안전 안내에 반영하세요.",
+          "source": "포인트경제",
+          "date": "2026-12-28",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBRNkl2Ti1FclVtRzh0SmRmZEFGcXcyYkQyem5FWks1ZHQ1aGlpSm9uZnNfX08tS1RJdGRFU18welZYTmZmR29CdE8yTG16RDZlbUt1TDEyZkIzQ3FkcGZjcVpJeGtBSnVWR2c?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    },
     "2026-12-28": {
       "issueLabel": "2026년 12월 28일 월요일",
       "articles": [
