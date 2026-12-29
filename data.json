@@ -1,6 +1,123 @@
 {
-  "defaultDate": "2026-12-29",
+  "defaultDate": "2026-12-30",
   "issues": {
+    "2026-12-30": {
+      "issueLabel": "2026년 12월 30일 수요일",
+      "articles": [
+        {
+          "id": "tokyo-20261230-01",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": true,
+          "title": "신년 스타트 : JR과 게이세이, 백년의 경연 환상의 나리타 신칸센에서 미래의 공항역으로 (1월) | 렛츠엔조이 도쿄",
+          "summary": "신년 스타트 : JR과 게이세이, 100년의 경연 환상의 나리타 신칸센에서 미래의 공항역으로 (1월) | 렛츠엔조이 도쿄 렛츠엔조이 도쿄",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] 일본 언론",
+          "date": "2026-12-30",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9zcDBEaHgzRzdBS2xVV1J0UGswZ0hFUlZiM3RlRGlzRWtSSXFlVFdhZmxERmhGWFMyWEtRMC1DM2o5WnZtaThLQ0V1ZG1TRUtBTFE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261230-02",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "【철저 해설】모노레일은 안 되는가? JR 동일본이 하네다 공항 액세스선의 건설을 추진하는 이유 (2026년 12월 30일 게재)",
+          "summary": "【철저 해설】모노레일은 안 되는가? JR 동일본이 하네다 공항 액세스선의 건설을 추진하는 이유 (2026년 12월 30일 게재) 라이브 도어 뉴스",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] 일본 언론",
+          "date": "2026-12-30",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5qcEsxVTAxNnEwMDYxREVGX1BTWFh5d2JZQktXU2dtT1EtU0l5SU5MVWhCZVEzT3NWeTBOeFlJNEJ6TUdQVUFzelNLSVFSdzV3MGNLU1FXYk56NGtVRlE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261230-03",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "오늘 밤 8시 30분 터진다…도쿄 국립경기장 25팀 총출동, 뮤직뱅크 글로벌 페스티벌 인 재팬",
+          "summary": "오늘 밤 8시 30분 터진다…도쿄 국립경기장 25팀 총출동, 뮤직뱅크 글로벌 페스티벌 인 재팬 제민일보",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "제민일보",
+          "date": "2026-12-29",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBhVmVGUnpZbGpPYmlmYTRsUGNrSHNJM1dZSnR3TUFYcm1USThpMVdiLUVGVnpUeHFibXFjeEJReDA1M1NYWXF6ZGpuNVZoYnFRSXU5Y1NkS3h5NnItM25OSFJDTUtXTU0?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261230-04",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "경남도, 일본 도쿄 신주쿠서 '경남 관광교류의 날'",
+          "summary": "경남도, 일본 도쿄 신주쿠서 '경남 관광교류의 날' 뉴시스",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "뉴시스",
+          "date": "2026-12-27",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBYMVprU2NXcFZaQVFrUVVvZ29OM1ZVM0xGTFZnMjdVbVRYVHd6R2RKT01wMXBsT3hWQWFuZVZiMldPbk1pMWl2VVRvVGxLUnAzZ1J5MWpTUWxJY1M0Rk5NbdIBeEFVX3lxTFBTZ0NReEtCNllhYi1Rem5TNjI4TE1xLU9mcVJYaE1BSE5MeGppWFVkazQzX1BWdEJaRWJDZkNycmZCOFF1aHhYazlzYVRoSzdkZEloeWpkVXZHdmZiVG9mUlBaVXhtZWJVUGxydEtPdndWRVllR0V6Rw?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261230-01",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "영하 20도가 만든 단 한 개의 객실… 홋카이도 토마무 얼음호텔의 승부수",
+          "summary": "영하 20도가 만든 단 한 개의 객실… 홋카이도 토마무 얼음호텔의 승부수 여행레저신문",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "여행레저신문",
+          "date": "2026-12-29",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9UYjNFNWhOeF93Q0lTamJOZldkTS01S3lwRUVuR2tfR3R0T0Y0UXdsc3d3VlN0X182Rmo2ZWlRbm00WmlaRGVpeUJzS18zbHA3V19OU01LbGxUWjREaWpCRFpFN1VtRzBfbnRjNktONW54T001YzdxWFhkbjNOaEk?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261230-02",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "’눈폭탄’에 난리 난 홋카이도…공항서 수백 명 침낭 덮고 노숙 [현장영상] / 채널A",
+          "summary": "’눈폭탄’에 난리 난 홋카이도…공항서 수백 명 침낭 덮고 노숙 [현장영상] / 채널A 채널A",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "채널A",
+          "date": "2026-12-27",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE14SXdHMFRod09VNTJIcTZZbG9GS3JEcFgxV1dIQ3NqUXE4aUpvOU1CTzZvTnVWX2pCY3lENWVxSVJzempjRzJkUXFuY2xBSU1QNE9GV0x6Z2JWQ19OUXdpRkpwbm1EYS1jZFdIY0RoYlo?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261230-03",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "'영하 32도' 역대급 한파에 홋카이도 '비상'…하늘·철길 마비",
+          "summary": "'영하 32도' 역대급 한파에 홋카이도 '비상'…하늘·철길 마비 이데일리",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "이데일리",
+          "date": "2026-12-28",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxObWRQMVkxeW45TlVtUHZseTVGNHY3SVdBMk4tZFhlLUFUR2M2WUVxV0RSam0tWUdnOUs2ZTRkVDJMclhvTjlQMTFSQjhLM1Q5VVVHUWtVU1NYblBleE5Pbksxc3cxclJmMkphN2stSG9JcDdZYUg0UVJGSURnVWRoUQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261230-04",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "강풍·폭설에 제주·홋카이도 항공편 300여편 결항…신치토세는 도착편도 제한",
+          "summary": "강풍·폭설에 제주·홋카이도 항공편 300여편 결항…신치토세는 도착편도 제한 이데일리",
+          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+          "source": "이데일리",
+          "date": "2026-12-27",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWmRJUkw0Vjk2OF9wckJKWjNtQ29PeGNOczFIRTdwd2c5aGZsLVlaTzUwMnlzWVg1cGtaVTV5MEZpZUVPeGRjN2VBWXhYNVhWT0Q0cTFqMFdCY2hhc094TVJ5aEdjUHd3aDgtWUkyZnJybUlqUVVlYmxpNE0xR1VFeQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    },
     "2026-12-29": {
       "issueLabel": "2026년 12월 29일 화요일",
       "articles": [
