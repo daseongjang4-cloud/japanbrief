@@ -83,7 +83,8 @@ def build_queries(window: str) -> dict:
                 f"-부산 -김해 -증시 -닛케이 -아시아나 -화천 -산천어 -가상자산 -파생상품 -토큰포스트 "
                 f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 -아파트 -주주 -보관처 "
                 f"-엔하이픈 -스타뉴스 -팸타임스 -데이트 -화과자 -말차 -러시아구속 -영사면회 "
-                f"-다이몬 -다몬스 -위버스 -weverse -단독공연 -임나영 when:{window}"
+                f"-다이몬 -다몬스 -위버스 -weverse -단독공연 -임나영 "
+                f"-첫해외여행 -가족여행 -초호화호텔 -선물로예약 when:{window}"
             ),
             "ko_disaster": (
                 f"(도쿄 OR 관동 OR 난카이) (지진 OR 쓰나미 OR 화재 OR 사고 OR 탈선 OR 경보) "
@@ -101,7 +102,8 @@ def build_queries(window: str) -> dict:
                 f"-부산 -김해 -증시 -아시아나 -제주도의회 -화천 -산천어 -가상자산 "
                 f"-타히티 -파페에테 -고독사 -도시농업 -서울시 -학회 -대학원 -수상 -표창 -주주 "
                 f"-엔하이픈 -스타뉴스 -팸타임스 -데이트 -러시아구속 -영사면회 "
-                f"-다이몬 -다몬스 -위버스 -weverse -단독공연 -임나영 when:{window}"
+                f"-다이몬 -다몬스 -위버스 -weverse -단독공연 -임나영 "
+                f"-첫해외여행 -가족여행 -초호화호텔 -선물로예약 when:{window}"
             ),
             "ko_disaster": (
                 f"(북해도 OR 홋카이도 OR 삿포로 OR 구시로) (지진 OR 후발지진 OR 쓰나미 OR 화재 OR 폭설 OR 사고) "
@@ -130,6 +132,8 @@ HARD_BLOCK_TERMS = [
     "부산", "김해", "부산시", "부산관광공사", "영남권", "하츠웨이브", "쇼케이스", "팬콘", "팬콘서트",
     "단독 공연", "단독공연", "임나영", "다이몬", "dxmon", "다몬스", "위버스", "weverse",
     "커뮤니티 포스트", "커뮤니티 게시",
+    "첫 해외여행", "가족여행", "네 식구", "초호화 호텔", "선물로 예약",
+    "여행 영상", "육아 일상", "브이로그",
     "아시아나", "스타얼라이언스", "라운지", "단거리", "맥주", "폴스타", "polestar", "fathom",
     "미국본토", "미국 본토", "米国本土", "サンフランシスコ", "샌프란시스코", "유나이티드항공", "ユナイテッド航空",
     "제주도의회", "우박 피해", "도의회", "시의회",
@@ -242,8 +246,20 @@ def has_kana(text: str) -> bool:
     return bool(re.search(r"[\u3040-\u30ff]", text or ""))
 
 
+def is_celebrity_travel_gossip(text: str) -> bool:
+    low = (text or "").lower()
+    gossip_signals = (
+        "네 식구", "가족여행", "첫 해외여행", "초호화 호텔", "선물로 예약",
+        "여행 영상", "만 조회", "조회", "브이로그", "육아 일상", "부부", "화보", "열애",
+    )
+    travel_signals = ("도쿄", "동경", "홋카이도", "북해도", "호텔", "여행", "리조트")
+    return any(g in low for g in gossip_signals) and any(t in low for t in travel_signals)
+
+
 def is_blocked(text: str, url: str = "") -> bool:
     if url and url in BLOCKED_URLS:
+        return True
+    if is_celebrity_travel_gossip(text):
         return True
     low = (text or "").lower()
     if any(k.lower() in low for k in HARD_BLOCK_TERMS):
