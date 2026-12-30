@@ -1,6 +1,123 @@
 {
-  "defaultDate": "2026-12-30",
+  "defaultDate": "2026-12-31",
   "issues": {
+    "2026-12-31": {
+      "issueLabel": "2026년 12월 31일 목요일",
+      "articles": [
+        {
+          "id": "tokyo-20261231-01",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": true,
+          "title": "하네다 공항 제2터미널(ANA측) 북측 위성, 2027년 5월에 2스팟 연신에 남쪽에서는 국제선 스팟 증가에 65번·70번 게이트 개수 - sky",
+          "summary": "하네다 공항 제2터미널(ANA측) 북측 위성, 2027년 5월에 2스팟 연신에 남쪽에서는 국제선 스팟 증가",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] sky-budget",
+          "date": "2026-12-29",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPN0IxMUp5WjhkMTRPdmZEZ2ZucDRySVI4aEZMRnNLRDAxT2sxSjZpcEZudWNHR19sS2NENG1RSTdrMTB3Y3AyRFVvdkJ6Vy1CMUE0VGVyZEk5V1hSWkUyalh6Q280VWtzemRmS0F2dHBGb0p1SjhOUnZvYlJuLTRGWUd6TDNCM3ltc2dJV00wMEFaRjVQSGxMLWR4NWRKMjFMREF3QVlYS2hGdTRjZTB5RmttLWxkdzhtVmxYQlA2aGthU05tZ2dyQlAxOEFTZw?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261231-02",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "이병헌·이민정, 네 식구 첫 해외여행 공개…도쿄 여행 영상 하루 만에 107만 조회",
+          "summary": "이병헌·이민정, 네 식구 첫 해외여행 공개…도쿄 여행 영상 하루 만에 107만 조회 더 데일리가드",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "더 데일리가드",
+          "date": "2026-12-30",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rRWg3VjkzQWVsV1dLT0dTR1ZacUVZWlM5X3J1ajV4elZnQm1VQldHOWxBeXNYS0VsVTZFOE1yYmpJMzlpSkFzUVNDNzJKOTFURERrRW0xYjNqV3JGbm9lWW80NF9QSVlPMkZPbXVVUDU?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261231-03",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "상품·채널",
+          "lead": false,
+          "title": "이민정, 도쿄 1박 400만 초호화 호텔 \"지인이 딸 선물로 예약\"",
+          "summary": "이민정, 도쿄 1박 400만 초호화 호텔 \"지인이 딸 선물로 예약\" 뉴시스",
+          "point": "노선·예약 수요 변화와 현지 프로모션 동향을 상품 운영에 참고하세요.",
+          "source": "뉴시스",
+          "date": "2026-12-30",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1mWVVQWHdFNEp3WUtBMmNiQkYwM0IyaXhqMUp5cEIybFNlZVVrdGY4OVFGQWtVS0hQZmtJeGhlZGZWdnFhdExQN3dDMkg2Z3ZYUEhCVDEtR0VkZ0UxaE1KTtIBeEFVX3lxTE5TSTlSaDU3OEJyTF9pbUhhWnBFdG9BX1pKYmxNMHp4aUJzOFV3NlRHOEdCM3ZPY2g3WTdnZUotd2xRQ2ZhVEtQWG5FT3FzeWhSdXRqdHVuVHNpc2plQ3N6YVMwTlUxRWJJZHBJQ2x0QUdhbjUwcXZYeQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20261231-04",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "도쿄·오사카만 가기엔 아쉽다…요즘 한국인 꽂힌 日 여행지",
+          "summary": "도쿄·오사카만 가기엔 아쉽다…요즘 한국인 꽂힌 日 여행지 한국경제",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "한국경제",
+          "date": "2026-12-30",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tSUhDRlppUEc0OEF0ZkdieXNvSUw3U3Y5WEdCSGdQbzNLWlRWQXJYUnc2TDlKZjJBclJJOTZwbUlxMm5NVWhqM2NLREVySHI2c1AxaEZSQzJ6dw?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261231-01",
+          "region": "hokkaido",
+          "lang": "ja",
+          "category": "날씨·교통",
+          "lead": false,
+          "title": "JR 홋카이도, 폭풍 눈 예보로 특급을 계획 운휴",
+          "summary": "JR 홋카이도, 폭풍 눈 예보로 특급을 계획 운휴 ([일본 현지] TRAICY（ ）)",
+          "point": "결항·지연·운휴 가능성을 점검해 공항 이동 및 현지 일정 안내에 반영하세요.",
+          "source": "[일본 현지] TRAICY（ ）",
+          "date": "2026-12-31",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBPVWJPaUQwZGloWXBkMFBmX1RCQ0VoRlRBVHRpbkhPSHczUGhPalRmTFY2ZFJZS1U4dlVHODdaWlNrWG9XQ1FVRmRFaDNTSGxPWXQyZUNtUQ?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261231-02",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "에어프레미아, 미주용 787 삿포로·닝보 띄우고 가동률 '짜내기'",
+          "summary": "에어프레미아, 미주용 787 삿포로·닝보 띄우고 가동률 '짜내기' Daum",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "Daum",
+          "date": "2026-12-30",
+          "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9CbFJhQmpvcTNvYXRmdEFoTmhjUWZqTjJqc0FtQVYwdGdpTW5ZNTR2LVpjcGZfU3N6NWJmNmU4aFJYbDFhZFE?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261231-03",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "파라타항공, 2026년 인천~삿포로 노선 탑승률 1위…고기비빔밥 기내식 인기",
+          "summary": "파라타항공, 2026년 인천~삿포로 노선 탑승률 1위…고기비빔밥 기내식 인기 핀포인트뉴스",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "핀포인트뉴스",
+          "date": "2026-12-30",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1VbldqTHM2NUVVZWxjRWI4cndWekREX0MwTS1OZkZjRjN1NzJoei1JUEJiYnY0WGpxVlBIYWJ5VzVaMVJCb3dlTnhya3AtWDd1UkN3YmdTY0NzNUNQUTM4VWhZbGZQMnJ3WlhLcE9YQ2Iwd3c?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20261231-04",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "[월드앤이슈] 일본 삿포로 기록적 폭설…성탄절 안타까운 압사 사고도",
+          "summary": "[월드앤이슈] 일본 삿포로 기록적 폭설…성탄절 안타까운 압사 사고도 연합뉴스 한민족센터",
+          "point": "현지 기상·재난 속보와 대피 동선을 확인해 출발 전·체류 중 안전 안내에 반영하세요.",
+          "source": "연합뉴스 한민족센터",
+          "date": "2026-12-28",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9MdVRDREtHNVMxdTdsSGFFYkx3SkQwQnZiWEltWUZNM2pPajF6V1BUdHFpMjVQZUVERXZ5cWotc2g4eldRRTFWVjVxQURfcjZFcGN3dzA1MWk2eWRCWUJ5OWpwWUxKQVkzTTBLaXlCdEFiMUJN?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    },
     "2026-12-30": {
       "issueLabel": "2026년 12월 30일 수요일",
       "articles": [
