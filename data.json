@@ -1,6 +1,95 @@
 {
-  "defaultDate": "2026-12-31",
+  "defaultDate": "2027-01-01",
   "issues": {
+    "2027-01-01": {
+      "issueLabel": "2027년 01월 01일 금요일",
+      "articles": [
+        {
+          "id": "tokyo-20270101-01",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": true,
+          "title": "나리타 공항, 다음 주에도 사업 인정 신청 활주로 신설, 강제 수용을 향해",
+          "summary": "나리타 공항, 다음 주에도 사업 인정 신청 활주로 신설, 강제 수용을 위해 산요 신문",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] 일본 언론",
+          "date": "2027-01-01",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE84Ny1EdkY5bXJveGdlVU1GY2prenFVQkp3R25HRElmcnZOdUFGVHNnT2QweDhBLTB3Uk5nQjVkaG1rRTdyVUV4cG1mSTJ5N0lQS1k4QXZTRGt0SFdhNEx0ejBObVB6N05vVk9R?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20270101-02",
+          "region": "tokyo",
+          "lang": "ja",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "도쿄역 하네다 공항에서도 살 수 있다! 수 선물로 추천하는 나스 명과 “버터의 사촌” 우유 맛(1,080엔)",
+          "summary": "도쿄역 하네다 공항에서도 살 수 있다! 수 선물에 추천하는 나스 명과 “버터의 사촌” 우유 맛(1,080엔) TRILL",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "[일본 현지] TRILL",
+          "date": "2027-01-01",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9uLWw4V0liS0tIV1ZfcjVlZlZsOUlZanV1YkRnaDBfWVZKdFRicDZNZmJtV3ZoN3Z0anRYRTJsNHAwcThRdWRDM1liQm5UVEk?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20270101-03",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "재난·안전",
+          "lead": false,
+          "title": "‘관동대지진 진상규명’에 국가가 나선다… 특별법 시행",
+          "summary": "‘관동대지진 진상규명’에 국가가 나선다… 특별법 시행 월드코리안뉴스",
+          "point": "현지 기상·재난 속보와 대피 동선을 확인해 출발 전·체류 중 안전 안내에 반영하세요.",
+          "source": "월드코리안뉴스",
+          "date": "2026-12-31",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBYUm04bG9lR2pSLXZGSWlwcjBRSGFnOHhabWlfLWNpam1Yd0E4Zk9vUHRidlBUekZEQWRiOTZmT0hRME0yZkFBTXQ5SUFMUE1STF9oRThLbU1VV3E3S1VnOVVycTZlYWpSV3VzaDN3?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "tokyo-20270101-04",
+          "region": "tokyo",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "2027년 달라지는 도쿄의 풍경…대형 복합시설·호텔 잇따라 개장",
+          "summary": "2027년 달라지는 도쿄의 풍경…대형 복합시설·호텔 잇따라 개장 재팬코리아데일리",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "재팬코리아데일리",
+          "date": "2026-12-31",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBVclZZZ3htT0FrQU9UalJrekRWVWkyYnYyZnhqTWl3YnNqTF90aW5vTzZNdUQ1TThBX3c5cmllU3Q1QlFPenVLNTFKVi1LVDl0Y3dfTDJCMktwcndoMDhWVWcwRjhyM0JrRU53bA?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1578271887552-5ac3a72752bc?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20270101-01",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "신임 駐러 일본대사, 홋카이도 신문 기자 즉각 석방 요구",
+          "summary": "신임 주러 일본대사, 홋카이도 신문 기자 즉각 석방 요구 NHK뉴스",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "NHK",
+          "date": "2026-12-30",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05T3hvRWMwZkdsV3NGRXVfZHdmcmtYSDUxejVrSE55cDlZVmg5WTNmUFBEZXpEdjRVQUlFV0VGcWpWUXItOGlyWkgxd3cxVDJ1UWNSOGZ0WEpSNGo2bUVibFd2c0w?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "id": "hokkaido-20270101-02",
+          "region": "hokkaido",
+          "lang": "ko",
+          "category": "관광·수요",
+          "lead": false,
+          "title": "[출발확정] [네이버슈퍼위크] 홋카이도 4일 자연의선물 비에이 크리스마스트리 로프웨이탑승 전일정스파 홋카이도의맛 대게무제한",
+          "summary": "[출발확정] [네이버슈퍼위크] 홋카이도 4일 자연의선물 비에이 크리스마스트리 로프웨이탑승 전일정스파 홋카이도의맛 대게무제한 판다랭크",
+          "point": "현지 관광 트렌드와 계절 이슈를 고객 상담 및 일정 제안에 참고하세요.",
+          "source": "판다랭크",
+          "date": "2026-12-31",
+          "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1KdWl4ZXNFb2hnd3JXZWk2Nnc3WnFqeXBnSGhTS3hheWdOc1JmNUxiY2U5b084UWlMVFdhRWtLQ0FfUTQ5VzI0?oc=5",
+          "thumbnail": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    },
     "2026-12-31": {
       "issueLabel": "2026년 12월 31일 목요일",
       "articles": [
